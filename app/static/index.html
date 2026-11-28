@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FL-200 · Line monitor</title>
+<style>
+  :root {
+    --bg: #0a0e13; --panel: #11171f; --panel-2: #161e28; --rule: #222c39; --rule-2: #2c3848;
+    --text: #d9e0ea; --muted: #7c8899; --faint: #4d5868;
+    --ok: #3fb950; --warn: #e3a52b; --alarm: #f85149; --info: #58a6ff;
+    --m0: #36c3cf; --m1: #a77bf3; --m2: #f0883e; --truth: #e6edf3;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 13px/1.4 var(--sans); }
+  button, select { font: inherit; color: inherit; }
+
+  .app { display: grid; grid-template-rows: auto 1fr; height: 100vh; }
+  header { display: flex; align-items: center; gap: 16px; padding: 10px 18px; border-bottom: 1px solid var(--rule); background: var(--panel); }
+  .brand { display: flex; align-items: baseline; gap: 10px; }
+  .brand b { font-size: 15px; letter-spacing: .02em; }
+  .brand span { color: var(--muted); }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px; font: 600 11px/1.6 var(--mono); letter-spacing: .06em; border: 1px solid var(--rule-2); }
+  .pill i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .st-RUN { color: var(--ok); } .st-STOP { color: var(--muted); } .st-CIP { color: var(--info); }
+  .offline { color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 6px; }
+  .offline svg { width: 14px; height: 14px; }
+  .spacer { flex: 1; }
+  .hctl { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+  .seg { display: inline-flex; border: 1px solid var(--rule-2); border-radius: 6px; overflow: hidden; }
+  .seg button { background: none; border: 0; padding: 4px 9px; cursor: pointer; color: var(--muted); font: 12px var(--mono); }
+  .seg button.on { background: var(--panel-2); color: var(--text); }
+  .seg button:disabled { cursor: not-allowed; opacity: .5; }
+  .iconbtn { background: var(--panel-2); border: 1px solid var(--rule-2); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  .switch { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+  .switch input { accent-color: var(--truth); }
+
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 420px; min-height: 0; }
+  .left { display: grid; grid-template-rows: auto 1fr; min-height: 0; border-right: 1px solid var(--rule); }
+  .right { overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; background: var(--panel); }
+
+  /* sensors */
+  .sensors { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-bottom: 1px solid var(--rule); }
+  .tile { padding: 10px 12px 8px; border-right: 1px solid var(--rule); min-width: 0; }
+  .tile:last-child { border-right: 0; }
+  .tile .name { color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile .val { font: 600 20px/1.3 var(--mono); font-variant-numeric: tabular-nums; }
+  .tile .val small { font-size: 11px; color: var(--muted); font-weight: 400; margin-left: 3px; }
+  .tile.out .val { color: var(--alarm); }
+  .tile.bad .val { color: var(--alarm); }
+  .tile .range { color: var(--faint); font: 10px var(--mono); }
+  .tile canvas { width: 100%; height: 38px; display: block; margin-top: 4px; }
+
+  /* log */
+  .logwrap { display: grid; grid-template-rows: auto 1fr; min-height: 0; }
+  .loghead { display: flex; align-items: center; gap: 14px; padding: 8px 14px; border-bottom: 1px solid var(--rule); color: var(--muted); font-size: 12px; }
+  .loghead .legend { display: flex; gap: 12px; }
+  .loghead .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .loghead .legend i { width: 9px; height: 9px; border-radius: 2px; }
+  #log { overflow-y: auto; font: 12px/1.55 var(--mono); padding: 6px 0 24px; }
+  .ln { display: grid; grid-template-columns: 54px 34px minmax(0, 1fr); padding: 0 14px 0 0; border-left: 3px solid transparent; white-space: pre; }
+  .ln .no { color: var(--faint); text-align: right; padding-right: 8px; user-select: none; }
+  .ln .mk { display: flex; gap: 2px; align-items: center; user-select: none; }
+  .ln .mk i { width: 6px; height: 6px; border-radius: 50%; }
+  .ln .tx { overflow: hidden; text-overflow: ellipsis; }
+  .ln.inwin { border-left-color: var(--rule-2); background: rgba(255,255,255,.015); }
+  .k-alarm .tx { color: var(--alarm); font-weight: 600; }
+  .k-warn .tx { color: var(--warn); }
+  .k-event .tx { color: var(--info); }
+  .k-note .tx { color: #c9b8f0; }
+  .k-qc .tx { color: var(--muted); }
+  .ln.ev0 { background: rgba(54,195,207,.12); }
+  .ln.flash { animation: flash 1.2s ease-out; }
+  @keyframes flash { from { background: rgba(255,255,255,.18); } }
+  .ln.fresh { animation: fresh .6s ease-out; }
+  @keyframes fresh { from { background: rgba(88,166,255,.10); } }
+
+  /* panels */
+  .card { background: var(--bg); border: 1px solid var(--rule); border-radius: 10px; padding: 12px; }
+  .card h3 { margin: 0 0 10px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .card h3 .rhs { margin-left: auto; text-transform: none; letter-spacing: 0; font-weight: 400; }
+  .faults { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .fbtn { text-align: left; background: var(--panel-2); border: 1px solid var(--rule-2); border-radius: 8px; padding: 9px 10px; cursor: pointer; transition: border-color .15s, background .15s; }
+  .fbtn:hover:not(:disabled) { border-color: var(--alarm); background: #1d1416; }
+  .fbtn:disabled { opacity: .4; cursor: not-allowed; }
+  .fbtn b { display: block; font-size: 13px; }
+  .fbtn span { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+  .fbtn select { margin-top: 6px; background: var(--bg); border: 1px solid var(--rule-2); border-radius: 4px; padding: 1px 4px; font: 11px var(--mono); }
+  .ops { display: flex; gap: 8px; margin-top: 10px; }
+  .obtn { flex: 1; background: var(--panel-2); border: 1px solid var(--rule-2); border-radius: 8px; padding: 8px; cursor: pointer; }
+  .obtn:hover:not(:disabled) { border-color: var(--info); }
+  .obtn:disabled { opacity: .4; cursor: not-allowed; }
+  .obtn.repair:not(:disabled) { border-color: var(--ok); color: var(--ok); }
+  .obtn.repair:not(:disabled):hover { background: #12201a; }
+  .activity { margin-top: 10px; color: var(--muted); font-size: 12px; min-height: 17px; }
+  .activity b { color: var(--text); font-weight: 600; }
+
+  .verdict { border-left: 3px solid var(--mc, var(--m0)); }
+  .verdict .who { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .verdict .who b { font-size: 13px; }
+  .verdict .who code { color: var(--muted); font: 11px var(--mono); }
+  .verdict .who .lat { margin-left: auto; color: var(--muted); font: 11px var(--mono); display: flex; align-items: center; gap: 6px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
+  .dot.busy { background: var(--mc, var(--m0)); animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: .25; } }
+  .status { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+  .chip { font: 700 12px/1 var(--mono); letter-spacing: .08em; padding: 6px 10px; border-radius: 6px; text-transform: uppercase; }
+  .chip.normal { background: rgba(63,185,80,.14); color: var(--ok); }
+  .chip.warning { background: rgba(227,165,43,.16); color: var(--warn); }
+  .chip.alarm { background: rgba(248,81,73,.18); color: var(--alarm); }
+  .chip.invalid, .chip.none { background: var(--panel-2); color: var(--muted); }
+  .status .fault { font: 600 14px var(--mono); }
+  .kv { display: grid; grid-template-columns: 78px 1fr; gap: 4px 8px; font-size: 12px; }
+  .kv dt { color: var(--muted); }
+  .kv dd { margin: 0; font-family: var(--mono); overflow-wrap: anywhere; }
+  .evs { display: flex; flex-wrap: wrap; gap: 4px; }
+  .evs a { font: 11px var(--mono); padding: 1px 6px; border-radius: 4px; background: var(--panel-2); border: 1px solid var(--rule-2); color: var(--text); text-decoration: none; cursor: pointer; }
+  .evs a:hover { border-color: var(--mc, var(--m0)); }
+  .vfoot { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 11px; }
+  .agree { margin-left: auto; font-weight: 600; }
+  .agree.yes { color: var(--ok); } .agree.no { color: var(--alarm); }
+  .hist { display: flex; gap: 2px; margin-top: 8px; height: 10px; }
+  .hist i { flex: 1; max-width: 9px; border-radius: 1px; background: var(--faint); }
+  .hist i.normal { background: var(--ok); } .hist i.warning { background: var(--warn); } .hist i.alarm { background: var(--alarm); }
+  .hist i.miss { outline: 1px solid var(--text); outline-offset: -1px; opacity: .55; }
+  .err { color: var(--alarm); font: 11px var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .muted { color: var(--muted); }
+  .truthcard { border-left: 3px solid var(--truth); }
+  .truthcard[hidden], .tonly[hidden] { display: none; }
+  .empty { color: var(--muted); font-size: 12px; }
+  .empty code { font: 11px var(--mono); color: var(--text); background: var(--panel-2); padding: 2px 5px; border-radius: 4px; display: inline-block; margin-top: 6px; }
+  .conn { font-size: 11px; color: var(--alarm); }
+  @media (max-width: 1100px) { main { grid-template-columns: 1fr; } .right { border-top: 1px solid var(--rule); } .sensors { grid-template-columns: repeat(3, 1fr); } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><b>FL-200</b><span>Bottle filling line · live monitor</span></div>
+    <span class="pill st-RUN" id="mstate"><i></i><span>RUN</span></span>
+    <span class="offline" title="All inference runs on this machine">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2l12 12M5.5 8.5a3.5 3.5 0 014.6-.3M3 6a7 7 0 016.5-1.8M8 12h.01"/></svg>
+      local model · no cloud
+    </span>
+    <span class="conn" id="conn"></span>
+    <div class="spacer"></div>
+    <div class="hctl">controller
+      <div class="seg" id="fwseg"><button data-fw="fw3">fw3</button><button data-fw="fw2">fw2</button></div>
+    </div>
+    <div class="hctl">speed
+      <div class="seg" id="speedseg"><button data-s="2">0.5×</button><button data-s="1">1×</button><button data-s="0.5">2×</button><button data-s="0.25">4×</button></div>
+    </div>
+    <button class="iconbtn" id="pause">Pause</button>
+    <label class="switch" title="Show the simulator's ground truth (T)"><input type="checkbox" id="truthtoggle"> truth</label>
+  </header>
+
+  <main>
+    <section class="left">
+      <div class="sensors" id="sensors"></div>
+      <div class="logwrap">
+        <div class="loghead">
+          <span>Controller &amp; MES log</span>
+          <span class="legend" id="legend"></span>
+          <span class="spacer"></span>
+          <span id="winlabel" class="muted"></span>
+        </div>
+        <div id="log"></div>
+      </div>
+    </section>
+
+    <aside class="right">
+      <div class="card">
+        <h3>Inject fault <span class="rhs muted" id="busy"></span></h3>
+        <div class="faults">
+          <button class="fbtn" data-fault="bearing_wear"><b>Bearing wear</b><span>vibration → heat → trip</span></button>
+          <button class="fbtn" data-fault="motor_overload"><b>Motor overload</b><span>current &amp; winding temp</span></button>
+          <button class="fbtn" data-fault="valve_clog"><b>Valve clog</b><span>underfill on one valve</span>
+            <select id="valve" onclick="event.stopPropagation()">
+              <option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option>
+            </select></button>
+          <button class="fbtn" data-fault="conveyor_jam"><b>Conveyor jam</b><span>fast, speed collapses</span></button>
+          <button class="fbtn" data-fault="sensor_fault"><b>Sensor fault</b><span>looks bad, machine is fine</span>
+            <select id="sensor" onclick="event.stopPropagation()">
+              <option value="brg">bearing temp</option><option value="tmp">motor temp</option><option value="vib">vibration</option>
+            </select></button>
+        </div>
+        <div class="ops">
+          <button class="obtn" data-op="cip" title="Cleaning cycle: W-112 warnings are expected">CIP cleaning</button>
+          <button class="obtn" data-op="changeover" title="Planned stop and restart">Changeover</button>
+          <button class="obtn repair" id="repair" title="Fix the fault and restart the line">Repair &amp; restart</button>
+        </div>
+        <div class="activity" id="activity">Normal production. Inject a fault or run an operation; the traps (CIP, changeover) should stay <b>normal</b>.</div>
+      </div>
+
+      <div id="verdicts"></div>
+
+      <div class="card truthcard" id="truthcard" hidden>
+        <h3>Simulator truth <span class="rhs muted" id="truthwin"></span></h3>
+        <div id="truthbody"></div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<script>
+const MODEL_COLORS = ["var(--m0)", "var(--m1)", "var(--m2)"];
+const MODEL_HEX = ["#36c3cf", "#a77bf3", "#f0883e"];
+const MAX_LINES = 400;
+const S = { lines: new Map(), sensors: [], spec: {}, models: [], verdicts: [], busy: [], truth: null, state: null, showTruth: false, follow: true };
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const nice = (s) => String(s ?? "").replaceAll("_", " ");
+
+// ---------- sensors ----------
+const SENSOR_ORDER = ["vib", "brg", "tmp", "cur", "spd", "rej"];
+function buildSensors() {
+  $("#sensors").innerHTML = SENSOR_ORDER.map((k) => {
+    const s = S.spec[k];
+    return `<div class="tile" id="t-${k}"><div class="name">${esc(s.name)}</div>
+      <div class="val"><span>–</span><small>${esc(s.unit)}</small></div>
+      <div class="range">normal ${s.normal[0]}–${s.normal[1]}</div><canvas></canvas></div>`;
+  }).join("");
+}
+function fmtVal(k, v) {
+  if (typeof v === "string") return v;
+  if (k === "spd") return Math.round(v).toLocaleString("en-US");
+  return v.toFixed(k === "vib" || k === "rej" ? 2 : 1);
+}
+function drawSensors() {
+  const last = S.sensors[S.sensors.length - 1];
+  for (const k of SENSOR_ORDER) {
+    const tile = $("#t-" + k), s = S.spec[k];
+    if (!last) continue;
+    const v = last.values[k], st = last.values.st;
+    const [lo, hi] = s.normal;
+    const bad = typeof v === "string" || (typeof v === "number" && (v < 0 || v > 900 || (v === 0 && ["brg", "tmp"].includes(k)) || (v === 0 && k === "vib" && st === "RUN")));
+    const out = !bad && st === "RUN" && typeof v === "number" && (v < lo || v > hi);
+    tile.classList.toggle("bad", bad);
+    tile.classList.toggle("out", out);
+    $(".val span", tile).textContent = fmtVal(k, v);
+    spark($("canvas", tile), S.sensors.map((r) => r.values[k]), S.sensors.map((r) => r.values.st), lo, hi);
+  }
+}
+function spark(cv, vals, states, lo, hi) {
+  const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== w * dpr) { cv.width = w * dpr; cv.height = h * dpr; }
+  const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+  const span = hi - lo, ymin = Math.min(0, lo - span * 1.2), ymax = hi + span * 2.2;
+  const nums = vals.filter((v) => typeof v === "number" && v >= ymin && v <= ymax);
+  const dmin = Math.min(lo - span * 0.3, ...nums), dmax = Math.max(hi + span * 0.3, ...nums);
+  const y = (v) => h - 2 - ((v - dmin) / (dmax - dmin || 1)) * (h - 4);
+  const n = 120, x = (i) => (w * (i + n - vals.length)) / (n - 1);
+  c.fillStyle = "rgba(63,185,80,.08)"; c.fillRect(0, y(hi), w, y(lo) - y(hi));
+  c.strokeStyle = "rgba(63,185,80,.25)"; c.setLineDash([2, 3]); c.lineWidth = 1;
+  c.beginPath(); c.moveTo(0, y(hi)); c.lineTo(w, y(hi)); c.moveTo(0, y(lo)); c.lineTo(w, y(lo)); c.stroke(); c.setLineDash([]);
+  c.lineWidth = 1.5; c.strokeStyle = "#9fb0c4"; c.beginPath(); let pen = false;
+  vals.forEach((v, i) => {
+    if (typeof v !== "number" || v < ymin || v > ymax) { pen = false; return; }
+    pen ? c.lineTo(x(i), y(v)) : c.moveTo(x(i), y(v)); pen = true;
+  });
+  c.stroke();
+  c.fillStyle = "#f85149";
+  vals.forEach((v, i) => {
+    if (typeof v === "number" && v >= ymin && v <= ymax) { if ((v > hi || v < lo) && states[i] === "RUN") { c.beginPath(); c.arc(x(i), y(v), 1.6, 0, 7); c.fill(); } return; }
+    c.fillRect(x(i) - 1, typeof v === "number" && v < ymin ? h - 4 : 0, 2, 4);
+  });
+}
+
+// ---------- log ----------
+const logEl = $("#log");
+logEl.addEventListener("scroll", () => { S.follow = logEl.scrollHeight - logEl.scrollTop - logEl.clientHeight < 40; });
+function addLines(lines, fresh) {
+  const frag = document.createDocumentFragment();
+  for (const l of lines) {
+    const el = document.createElement("div");
+    el.className = `ln k-${l.kind}${fresh ? " fresh" : ""}`;
+    el.dataset.id = l.id;
+    el.innerHTML = `<span class="no">${l.id}</span><span class="mk"></span><span class="tx">${esc(l.text)}</span>`;
+    el.title = l.text;
+    S.lines.set(l.id, { ...l, el });
+    frag.appendChild(el);
+  }
+  logEl.appendChild(frag);
+  while (S.lines.size > MAX_LINES) { const [id, l] = S.lines.entries().next().value; l.el.remove(); S.lines.delete(id); }
+  paintMarks();
+  if (S.follow) logEl.scrollTop = logEl.scrollHeight;
+}
+function paintMarks() {
+  const ev = S.verdicts.map((v) => new Set(v?.evidence_ids || []));
+  const truthEv = new Set(S.showTruth && S.truth ? S.truth.evidence_ids : []);
+  const win = S.verdicts[0] || (S.showTruth ? S.truth : null);
+  for (const [id, l] of S.lines) {
+    const marks = ev.map((set, i) => set.has(id) ? `<i style="background:${MODEL_HEX[i]}" title="${esc(S.models[i]?.label)} evidence"></i>` : "").join("")
+      + (truthEv.has(id) ? `<i style="background:transparent;border:1.5px solid #e6edf3;width:7px;height:7px" title="truth evidence"></i>` : "");
+    if (l._marks !== marks) { $(".mk", l.el).innerHTML = marks; l._marks = marks; }
+    l.el.classList.toggle("ev0", ev[0]?.has(id) || false);
+    l.el.classList.toggle("inwin", !!win && id >= win.start && id <= win.end);
+  }
+  $("#winlabel").textContent = win ? `window ${win.start}–${win.end} (30 lines)` : "";
+}
+function jumpTo(id) {
+  const l = S.lines.get(id);
+  if (!l) return;
+  S.follow = false;
+  l.el.scrollIntoView({ block: "center", behavior: "smooth" });
+  l.el.classList.remove("flash"); void l.el.offsetWidth; l.el.classList.add("flash");
+}
+
+// ---------- verdicts ----------
+function buildVerdicts() {
+  const wrap = $("#verdicts");
+  if (!S.models.length) {
+    wrap.innerHTML = `<div class="card"><h3>Model</h3><div class="empty">No model connected. Showing the simulator only.<br>
+      <code>python -m app --model Fine-tuned http://localhost:8080/v1 fl200</code></div></div>`;
+    return;
+  }
+  wrap.innerHTML = S.models.map((m, i) => `<div class="card verdict" id="v-${i}" style="--mc:${MODEL_COLORS[i]}; margin-bottom:14px">
+      <div class="who"><b>${esc(m.label)}</b><code>${esc(m.model)}</code><span class="lat"><span class="dot"></span><span class="t">waiting for 30 lines…</span></span></div>
+      <div class="body"></div></div>`).join("");
+  $("#legend").innerHTML = S.models.map((m, i) => `<span><i style="background:${MODEL_HEX[i]}"></i>${esc(m.label)} evidence</span>`).join("")
+    + `<span class="tonly" ${S.showTruth ? "" : "hidden"}><i style="border:1.5px solid #e6edf3"></i>truth</span>`;
+}
+function verdictBody(v, pred, isTruth) {
+  if (!pred) return `<div class="status"><span class="chip invalid">invalid</span></div><div class="err">${esc((v.raw || "").slice(0, 400)) || "empty response"}</div>`;
+  const ids = isTruth ? v.evidence_ids : v.evidence_ids;
+  const status = ["normal", "warning", "alarm"].includes(pred.status) ? pred.status : "invalid";
+  return `<div class="status"><span class="chip ${status}">${esc(pred.status ?? "?")}</span><span class="fault">${esc(nice(pred.fault))}</span></div>
+    <dl class="kv"><dt>component</dt><dd>${esc(pred.component)}</dd><dt>action</dt><dd>${esc(pred.action)}</dd>
+    <dt>evidence</dt><dd class="evs">${(ids || []).map((id) => `<a data-jump="${id}">#${id}</a>`).join("") || '<span class="muted">—</span>'}</dd></dl>`;
+}
+function renderVerdict(i) {
+  const v = S.verdicts[i], card = $("#v-" + i);
+  if (!card) return;
+  const busy = S.busy[i];
+  $(".dot", card).classList.toggle("busy", !!busy);
+  if (!v) { $(".t", card).textContent = busy ? "analyzing…" : "waiting for 30 lines…"; return; }
+  $(".t", card).textContent = busy ? `analyzing… · last ${v.latency_s}s` : `${v.latency_s}s`;
+  if (v.error) {
+    $(".body", card).innerHTML = `<div class="err">${esc(v.error)}</div><div class="muted" style="margin-top:6px;font-size:11px">Is the endpoint running? ${esc(S.models[i].base_url)}</div>`;
+    return;
+  }
+  const newest = S.lines.size ? [...S.lines.keys()].pop() : v.end;
+  const lag = Math.max(0, newest - v.end), st = v.stats;
+  const pct = st.analyzed ? Math.round((100 * st.agreed) / st.analyzed) : 0;
+  $(".body", card).innerHTML = verdictBody(v, v.verdict, false) + `
+    <div class="vfoot"><span>window ${v.start}–${v.end}${lag ? ` · ${lag} lines behind` : ""}</span>
+      <span class="agree tonly ${v.agrees ? "yes" : "no"}" ${S.showTruth ? "" : "hidden"}>${v.agrees ? "✓ matches truth" : "✗ differs from truth"}</span></div>
+    <div class="vfoot tonly" style="border:0;padding-top:0;margin-top:4px" ${S.showTruth ? "" : "hidden"}><span>agreement with truth</span><span class="agree" style="color:var(--text)">${st.agreed}/${st.analyzed} · ${pct}%</span></div>
+    <div class="hist">${st.history.map(([s, ok]) => `<i class="${esc(s)} ${S.showTruth && !ok ? "miss" : ""}" title="${esc(s)}${ok ? "" : " (differs from truth)"}"></i>`).join("")}</div>`;
+}
+function renderTruth() {
+  const card = $("#truthcard");
+  card.hidden = !S.showTruth;
+  document.querySelectorAll(".tonly").forEach((el) => (el.hidden = !S.showTruth));
+  if (!S.showTruth || !S.truth) return;
+  $("#truthwin").textContent = `window ${S.truth.start}–${S.truth.end}`;
+  $("#truthbody").innerHTML = verdictBody(S.truth, S.truth.truth, true);
+}
+
+// ---------- state & controls ----------
+function renderState() {
+  const st = S.state; if (!st) return;
+  const pill = $("#mstate"); pill.className = "pill st-" + st.machine_state; $("span", pill).textContent = st.machine_state;
+  document.querySelectorAll(".fbtn").forEach((b) => (b.disabled = !st.can_inject));
+  document.querySelectorAll(".obtn[data-op]").forEach((b) => (b.disabled = !st.can_context));
+  $("#repair").disabled = !st.can_repair;
+  document.querySelectorAll("#fwseg button").forEach((b) => { b.classList.toggle("on", b.dataset.fw === st.firmware); b.disabled = !st.can_firmware; });
+  document.querySelectorAll("#speedseg button").forEach((b) => b.classList.toggle("on", Math.abs(+b.dataset.s - st.speed) < 1e-6));
+  $("#pause").textContent = st.paused ? "Resume" : "Pause";
+  const label = { cip: "CIP cleaning running", changeover: "changeover running", repair: "repair & restart running" };
+  $("#busy").textContent = st.busy ? (label[st.busy] || `${nice(st.busy)} developing`) : st.mode === "tripped" ? "line tripped — repair to restart" : st.mode === "sensor_lost" ? "sensor lost — repair it" : "";
+}
+async function post(path, body = {}) {
+  const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const data = await r.json();
+  if (!r.ok) { $("#activity").innerHTML = `<span class="err">${esc(data.error)}</span>`; return null; }
+  S.state = data; renderState(); return data;
+}
+document.querySelectorAll(".fbtn").forEach((b) => b.addEventListener("click", () => {
+  const fault = b.dataset.fault, body = { fault };
+  if (fault === "valve_clog") body.valve = +$("#valve").value;
+  if (fault === "sensor_fault") body.sensor = $("#sensor").value;
+  post("/api/inject", body);
+}));
+document.querySelectorAll(".obtn[data-op]").forEach((b) => b.addEventListener("click", () => post("/api/operate", { op: b.dataset.op })));
+$("#repair").addEventListener("click", () => post("/api/repair"));
+document.querySelectorAll("#fwseg button").forEach((b) => b.addEventListener("click", () => post("/api/firmware", { firmware: b.dataset.fw })));
+document.querySelectorAll("#speedseg button").forEach((b) => b.addEventListener("click", () => post("/api/speed", { seconds: +b.dataset.s })));
+$("#pause").addEventListener("click", () => post("/api/pause", { paused: !S.state?.paused }));
+function setTruth(on) { S.showTruth = on; $("#truthtoggle").checked = on; renderTruth(); paintMarks(); S.models.forEach((_, i) => renderVerdict(i)); }
+$("#truthtoggle").addEventListener("change", (e) => setTruth(e.target.checked));
+document.addEventListener("keydown", (e) => { if (e.key === "t" && !e.metaKey && !e.ctrlKey && e.target.tagName !== "INPUT") setTruth(!S.showTruth); });
+document.addEventListener("click", (e) => { const a = e.target.closest("[data-jump]"); if (a) jumpTo(+a.dataset.jump); });
+
+function activity(a) {
+  const what = {
+    inject: () => `Injected <b>${esc(nice(a.fault))}</b>${a.valve ? ` on valve V${a.valve}` : ""}${a.sensor ? ` on sensor ${esc(a.sensor)}` : ""}. Watch the symptoms build up.`,
+    operate: () => a.op === "cip" ? "Started <b>CIP cleaning</b>. W-112 warnings are expected and should stay <b>normal</b>." : "Started a <b>format changeover</b>. A planned stop should stay <b>normal</b>.",
+    repair: () => "<b>Repair</b> done, line restarting. Run-up vibration is normal.",
+  }[a.action];
+  if (what) $("#activity").innerHTML = what();
+}
+
+// ---------- stream ----------
+function connect() {
+  const es = new EventSource("/events");
+  es.onopen = () => ($("#conn").textContent = "");
+  es.onerror = () => ($("#conn").textContent = "reconnecting…");
+  es.addEventListener("snapshot", (e) => {
+    const d = JSON.parse(e.data);
+    S.spec = d.sensor_spec; S.models = d.models; S.verdicts = d.verdicts; S.busy = d.models.map(() => false);
+    S.sensors = d.sensors; S.truth = d.truth; S.state = d.state;
+    S.lines.forEach((l) => l.el.remove()); S.lines.clear();
+    buildSensors(); buildVerdicts(); addLines(d.lines, false); drawSensors(); renderState(); renderTruth();
+    S.models.forEach((_, i) => renderVerdict(i));
+    if (S.state.mode === "fault_developing") $("#activity").innerHTML = `<b>${esc(nice(S.state.busy))}</b> is developing. Watch the symptoms build up.`;
+    else if (S.state.mode === "tripped") $("#activity").innerHTML = "The line is <b>tripped</b>. Click <b>Repair &amp; restart</b>.";
+    else if (S.state.mode === "sensor_lost") $("#activity").innerHTML = "A sensor signal is <b>lost</b>. Click <b>Repair &amp; restart</b>.";
+  });
+  es.addEventListener("lines", (e) => {
+    const d = JSON.parse(e.data);
+    addLines(d.lines, true);
+    S.sensors.push(...d.sensors); if (S.sensors.length > 120) S.sensors.splice(0, S.sensors.length - 120);
+    drawSensors();
+    S.models.forEach((_, i) => renderVerdict(i));
+  });
+  es.addEventListener("truth", (e) => { S.truth = JSON.parse(e.data); renderTruth(); if (S.showTruth) paintMarks(); });
+  es.addEventListener("state", (e) => { S.state = JSON.parse(e.data); renderState(); });
+  es.addEventListener("activity", (e) => activity(JSON.parse(e.data)));
+  es.addEventListener("analyzing", (e) => { const d = JSON.parse(e.data); S.busy[d.model] = true; renderVerdict(d.model); });
+  es.addEventListener("verdict", (e) => {
+    const v = JSON.parse(e.data); S.verdicts[v.model] = v; S.busy[v.model] = false;
+    renderVerdict(v.model); paintMarks();
+  });
+}
+window.addEventListener("resize", drawSensors);
+if (new URLSearchParams(location.search).has("truth")) { S.showTruth = true; $("#truthtoggle").checked = true; }
+connect();
+</script>
+</body>
+</html>

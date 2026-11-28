@@ -68,6 +68,10 @@ class Line:
     sign: bool = False  # observable symptom of the injected fault
     anchor: int | None = None  # index of a line this one only makes sense with (e.g. START for run-up)
     priority: int = 0  # how strong a piece of evidence it is (alarm > warn > note > qc > reading)
+    tick: int = 0  # simulator tick the line belongs to
+    fault: str | None = None  # set on symptom lines: which fault they show
+    component: str | None = None
+    values: dict | None = None  # sensor values, on reading lines
 
 
 @dataclass
@@ -108,7 +112,8 @@ class Simulator:
 
     def __post_init__(self) -> None:
         self.rng = random.Random(self.scenario.seed)
-        self.t = datetime(2026, 11, 28, self.rng.randint(5, 20), self.rng.randint(0, 59), 0)
+        self.t0 = datetime(2026, 11, 28, self.rng.randint(5, 20), self.rng.randint(0, 59), 0)
+        self.t = self.t0
         self.lines: list[Line] = []
         self.state = "RUN"
         self.tick_no = 0
@@ -133,8 +138,12 @@ class Simulator:
             return v
         return f"{v:.{digits}f}"
 
-    def _emit(self, text: str, kind: str, sign: bool = False, anchor: int | None = None) -> int:
-        self.lines.append(Line(text, kind, sign, anchor, PRIORITY[kind] if sign else 0))
+    def _emit(self, text: str, kind: str, sign: bool = False, anchor: int | None = None, values: dict | None = None) -> int:
+        line = Line(text, kind, sign, anchor, PRIORITY[kind] if sign else 0, tick=self.tick_no, values=values)
+        if sign:
+            line.fault = self.scenario.fault
+            line.component = self.scenario.component(self.spec)
+        self.lines.append(line)
         return len(self.lines) - 1
 
     def reading(self, v: dict, sign: bool = False, anchor: int | None = None) -> int:
@@ -147,7 +156,7 @@ class Simulator:
         else:
             keys = ["vib", "brg", "tmp", "cur", "spd", "rej"]
             text = f"{self._ts()} FL200 SNS " + " ".join(f"{k}={x}" for k, x in zip(keys, vals)) + f" st={self.state}"
-        return self._emit(text, "reading", sign, anchor)
+        return self._emit(text, "reading", sign, anchor, values={**v, "st": self.state})
 
     def code(self, code: str, detail: str = "", sign: bool = False, anchor: int | None = None, sec: int = 0) -> int:
         tag, t3, t2 = CODE_FMT[code]

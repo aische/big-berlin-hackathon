@@ -29,6 +29,7 @@ machine_spec.yaml        the fictional manual (domain knowledge)
 sim/simulator.py         machine dynamics, fault injection, log formatting
 sim/dataset.py           30-line windows, labels, system prompt, distil labs files
 sim/__main__.py          CLI: stream | dataset | prompt
+app/                     live dashboard: python -m app (stdlib server + static/index.html)
 data/train.jsonl         8 seed examples (one per fault + tricky normals)
 data/test.jsonl          150 held-out windows, ground truth from the simulator
 data/sim_train.jsonl     1,500 simulator-labelled windows (optional training set)
@@ -57,6 +58,31 @@ python eval/run_model.py --base-url https://generativelanguage.googleapis.com/v1
     --model gemini-2.5-flash --api-key-env GEMINI_API_KEY --out eval/preds/gemini.jsonl
 python eval/score.py eval/preds/*.jsonl --by-class
 ```
+
+## Live dashboard
+
+```bash
+# simulator only (ground truth, no model)
+python -m app
+# one model, or several side by side (fine-tuned vs base)
+python -m app --model Fine-tuned http://localhost:8080/v1 fl200 \
+              --model Base http://localhost:11434/v1 phi4-mini:3.8b
+```
+
+Open http://127.0.0.1:8000 (add `?truth` to start with the simulator's truth shown). The app uses only the
+Python standard library and a single self-contained HTML page, so it runs with Wi-Fi off.
+
+- **Inject fault**: bearing wear, motor overload, valve clog (pick the valve), conveyor jam, sensor fault (pick the sensor)
+- **Traps**: CIP cleaning and format changeover should stay *normal*
+- **Repair & restart**: works mid-fault (early maintenance) or after a trip. Unacknowledged alarms repeat until repaired
+- Each model analyzes the latest 30-line window in the background. Evidence lines are marked in the log;
+  click an evidence chip to jump to it
+- **Truth** toggle (`T`): shows the simulator's label, whether each verdict matches it, and each model's running agreement rate
+- Speed 0.5x to 4x (1x = one 30 s log interval per second), pause, and a switch between controller firmwares fw3 and fw2
+
+Demo flow: start normally, run a CIP cycle (the base model raises false alarms, the fine-tuned one stays normal),
+inject bearing wear (warning before the E-431 trip), repair, inject a sensor fault (the right answer is
+"replace the sensor", not the bearing).
 
 ## Model output
 

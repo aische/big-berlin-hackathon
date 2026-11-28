@@ -22,21 +22,27 @@ def window_valid(lines: list[Line], start: int, end: int) -> bool:
     return all(ln.anchor is None or start <= ln.anchor <= end for ln in lines[start : end + 1])
 
 
-def label(lines: list[Line], start: int, end: int, scenario: Scenario, spec: dict) -> dict:
-    win = lines[start : end + 1]
+def label_window(win: list[Line], spec: dict) -> dict:
+    """Ground truth for a window, derived from the symptom lines in it (the latest fault wins)."""
     signs = [(i, ln) for i, ln in enumerate(win, 1) if ln.sign]
     if not signs:
         return {"status": "normal", "fault": "none", "component": "none", "action": "none", "evidence": []}
+    fault, component = signs[-1][1].fault, signs[-1][1].component
+    signs = [(i, ln) for i, ln in signs if ln.fault == fault]
     status = "alarm" if any(ln.kind == "alarm" for _, ln in signs) else "warning"
     # strongest evidence first, latest first within a kind; then back to line order
     ranked = sorted(signs, key=lambda x: (-x[1].priority, -x[0]))[:MAX_EVIDENCE]
     return {
         "status": status,
-        "fault": scenario.fault,
-        "component": scenario.component(spec),
-        "action": spec["faults"][scenario.fault]["action"][status],
+        "fault": fault,
+        "component": component,
+        "action": spec["faults"][fault]["action"][status],
         "evidence": sorted(i for i, _ in ranked),
     }
+
+
+def label(lines: list[Line], start: int, end: int, scenario: Scenario, spec: dict) -> dict:
+    return label_window(lines[start : end + 1], spec)
 
 
 def answer_json(lbl: dict) -> str:
