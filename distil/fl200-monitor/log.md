@@ -3,7 +3,7 @@
 Entry: B (upload: simulator-labelled rows)   ·   Backend: CLI
 Task type: question-answering (JSON output)   ·   Teacher: zai.glm-5.3-low-thinking   ·   Student(s): Qwen3.5-2B (main), Qwen3.5-0.8B (planned, parallel)
 Metric: llm-as-a-judge (reference-based, graded 5 criteria)   ·   Judge: zai.glm-5.3-low-thinking, rubric in job_description.json
-Budget: $80 (user decision 2026-11-28) and 4–6 iterations   ·   Spent: $9.24
+Budget: $80 (user decision 2026-11-28) and 4–6 iterations   ·   Spent: $48.43
 Review thresholds: hackathon mode, blind review of smokes skipped (read smoke rows directly)
 Run sizes: smoke 128 rows, first train set 1,500 rows, top-up 300–700 rows, 3,000 max
 Scope: ../../docs/use-case.md (task, input inventory, costly mistakes, open questions) · Coverage table: -
@@ -30,6 +30,8 @@ Best model: - · Best Dataset: -
 | TE1 | TeacherEvaluation | a843f5df-400c-48cb-8e43-dc5f1f51dc6f | D0 | GLM-5.3 low-thinking, job description v1, run 1 | 2.96 | 0.967 |
 | TE2 | TeacherEvaluation | 6b53088d-86ac-46bb-ad0c-7d6972a31566 | D0 | GLM-5.3 low-thinking, job description v1, run 2 (noise) | 2.96 | 0.960 |
 | S1 | Dataset (synthgen train, smoke) | 284d2053-98ea-4f54-b38a-5470df8bed03 | D0 | smoke-1: 128 rows, iteration-1 settings (side branch, not a parent) | 3.32 | done: +225 rows, 91% validator pass |
+| P1 | SLM (pilot, throwaway) | 6ef85e4c-e480-490a-957d-40e0ef6cbd23 | S1 | Qwen3.5-2B on the 233 smoke rows: early comparison and deployment-path test | 0.32 | running |
+| D1 | Dataset (synthgen train, full) | 74007d28-6c54-4142-a9f5-17cd5fbeb15b | D0 | full-1: 1,500 rows, smoke-1 settings + fixes | 38.87 | running |
 
 ## Ledger
 
@@ -47,3 +49,4 @@ Best model: - · Best Dataset: -
 - 2026-11-28: iteration 1 settings written (synthetic-data-generation-train/smoke-1). Priced: smoke 128 rows $3.32, full 1,500 rows $38.87. Training not priced yet (needs the generated rows); estimate from token counts ~$20-30 per 2B training because the 1,300-token system prompt is in every row.
 - 2026-11-28: user approved the smoke. Submitted smoke-1 (284d2053-98ea-4f54-b38a-5470df8bed03) on D0, $3.32.
 - 2026-11-28: smoke-1 done (see run.md): format and labels pass on all 225 rows; fixes needed: alarm-line texts (5 label leaks), controller thresholds, sensor set brg/tmp/vib, mix (CIP 1, bearing alarm 6, normals 13%).
+- 2026-11-28: training is far cheaper than estimated: $0.32 for 233 rows x 2 epochs (1.24M SFT tokens, medium tier); 1,500 rows will be ~$2. User approved both: pilot training P1 on S1 ($0.32) and full-1 D1 on D0 with the smoke fixes, not re-smoked ($38.87).
