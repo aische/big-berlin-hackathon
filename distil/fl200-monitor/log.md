@@ -3,7 +3,7 @@
 Entry: B (upload: simulator-labelled rows)   ·   Backend: CLI
 Task type: question-answering (JSON output)   ·   Teacher: zai.glm-5.3-low-thinking   ·   Student(s): Qwen3.5-2B (main), Qwen3.5-0.8B (planned, parallel)
 Metric: llm-as-a-judge (reference-based, graded 5 criteria)   ·   Judge: zai.glm-5.3-low-thinking, rubric in job_description.json
-Budget: $80 (user decision 2026-11-28) and 4–6 iterations   ·   Spent: $3.15 actually charged (balance $196.85); dry-run estimates of submitted jobs sum to $48.43
+Budget: $80 (user decision 2026-11-28) and 4–6 iterations   ·   Spent: $0.32 actually charged (balance $199.68; the failed trainings were refunded); dry-run estimates of submitted jobs sum to $48.43
 Review thresholds: hackathon mode, blind review of smokes skipped (read smoke rows directly)
 Run sizes: smoke 128 rows, first train set 1,500 rows, top-up 300–700 rows, 3,000 max
 Scope: ../../docs/use-case.md (task, input inventory, costly mistakes, open questions) · Coverage table: -
@@ -33,8 +33,8 @@ Best model: - · Best Dataset: d3a0bab5-30fa-4fcb-a963-7a9e6e978dec (D2, 1,512 t
 | P1 | SLM (pilot, throwaway) | 6ef85e4c-e480-490a-957d-40e0ef6cbd23 | S1 | Qwen3.5-2B on the 233 smoke rows: early comparison and deployment-path test | 0.32 | 0.911 (base 0.588) |
 | D1 | Dataset (synthgen train, full) | 74007d28-6c54-4142-a9f5-17cd5fbeb15b | D0 | full-1: 1,500 rows, smoke-1 settings + fixes | 38.87 | done: +1,508 rows, 95% validator pass |
 | D2 | Dataset (upload) | d3a0bab5-30fa-4fcb-a963-7a9e6e978dec | none (from D1) | D1 minus 4 rows with 31 lines (dataset-uploads/d2-full1-clean/filter.py): 1,512 train, same 150 test | 0 | done |
-| M1 | SLM | 50e20bca-9ce2-4b0c-9081-428487656669 | D2 | iteration 1, Qwen3.5-2B | 2.03 est. | running |
-| M2 | SLM | 3a1c338f-d8b2-44c9-935d-7c124bffdddb | D2 | iteration 1, Qwen3.5-0.8B | 0.81 est. | running |
+| M1 | SLM | 50e20bca-9ce2-4b0c-9081-428487656669 | D2 | iteration 1, Qwen3.5-2B | 2.03 est., refunded | JOB_FAILURE (platform) |
+| M2 | SLM | 3a1c338f-d8b2-44c9-935d-7c124bffdddb | D2 | iteration 1, Qwen3.5-0.8B | 0.81 est., refunded | JOB_FAILURE (platform) |
 
 ## Ledger
 
@@ -63,3 +63,4 @@ Target 0.963 · Noise: evaluation ±0.007, training not measured · Base: from t
 - 2026-11-28: correction (user noticed): the balance shows only the pilot training charged ($200.00 -> $199.68). Teacher evaluations, smoke-1 and full-1 (GLM-5.3 teacher jobs, estimates $5.92 + $3.32 + $38.87) were not charged, contrary to platform.md (charged at submission). Cause unknown, possibly hackathon pricing for the teacher. From now on track actual charges via `distil billing balance` after each submission; estimates separately.
 - 2026-11-28: user approved both iteration-1 trainings. Submitted M1 Qwen3.5-2B (50e20bca-9ce2-4b0c-9081-428487656669) and M2 Qwen3.5-0.8B (3a1c338f-d8b2-44c9-935d-7c124bffdddb) on D2. Balance right after: $199.68 (not charged yet). Pilot timing: ~33 min GPU queue/setup, 156 s training for 233 rows x 2 epochs.
 - 2026-11-28: pilot P1 done: llm-as-a-judge base 0.588 -> tuned 0.911; local strict 'all' 0.893 vs stock 2B 0.233; traps 13/15. Balance now $196.85: the two iteration-1 trainings ($2.03 + $0.81) were charged a few minutes after submission; teacher jobs still uncharged.
+- 2026-11-28: M1 and M2 both JOB_FAILURE before training started: platform-side SkyPilot error on every launch attempt (`InvalidSkyPilotConfigError ... Found unsupported field 'max_launching_jobs_per_user'` in the API server's jobs config). Not caused by our config or data (the pilot on the same settings trained at 19:53 UTC). Both refunded: balance back to $199.68. Logs: model-training/it1-*/output/job.log.

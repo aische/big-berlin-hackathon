@@ -1,0 +1,183 @@
+sky.exceptions.InvalidSkyPilotConfigError: Failed to override the SkyPilot config on API server with your local SkyPilot config:
+=== SkyPilot config on API server ===
+kubernetes:
+  autoscaler: gke
+
+nebius:
+  region_configs:
+    eu-north1:
+      project_id: project-e00yse21pr00tygcnfqgex
+
+jobs:
+  max_launching_jobs_per_user: 25
+
+=== Your local SkyPilot config ===
+kubernetes:
+  pricing:
+    accelerators:
+      A100-80GB: 5.0
+
+Details: Invalid config. See: https://docs.skypilot.co/en/latest/reference/config.html. Error: Found unsupported field 'max_launching_jobs_per_user'.
+sky.exceptions.InvalidSkyPilotConfigError: Failed to override the SkyPilot config on API server with your local SkyPilot config:
+=== SkyPilot config on API server ===
+kubernetes:
+  autoscaler: gke
+
+nebius:
+  region_configs:
+    eu-north1:
+      project_id: project-e00yse21pr00tygcnfqgex
+
+jobs:
+  max_launching_jobs_per_user: 25
+
+=== Your local SkyPilot config ===
+kubernetes:
+  pricing:
+    accelerators:
+      A100-80GB: 5.0
+
+Details: Invalid config. See: https://docs.skypilot.co/en/latest/reference/config.html. Error: Found unsupported field 'max_launching_jobs_per_user'.
+sky.exceptions.InvalidSkyPilotConfigError: Failed to override the SkyPilot config on API server with your local SkyPilot config:
+=== SkyPilot config on API server ===
+kubernetes:
+  autoscaler: gke
+
+nebius:
+  region_configs:
+    eu-north1:
+      project_id: project-e00yse21pr00tygcnfqgex
+
+jobs:
+  max_launching_jobs_per_user: 25
+
+=== Your local SkyPilot config ===
+kubernetes:
+  pricing:
+    accelerators:
+      A100-80GB: 5.0
+
+Details: Invalid config. See: https://docs.skypilot.co/en/latest/reference/config.html. Error: Found unsupported field 'max_launching_jobs_per_user'.
+sky.exceptions.InvalidSkyPilotConfigError: Failed to override the SkyPilot config on API server with your local SkyPilot config:
+=== SkyPilot config on API server ===
+kubernetes:
+  autoscaler: gke
+
+nebius:
+  region_configs:
+    eu-north1:
+      project_id: project-e00yse21pr00tygcnfqgex
+
+jobs:
+  max_launching_jobs_per_user: 25
+
+=== Your local SkyPilot config ===
+kubernetes:
+  pricing:
+    accelerators:
+      A100-80GB: 5.0
+
+Details: Invalid config. See: https://docs.skypilot.co/en/latest/reference/config.html. Error: Found unsupported field 'max_launching_jobs_per_user'.
+sky.exceptions.InvalidSkyPilotConfigError: Failed to override the SkyPilot config on API server with your local SkyPilot config:
+=== SkyPilot config on API server ===
+kubernetes:
+  autoscaler: gke
+
+nebius:
+  region_configs:
+    eu-north1:
+      project_id: project-e00yse21pr00tygcnfqgex
+
+jobs:
+  max_launching_jobs_per_user: 25
+
+=== Your local SkyPilot config ===
+kubernetes:
+  pricing:
+    accelerators:
+      A100-80GB: 5.0
+
+Details: Invalid config. See: https://docs.skypilot.co/en/latest/reference/config.html. Error: Found unsupported field 'max_launching_jobs_per_user'.
+/usr/local/lib/python3.13/site-packages/google_crc32c/__init__.py:32: RuntimeWarning: As the c extension couldn't be imported, `google-crc32c` is using a pure python implementation that is significantly slower. If possible, please configure a c build environment and compile the extension
+  warnings.warn(_SLOW_CRC32C_WARNING, RuntimeWarning)
+sky.exceptions.InvalidSkyPilotConfigError: Failed to override the SkyPilot config on API server with your local SkyPilot config:
+=== SkyPilot config on API server ===
+kubernetes:
+  autoscaler: gke
+
+nebius:
+  region_configs:
+    eu-north1:
+      project_id: project-e00yse21pr00tygcnfqgex
+
+jobs:
+  max_launching_jobs_per_user: 25
+
+=== Your local SkyPilot config ===
+kubernetes:
+  pricing:
+    accelerators:
+      A100-80GB: 5.0
+
+Details: Invalid config. See: https://docs.skypilot.co/en/latest/reference/config.html. Error: Found unsupported field 'max_launching_jobs_per_user'.
+sky.exceptions.InvalidSkyPilotConfigError: Failed to override the SkyPilot config on API server with your local SkyPilot config:
+=== SkyPilot config on API server ===
+kubernetes:
+  autoscaler: gke
+
+nebius:
+  region_configs:
+    eu-north1:
+      project_id: project-e00yse21pr00tygcnfqgex
+
+jobs:
+  max_launching_jobs_per_user: 25
+
+=== Your local SkyPilot config ===
+kubernetes:
+  pricing:
+    accelerators:
+      A100-80GB: 5.0
+
+Details: Invalid config. See: https://docs.skypilot.co/en/latest/reference/config.html. Error: Found unsupported field 'max_launching_jobs_per_user'.
+sky.exceptions.InvalidSkyPilotConfigError: Failed to override the SkyPilot config on API server with your local SkyPilot config:
+=== SkyPilot config on API server ===
+kubernetes:
+  autoscaler: gke
+
+nebius:
+  region_configs:
+    eu-north1:
+      project_id: project-e00yse21pr00tygcnfqgex
+
+jobs:
+  max_launching_jobs_per_user: 25
+
+=== Your local SkyPilot config ===
+kubernetes:
+  pricing:
+    accelerators:
+      A100-80GB: 5.0
+
+Details: Invalid config. See: https://docs.skypilot.co/en/latest/reference/config.html. Error: Found unsupported field 'max_launching_jobs_per_user'.
+sky.exceptions.InvalidSkyPilotConfigError: Failed to override the SkyPilot config on API server with your local SkyPilot config:
+=== SkyPilot config on API server ===
+kubernetes:
+  autoscaler: gke
+
+nebius:
+  region_configs:
+    eu-north1:
+      project_id: project-e00yse21pr00tygcnfqgex
+
+jobs:
+  max_launching_jobs_per_user: 25
+
+=== Your local SkyPilot config ===
+kubernetes:
+  pricing:
+    accelerators:
+      A100-80GB: 5.0
+
+Details: Invalid config. See: https://docs.skypilot.co/en/latest/reference/config.html. Error: Found unsupported field 'max_launching_jobs_per_user'.
+
