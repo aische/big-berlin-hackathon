@@ -189,6 +189,12 @@ class LiveMachine:
             start = end - WINDOW + 1
             return start, list(self.sim.lines[start : end + 1])
 
+    def clock(self, idx: int) -> str:
+        """Simulated wall-clock time (HH:MM:SS) of the line at global index idx."""
+        sim = self.sim
+        t = sim.t0 + timedelta(seconds=sim.spec["log_interval_seconds"] * sim.lines[idx].tick)
+        return t.strftime("%H:%M:%S")
+
     def truth(self, win: list[Line]) -> dict:
         return label_window(win, self.spec)
 

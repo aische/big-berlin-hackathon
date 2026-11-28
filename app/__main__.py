@@ -43,7 +43,9 @@ class Hub:
         self.lock = threading.Lock()
         self.cond = threading.Condition()
         self.latest_end = -1
-        self.recent = deque(maxlen=400)
+        self.recent = deque(maxlen=1500)
+        self.alerts: list[dict] = []  # incidents, oldest first
+        self.open_alert: dict[int, dict] = {}  # model idx (-1 = truth) -> its open incident
         self.sensors = deque(maxlen=120)
         self.truth: dict | None = None
         self.workers: list[ModelWorker] = []
@@ -75,10 +77,43 @@ class Hub:
             "state": self.full_state(),
             "truth": self.truth,
             "verdicts": [w.last_verdict for w in self.workers],
+            "alerts": self.alerts[-300:],
             "models": [{"label": m.label, "model": m.model, "base_url": m.base_url} for m in self.models],
             "sensor_spec": {k: s for k, s in spec["sensors"].items() if k != "fill"},
             "faults": FAULTS,
         }
+
+    # ---------- alert history ----------
+    def record_alert(self, model: int, pred: dict, start: int, end: int, evidence_ids: list[int], agrees) -> None:
+        """Merge consecutive verdicts with the same status/fault/component into one incident."""
+        status = pred.get("status")
+        key = (status, pred.get("fault"), pred.get("component"))
+        with self.lock:
+            cur = self.open_alert.get(model)
+            updates = []
+            if cur and (cur["status"], cur["fault"], cur["component"]) == key:
+                cur.update(last_end=end, time_last=self.machine.clock(end), count=cur["count"] + 1,
+                           evidence_ids=evidence_ids or cur["evidence_ids"], agreed=cur["agreed"] + bool(agrees))
+                updates.append(cur)
+            else:
+                if cur:
+                    cur["open"] = False
+                    cur["closed_at"] = self.machine.clock(end)
+                    del self.open_alert[model]
+                    updates.append(cur)
+                if status in ("warning", "alarm"):
+                    new = {"id": len(self.alerts), "model": model, "status": status, "fault": pred.get("fault"),
+                           "component": pred.get("component"), "action": pred.get("action"),
+                           "first_end": end, "last_end": end, "start": start,
+                           "time_first": self.machine.clock(end), "time_last": self.machine.clock(end),
+                           "count": 1, "agreed": int(bool(agrees)), "evidence_ids": evidence_ids, "open": True}
+                    self.alerts.append(new)
+                    self.open_alert[model] = new
+                    updates.append(new)
+            if len(self.alerts) > 2000:
+                del self.alerts[:500]
+        for a in updates:
+            self.broadcast("alert", a)
 
     def full_state(self) -> dict:
         return {**self.machine.state(), "speed": self.speed, "paused": self.paused}
@@ -114,6 +149,7 @@ class Hub:
             t = self.machine.truth(win)
             self.truth = {"start": start, "end": start + len(win) - 1, "truth": t,
                           "evidence_ids": [start + n - 1 for n in t["evidence"]]}
+            self.record_alert(-1, t, start, self.truth["end"], self.truth["evidence_ids"], True)
         self.broadcast("lines", {"lines": out, "sensors": new_sensors})
         if self.truth:
             self.broadcast("truth", self.truth)

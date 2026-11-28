@@ -154,6 +154,8 @@ class ModelWorker(threading.Thread):
                           "errors": self.stats.errors, "history": self.stats.history},
             }
             self.hub.broadcast("verdict", self.last_verdict)
+            if pred is not None:
+                self.hub.record_alert(self.idx, pred, start, end, self.last_verdict["evidence_ids"], self.last_verdict["agrees"])
             if error:
                 time.sleep(3)  # don't hammer a dead endpoint
             elif latency < self.min_interval:

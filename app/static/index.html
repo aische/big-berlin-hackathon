@@ -128,6 +128,19 @@
   .err { color: var(--alarm); font: 11px var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
   .muted { color: var(--muted); }
   .truthcard { border-left: 3px solid var(--truth); }
+  .alerts { display: flex; flex-direction: column; gap: 2px; max-height: 340px; overflow-y: auto; margin: 0 -4px; }
+  .arow { display: grid; grid-template-columns: 10px 64px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 4px; border-radius: 6px; cursor: pointer; }
+  .arow:hover { background: var(--panel-2); }
+  .arow[hidden], #alertempty[hidden] { display: none; }
+  .arow .md { width: 8px; height: 8px; border-radius: 50%; }
+  .arow .chip { font-size: 10px; padding: 4px 6px; text-align: center; }
+  .arow .what { min-width: 0; }
+  .arow .what b { font: 600 12px var(--mono); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .arow .what span { color: var(--muted); font: 11px var(--mono); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .arow .when { text-align: right; font: 11px var(--mono); color: var(--muted); white-space: nowrap; }
+  .arow .when em { font-style: normal; display: block; color: var(--faint); }
+  .arow.open .when { color: var(--text); }
+  .live { color: var(--alarm) !important; animation: pulse 1.4s infinite; }
   .truthcard[hidden], .tonly[hidden] { display: none; }
   .empty { color: var(--muted); font-size: 12px; }
   .empty code { font: 11px var(--mono); color: var(--text); background: var(--panel-2); padding: 2px 5px; border-radius: 4px; display: inline-block; margin-top: 6px; }
@@ -196,6 +209,12 @@
 
       <div id="verdicts"></div>
 
+      <div class="card">
+        <h3>Alert history <span class="rhs muted" id="alertcount"></span></h3>
+        <div class="empty" id="alertempty">No warnings or alarms yet.</div>
+        <div class="alerts" id="alerts"></div>
+      </div>
+
       <div class="card truthcard" id="truthcard" hidden>
         <h3>Simulator truth <span class="rhs muted" id="truthwin"></span></h3>
         <div id="truthbody"></div>
@@ -207,8 +226,8 @@
 <script>
 const MODEL_COLORS = ["var(--m0)", "var(--m1)", "var(--m2)"];
 const MODEL_HEX = ["#36c3cf", "#a77bf3", "#f0883e"];
-const MAX_LINES = 400;
-const S = { lines: new Map(), sensors: [], spec: {}, models: [], verdicts: [], busy: [], truth: null, state: null, showTruth: false, follow: true };
+const MAX_LINES = 1500;
+const S = { alerts: new Map(), lines: new Map(), sensors: [], spec: {}, models: [], verdicts: [], busy: [], truth: null, state: null, showTruth: false, follow: true };
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const nice = (s) => String(s ?? "").replaceAll("_", " ");
@@ -302,7 +321,7 @@ function paintMarks() {
 }
 function jumpTo(id) {
   const l = S.lines.get(id);
-  if (!l) return;
+  if (!l) { $("#activity").innerHTML = `Line #${id} has scrolled out of the log view.`; return; }
   S.follow = false;
   l.el.scrollIntoView({ block: "center", behavior: "smooth" });
   l.el.classList.remove("flash"); void l.el.offsetWidth; l.el.classList.add("flash");
@@ -359,6 +378,42 @@ function renderTruth() {
   $("#truthbody").innerHTML = verdictBody(S.truth, S.truth.truth, true);
 }
 
+// ---------- alert history ----------
+function alertRow(a) {
+  const truth = a.model === -1;
+  const color = truth ? "transparent" : MODEL_HEX[a.model];
+  const who = truth ? "Simulator truth" : S.models[a.model]?.label || "model";
+  const range = a.time_first === a.time_last ? a.time_first : `${a.time_first}–${a.time_last}`;
+  const agree = !truth && S.showTruth ? ` · ${a.agreed}/${a.count} match truth` : "";
+  return `<span class="md" style="background:${color};${truth ? "border:1.5px solid #e6edf3" : ""}" title="${esc(who)}"></span>
+    <span class="chip ${esc(a.status)}">${esc(a.status)}</span>
+    <span class="what"><b>${esc(nice(a.fault))}</b><span>${esc(who)} · ${esc(a.component)}${agree}</span></span>
+    <span class="when">${a.open ? '<span class="live">● active</span>' : esc(range)}<em>${a.count} window${a.count > 1 ? "s" : ""}${a.open ? " · since " + esc(a.time_first) : ""}</em></span>`;
+}
+function upsertAlert(a) {
+  const list = $("#alerts");
+  let el = S.alerts.get(a.id)?.el;
+  if (!el) {
+    el = document.createElement("div");
+    el.className = "arow";
+    el.addEventListener("click", () => { const cur = S.alerts.get(a.id); jumpTo((cur.evidence_ids || [])[0] ?? cur.last_end); });
+    list.prepend(el);
+  }
+  S.alerts.set(a.id, { ...a, el });
+  el.classList.toggle("open", a.open);
+  el.hidden = a.model === -1 && !S.showTruth;
+  el.title = `${a.action || ""}\nwindows ending at lines ${a.first_end}–${a.last_end}. Click to jump to the evidence.`;
+  el.innerHTML = alertRow(a);
+  renderAlertCount();
+}
+function renderAlertCount() {
+  const visible = [...S.alerts.values()].filter((a) => a.model !== -1 || S.showTruth);
+  const open = visible.filter((a) => a.open).length;
+  $("#alertcount").textContent = visible.length ? `${visible.length} incident${visible.length > 1 ? "s" : ""}${open ? ` · ${open} active` : ""}` : "";
+  $("#alertempty").hidden = visible.length > 0;
+}
+function rerenderAlerts() { for (const a of S.alerts.values()) upsertAlert(a); }
+
 // ---------- state & controls ----------
 function renderState() {
   const st = S.state; if (!st) return;
@@ -389,7 +444,7 @@ $("#repair").addEventListener("click", () => post("/api/repair"));
 document.querySelectorAll("#fwseg button").forEach((b) => b.addEventListener("click", () => post("/api/firmware", { firmware: b.dataset.fw })));
 document.querySelectorAll("#speedseg button").forEach((b) => b.addEventListener("click", () => post("/api/speed", { seconds: +b.dataset.s })));
 $("#pause").addEventListener("click", () => post("/api/pause", { paused: !S.state?.paused }));
-function setTruth(on) { S.showTruth = on; $("#truthtoggle").checked = on; renderTruth(); paintMarks(); S.models.forEach((_, i) => renderVerdict(i)); }
+function setTruth(on) { S.showTruth = on; $("#truthtoggle").checked = on; renderTruth(); paintMarks(); S.models.forEach((_, i) => renderVerdict(i)); rerenderAlerts(); }
 $("#truthtoggle").addEventListener("change", (e) => setTruth(e.target.checked));
 document.addEventListener("keydown", (e) => { if (e.key === "t" && !e.metaKey && !e.ctrlKey && e.target.tagName !== "INPUT") setTruth(!S.showTruth); });
 document.addEventListener("click", (e) => { const a = e.target.closest("[data-jump]"); if (a) jumpTo(+a.dataset.jump); });
@@ -415,6 +470,8 @@ function connect() {
     S.lines.forEach((l) => l.el.remove()); S.lines.clear();
     buildSensors(); buildVerdicts(); addLines(d.lines, false); drawSensors(); renderState(); renderTruth();
     S.models.forEach((_, i) => renderVerdict(i));
+    S.alerts.clear(); $("#alerts").innerHTML = ""; renderAlertCount();
+    (d.alerts || []).forEach(upsertAlert);
     if (S.state.mode === "fault_developing") $("#activity").innerHTML = `<b>${esc(nice(S.state.busy))}</b> is developing. Watch the symptoms build up.`;
     else if (S.state.mode === "tripped") $("#activity").innerHTML = "The line is <b>tripped</b>. Click <b>Repair &amp; restart</b>.";
     else if (S.state.mode === "sensor_lost") $("#activity").innerHTML = "A sensor signal is <b>lost</b>. Click <b>Repair &amp; restart</b>.";
@@ -430,6 +487,7 @@ function connect() {
   es.addEventListener("state", (e) => { S.state = JSON.parse(e.data); renderState(); });
   es.addEventListener("activity", (e) => activity(JSON.parse(e.data)));
   es.addEventListener("analyzing", (e) => { const d = JSON.parse(e.data); S.busy[d.model] = true; renderVerdict(d.model); });
+  es.addEventListener("alert", (e) => upsertAlert(JSON.parse(e.data)));
   es.addEventListener("verdict", (e) => {
     const v = JSON.parse(e.data); S.verdicts[v.model] = v; S.busy[v.model] = false;
     renderVerdict(v.model); paintMarks();
