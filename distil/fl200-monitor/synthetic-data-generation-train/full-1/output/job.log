@@ -1,0 +1,39 @@
+2026-11-28 19:25:35Z WARNING  train: 8 rows got the job description's system prompt in place of their own (base.variable_system_prompt is false)
+2026-11-28 19:25:35Z WARNING  test: 150 rows got the job description's system prompt in place of their own (base.variable_system_prompt is false)
+2026-11-28 19:25:35Z INFO     train: 8 rows give 8 turn-by-turn examples.
+2026-11-28 19:25:35Z INFO     test: 150 rows give 150 turn-by-turn examples.
+2026/11/28 19:25:35 INFO mlflow.tracking.fluent: Experiment with name '5145203f-87d8-4ffa-b53b-5a81c9bae6d0' does not exist. Creating a new experiment.
+2026-11-28 19:25:35Z INFO     Dedup: 0 unique traces
+2026-11-28 19:25:35Z WARNING  The dataset has no traces, generating without context.
+2026-11-28 19:25:35Z INFO     Generating 1500 synthetic train rows for question-answering from 8 examples and 0 context traces; 0 traces remain in the dataset.
+2026-11-28 19:25:35Z INFO     Storing intermediate base/valid generation batches in /tmp/tmpsr26p6n9/output/intermediate
+2026-11-28 19:27:14Z INFO     Synthetic example LLM validation: 108/124 accepted
+2026-11-28 19:27:14Z INFO     Iteration 0, generated 108 examples.
+2026-11-28 19:28:32Z INFO     Synthetic example LLM validation: 118/124 accepted
+2026-11-28 19:28:32Z INFO     Iteration 1, generated 226 examples.
+2026-11-28 19:30:10Z INFO     Synthetic example LLM validation: 116/124 accepted
+2026-11-28 19:30:10Z INFO     Iteration 2, generated 342 examples.
+2026-11-28 19:31:32Z INFO     Synthetic example LLM validation: 113/116 accepted
+2026-11-28 19:31:32Z INFO     Iteration 3, generated 455 examples.
+2026-11-28 19:32:50Z INFO     Synthetic example LLM validation: 122/124 accepted
+2026-11-28 19:32:50Z INFO     Iteration 4, generated 577 examples.
+2026-11-28 19:34:05Z INFO     Synthetic example LLM validation: 114/120 accepted
+2026-11-28 19:34:05Z INFO     Iteration 5, generated 691 examples.
+2026-11-28 19:35:30Z INFO     Synthetic example LLM validation: 117/121 accepted
+2026-11-28 19:35:30Z INFO     Iteration 6, generated 808 examples.
+2026-11-28 19:36:33Z INFO     Synthetic example LLM validation: 112/116 accepted
+2026-11-28 19:36:33Z INFO     Iteration 7, generated 920 examples.
+2026-11-28 19:37:57Z INFO     Synthetic example LLM validation: 123/127 accepted
+2026-11-28 19:37:57Z INFO     Iteration 8, generated 1043 examples.
+2026-11-28 19:39:03Z INFO     Synthetic example LLM validation: 114/120 accepted
+2026-11-28 19:39:03Z INFO     Iteration 9, generated 1157 examples.
+2026-11-28 19:40:29Z INFO     Synthetic example LLM validation: 122/124 accepted
+2026-11-28 19:40:29Z INFO     Iteration 10, generated 1279 examples.
+2026-11-28 19:42:20Z INFO     Synthetic example LLM validation: 114/124 accepted
+2026-11-28 19:42:20Z INFO     Iteration 11, generated 1393 examples.
+2026-11-28 19:43:40Z INFO     Synthetic example LLM validation: 115/120 accepted
+2026-11-28 19:43:40Z INFO     Iteration 12, generated 1508 examples.
+2026-11-28 19:43:41Z INFO     Synthetic data generation complete.
+/usr/local/lib/python3.13/site-packages/google_crc32c/__init__.py:32: RuntimeWarning: As the c extension couldn't be imported, `google-crc32c` is using a pure python implementation that is significantly slower. If possible, please configure a c build environment and compile the extension
+  warnings.warn(_SLOW_CRC32C_WARNING, RuntimeWarning)
+

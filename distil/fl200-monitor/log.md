@@ -3,7 +3,7 @@
 Entry: B (upload: simulator-labelled rows)   ·   Backend: CLI
 Task type: question-answering (JSON output)   ·   Teacher: zai.glm-5.3-low-thinking   ·   Student(s): Qwen3.5-2B (main), Qwen3.5-0.8B (planned, parallel)
 Metric: llm-as-a-judge (reference-based, graded 5 criteria)   ·   Judge: zai.glm-5.3-low-thinking, rubric in job_description.json
-Budget: $80 (user decision 2026-11-28) and 4–6 iterations   ·   Spent: $48.43
+Budget: $80 (user decision 2026-11-28) and 4–6 iterations   ·   Spent: $0.32 actually charged (balance $199.68); dry-run estimates of submitted jobs sum to $48.43
 Review thresholds: hackathon mode, blind review of smokes skipped (read smoke rows directly)
 Run sizes: smoke 128 rows, first train set 1,500 rows, top-up 300–700 rows, 3,000 max
 Scope: ../../docs/use-case.md (task, input inventory, costly mistakes, open questions) · Coverage table: -
@@ -13,7 +13,7 @@ Root Dataset: a6ff4aa7-0780-46e6-b350-8bedeab89882 (draft job description v1)
 Test set: in root Dataset (150 rows, simulator ground truth; groups: 5 faults x warning/alarm 12 each, normal 30 of which 15 traps) · meta: raw-inputs/meta/test_meta.jsonl
 Target: 0.963 (teacher mean; test references come from the simulator, not the teacher, so the teacher score is not inflated) · Teacher score: 0.967, 0.960 (llm-as-a-judge; strict local 'all' identical) · Noise: evaluation ±0.007 · Base student: stock Qwen3.5-2B via Ollama, local strict 'all' 0.233
 Production model: none (local stock baselines via Ollama: see ../../eval/preds/)
-Best model: - · Best Dataset: -
+Best model: - · Best Dataset: d3a0bab5-30fa-4fcb-a963-7a9e6e978dec (D2, 1,512 train rows)
 
 ## Rules
 
@@ -31,11 +31,20 @@ Best model: - · Best Dataset: -
 | TE2 | TeacherEvaluation | 6b53088d-86ac-46bb-ad0c-7d6972a31566 | D0 | GLM-5.3 low-thinking, job description v1, run 2 (noise) | 2.96 | 0.960 |
 | S1 | Dataset (synthgen train, smoke) | 284d2053-98ea-4f54-b38a-5470df8bed03 | D0 | smoke-1: 128 rows, iteration-1 settings (side branch, not a parent) | 3.32 | done: +225 rows, 91% validator pass |
 | P1 | SLM (pilot, throwaway) | 6ef85e4c-e480-490a-957d-40e0ef6cbd23 | S1 | Qwen3.5-2B on the 233 smoke rows: early comparison and deployment-path test | 0.32 | running |
-| D1 | Dataset (synthgen train, full) | 74007d28-6c54-4142-a9f5-17cd5fbeb15b | D0 | full-1: 1,500 rows, smoke-1 settings + fixes | 38.87 | running |
+| D1 | Dataset (synthgen train, full) | 74007d28-6c54-4142-a9f5-17cd5fbeb15b | D0 | full-1: 1,500 rows, smoke-1 settings + fixes | 38.87 | done: +1,508 rows, 95% validator pass |
+| D2 | Dataset (upload) | d3a0bab5-30fa-4fcb-a963-7a9e6e978dec | none (from D1) | D1 minus 4 rows with 31 lines (dataset-uploads/d2-full1-clean/filter.py): 1,512 train, same 150 test | 0 | done |
+| M1 | SLM | 50e20bca-9ce2-4b0c-9081-428487656669 | D2 | iteration 1, Qwen3.5-2B | 2.03 est. | running |
+| M2 | SLM | 3a1c338f-d8b2-44c9-935d-7c124bffdddb | D2 | iteration 1, Qwen3.5-0.8B | 0.81 est. | running |
 
 ## Ledger
 
-(no trainings yet)
+## Ledger, test set D0 (150 rows)
+Target 0.963 · Noise: evaluation ±0.007, training not measured · Base: from the first training's base score · closed = (score − base) / (target − base)
+
+| Iteration | Hypothesis | Change | Trained on | SLM | Score | By group | closed | vs best | Cost $ | Kept |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | initial train set | full-1 generated, cleaned | D2 (1,512 rows; validator 95%) | M1 Qwen3.5-2B 50e20bca | | | | | 2.03 est. | |
+| 1 | initial train set, smaller student | same | D2 | M2 Qwen3.5-0.8B 3a1c338f | | | | | 0.81 est. | |
 
 ## Log
 
@@ -50,3 +59,6 @@ Best model: - · Best Dataset: -
 - 2026-11-28: user approved the smoke. Submitted smoke-1 (284d2053-98ea-4f54-b38a-5470df8bed03) on D0, $3.32.
 - 2026-11-28: smoke-1 done (see run.md): format and labels pass on all 225 rows; fixes needed: alarm-line texts (5 label leaks), controller thresholds, sensor set brg/tmp/vib, mix (CIP 1, bearing alarm 6, normals 13%).
 - 2026-11-28: training is far cheaper than estimated: $0.32 for 233 rows x 2 epochs (1.24M SFT tokens, medium tier); 1,500 rows will be ~$2. User approved both: pilot training P1 on S1 ($0.32) and full-1 D1 on D0 with the smoke fixes, not re-smoked ($38.87).
+- 2026-11-28: full-1 done: 1,508 rows, 95% validator pass, mix and checks good (run.md). Dropped 4 rows with 31 lines locally (filter.py, 1,516 -> 1,512) and uploaded D2 d3a0bab5-30fa-4fcb-a963-7a9e6e978dec. Iteration-1 trainings priced on D2: Qwen3.5-2B $2.03, Qwen3.5-0.8B $0.81 (8,085,798 SFT tokens each).
+- 2026-11-28: correction (user noticed): the balance shows only the pilot training charged ($200.00 -> $199.68). Teacher evaluations, smoke-1 and full-1 (GLM-5.3 teacher jobs, estimates $5.92 + $3.32 + $38.87) were not charged, contrary to platform.md (charged at submission). Cause unknown, possibly hackathon pricing for the teacher. From now on track actual charges via `distil billing balance` after each submission; estimates separately.
+- 2026-11-28: user approved both iteration-1 trainings. Submitted M1 Qwen3.5-2B (50e20bca-9ce2-4b0c-9081-428487656669) and M2 Qwen3.5-0.8B (3a1c338f-d8b2-44c9-935d-7c124bffdddb) on D2. Balance right after: $199.68 (not charged yet). Pilot timing: ~33 min GPU queue/setup, 156 s training for 233 rows x 2 epochs.
