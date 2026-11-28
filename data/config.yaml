@@ -1,0 +1,30 @@
+# Draft for distil-cli — check against its config rules before uploading.
+base:
+  task: question-answering
+  student_model_name: Qwen3.5-2B          # also train Qwen3.5-4B in parallel
+  teacher_model_name: zai.glm-5.3-low-thinking
+  llm_num_parallel_requests: 32
+tuning:
+  num_train_epochs: 2                     # JSON output
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 4
+  learning_rate: 2e-4
+evaluation:
+  llm_as_a_judge_model_name: zai.glm-5.3-low-thinking
+synthgen:
+  output_is_json: true
+  train_generation_target: 1500
+  validation_instructions: >-
+    Work out the correct answer from the log lines and the task's rules yourself before reading the answer. Reject the example if the window does not have exactly the stated number of lines, the log lines break the formats or normal ranges described in the task without a fault or context explaining it, the answer's status, fault, component or action differs from yours, an evidence line number does not point to a symptom line, or the answer contains anything besides the JSON object.
+  mutators:
+    - name: situation
+      values:
+        - "a normal window in steady production"
+        - "a normal window with a run-up, CIP cleaning or planned changeover that looks alarming"
+        - "early symptoms of a fault: readings drifting out of range, maybe an operator note, no codes yet"
+        - "a fault with W- warning codes but no E- code"
+        - "a fault reaching its E- code"
+      target_distribution: [1, 1, 1, 2, 2]
+    - name: firmware
+      values: ["fw3 key=value controller lines", "fw2 positional pipe-separated controller lines"]
+      target_distribution: [1, 1]

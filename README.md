@@ -1,0 +1,88 @@
+# FL-200 offline machine monitor
+
+A small fine-tuned model that reads the raw logs of a (simulated) bottle filling line and says,
+fully offline, whether the machine is healthy, what is failing, which component, what to do,
+and which log lines prove it.
+
+## Why a simulator
+
+There is no real factory here, so the machine is invented: [machine_spec.yaml](machine_spec.yaml)
+is its operator manual (sensors, normal ranges, error codes, fault signatures, rules, actions).
+The simulator turns that spec into realistic log streams and injects faults. Because every
+fault is injected, every log window has an **exact ground-truth label**: test scores are measured
+against the truth, not against another model's opinion.
+
+What makes the logs hard enough that a regex won't do:
+
+- two controller firmwares: `fw3` key=value, and `fw2` positional pipe format with numeric codes
+- MES lines mixed in: QC fill checks and operator notes in German or English, some unrelated
+- normal situations that look like faults: run-up vibration and W-207 right after START,
+  W-112 during CIP cleaning, planned changeover stops
+- `sensor_fault`: one sensor shows impossible values. The bearing is fine, so the right action is
+  to replace the sensor, not the bearing
+- similar faults: bearing wear (vibration first) vs motor overload (current and temperature, vibration normal)
+
+## Layout
+
+```
+machine_spec.yaml        the fictional manual (domain knowledge)
+sim/simulator.py         machine dynamics, fault injection, log formatting
+sim/dataset.py           30-line windows, labels, system prompt, distil labs files
+sim/__main__.py          CLI: stream | dataset | prompt
+data/train.jsonl         8 seed examples (one per fault + tricky normals)
+data/test.jsonl          150 held-out windows, ground truth from the simulator
+data/sim_train.jsonl     1,500 simulator-labelled windows (optional training set)
+data/job_description.json, data/config.yaml, data/system_prompt.txt   distil labs inputs
+data/meta/               scenario info per row (for per-class scores)
+eval/run_model.py        run any OpenAI-compatible endpoint over the test set
+eval/score.py            per-field accuracy, evidence, latency; --by-class
+```
+
+## Usage
+
+```bash
+pip install pyyaml
+
+# watch a live log stream (* marks symptom lines with --show-truth)
+python -m sim stream --fault bearing_wear --context startup --delay 0.3 --show-truth
+python -m sim stream --fault sensor_fault --firmware fw2 --out /tmp/fl200.log   # then: tail -f
+
+# regenerate dataset + distil files (deterministic seeds; test and train never overlap)
+python -m sim dataset --test 150 --sim-train 1500
+
+# evaluate: base model, fine-tuned model, cloud model
+python eval/run_model.py --base-url http://localhost:11434/v1 --model phi4-mini:3.8b --out eval/preds/base.jsonl
+python eval/run_model.py --base-url http://localhost:8080/v1 --model fl200 --out eval/preds/student.jsonl
+python eval/run_model.py --base-url https://generativelanguage.googleapis.com/v1beta/openai \
+    --model gemini-2.5-flash --api-key-env GEMINI_API_KEY --out eval/preds/gemini.jsonl
+python eval/score.py eval/preds/*.jsonl --by-class
+```
+
+## Model output
+
+```json
+{"status": "warning", "fault": "valve_clog", "component": "filler_valve_V4",
+ "action": "clean and recalibrate the affected filling valve at next stop", "evidence": [25, 27, 28, 29, 30]}
+```
+
+`status` is normal | warning | alarm. `fault` is none | bearing_wear | motor_overload | valve_clog |
+conveyor_jam | sensor_fault. `action` is the manual's exact text for that fault and status.
+A prediction counts as correct ("all") when status, fault, component and action match exactly and
+`evidence` shares at least one line with the truth.
+
+## Results
+
+| Model | Test rows | all | Median latency |
+|---|---|---|---|
+| phi4-mini 3.8B, base, manual in prompt (Ollama) | 20 | 0.55 | 7.3 s |
+| fine-tuned student (distil labs) | | | |
+| teacher / Gemini | | | |
+
+The base model's typical errors: it flags run-up and changeover windows as faults, mixes up
+similar faults, and paraphrases the action text.
+
+## Notes
+
+- The system prompt is built from the spec (`python -m sim prompt`). Changing the spec changes
+  the prompt, so freeze the spec once training starts.
+- The simulator is the only source of test labels. Never take test labels from the teacher.

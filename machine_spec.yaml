@@ -1,0 +1,143 @@
+# FL-200 bottle filling line — the fictional "operator manual".
+# This file is the domain knowledge: the simulator reads it to produce logs,
+# and sim/prompt.py turns it into the model's system prompt.
+
+machine:
+  id: FL200
+  name: FL-200 bottle filling line
+  description: >-
+    Rotary filler with 6 filling valves (V1-V6), an infeed conveyor and a main drive motor
+    with a drive-side bearing. Target fill volume is 500 ml.
+
+log_interval_seconds: 30
+
+formats:
+  fw3: >-
+    Controller firmware 3.x, key=value:
+    "2026-11-28T10:14:02 FL200 SNS vib=2.1 brg=61.0 tmp=66.2 cur=12.1 spd=12010 rej=0.4 st=RUN",
+    alarms "2026-11-28T10:14:32 FL200 ALM W-207 DRV vib_high 3.6",
+    events "2026-11-28T10:15:02 FL200 EVT I-010 START".
+  fw2: >-
+    Older controller firmware 2.x, pipe-separated with positional columns and numeric codes:
+    "28.11.2026 10:14:02|FL200|fw2.1|SNS|<vib>|<brg>|<tmp>|<cur>|<spd>|<rej>|<st>",
+    warnings "...|WARN|207|vib_hi|3.6", alarms "...|ALRM|431|brg_tmp|91.2", events "...|INFO|010|start".
+    Numeric code 207 means W-207, 431 means E-431, 010 means I-010.
+  mes: >-
+    Lines from the plant MES (any firmware): quality checks "[MES 10:14] QC V3 fill=486.9ml"
+    and operator notes "[MES 10:15] OPR Schicht B: <free text, German or English>".
+
+sensors:
+  vib: {name: drive vibration, unit: mm/s, normal: [1.0, 2.8]}
+  brg: {name: drive bearing temperature, unit: C, normal: [45, 70]}
+  tmp: {name: motor winding temperature, unit: C, normal: [55, 75]}
+  cur: {name: main motor current, unit: A, normal: [10, 14]}
+  spd: {name: line speed, unit: bottles/h, normal: [11500, 12500]}
+  rej: {name: reject rate, unit: "%", normal: [0.0, 1.0]}
+  fill: {name: QC fill volume per valve, unit: ml, normal: [495, 505]}
+
+states:
+  RUN: producing
+  STOP: stopped (planned or tripped)
+  CIP: cleaning-in-place cycle, no production
+
+codes:
+  I-010: line start
+  I-011: line stop by operator
+  I-020: format changeover
+  I-030: CIP cleaning start
+  I-031: CIP cleaning end
+  W-112: fill deviation on a valve
+  E-118: reject limit exceeded, line stopped
+  W-207: drive vibration high
+  E-431: drive bearing overtemperature, line tripped
+  W-221: main motor current high
+  E-502: main motor overload trip
+  W-305: infeed backlog, line speed dropping
+  E-340: infeed conveyor jam, line stopped
+  W-901: sensor plausibility check failed
+  E-902: sensor signal lost
+
+rules:
+  - Normal ranges apply only while st=RUN. Speed 0 and low current during STOP or CIP are expected.
+  - Within 2 minutes after I-010 START, vibration up to 4.5 mm/s, line speed below normal and W-207 are normal run-up, not a fault.
+  - W-112 between I-030 CIP start and I-031 CIP end is expected during cleaning, not a fault.
+  - A stop after I-011 or I-020 is planned, not a fault.
+  - "One sensor showing impossible values (negative, 0.0, 99.9 or 999.9, NaN, ---) while the others stay normal is sensor_fault, not a machine fault."
+  - "Bearing wear: vibration rises first, bearing temperature follows. Motor overload: current and winding temperature rise while vibration stays normal."
+  - Operator notes are evidence only when they describe a symptom of the machine. Ignore unrelated notes.
+
+faults:
+  bearing_wear:
+    component: drive_bearing
+    codes: [W-207, E-431]
+    signature: vibration rises, then bearing temperature rises, W-207, then E-431 trip
+    action:
+      warning: plan drive bearing replacement within 24h and monitor vibration
+      alarm: stop line, replace drive bearing, check lubrication
+    notes:
+      - Lager klingt komisch auf der Antriebsseite
+      - grinding noise from drive side
+      - riecht nach heissem Fett am Antrieb
+      - Antrieb vibriert spuerbar staerker als sonst
+  motor_overload:
+    component: main_motor
+    codes: [W-221, E-502]
+    signature: current and winding temperature rise, vibration normal, W-221, then E-502 trip
+    action:
+      warning: reduce line speed and check motor load and cooling fan
+      alarm: lock out main motor, inspect motor and drive for blockage before restart
+    notes:
+      - Motor sehr heiss, Gehaeuse kaum anfassbar
+      - motor housing very hot, fan sounds weak
+      - Sicherung hat fast ausgeloest
+  valve_clog:
+    component: filler_valve_V{n}
+    codes: [W-112, E-118]
+    signature: reject rate rises, QC shows low fill on one valve, W-112 for that valve, then E-118 stop
+    action:
+      warning: clean and recalibrate the affected filling valve at next stop
+      alarm: stop line, disassemble and clean the affected filling valve, recalibrate
+    notes:
+      - Flaschen unterfuellt, Ventil {n}?
+      - underfilled bottles coming off valve {n}
+      - QS meldet Fuellmenge zu niedrig bei Ventil {n}
+  conveyor_jam:
+    component: infeed_conveyor
+    codes: [W-305, E-340]
+    signature: line speed drops quickly, current spikes, W-305, then E-340 stop
+    action:
+      warning: check infeed conveyor for fallen or stuck bottles
+      alarm: clear infeed conveyor jam and check guide rails before restart
+    notes:
+      - Flasche umgefallen am Einlauf
+      - bottles piling up at infeed
+      - Stau am Einlaufband
+  sensor_fault:
+    component: sensor_{s}
+    codes: [W-901, E-902]
+    signature: one sensor jumps to impossible values while others stay normal, W-901, then E-902
+    action:
+      warning: check wiring and connector of the affected sensor
+      alarm: replace the affected sensor, machine itself is not damaged
+    notes:
+      - Anzeige {sname} spinnt, Maschine laeuft aber normal
+      - "{sname} reading jumping around, machine sounds fine"
+
+noise_notes:
+  - Schichtwechsel, alles ok
+  - Etiketten nachgefuellt
+  - Kaffeemaschine im Pausenraum kaputt
+  - QS-Besuch um 14 Uhr
+  - shift handover done, no issues
+  - Palette Leergut getauscht
+  - new operator on training today
+  - Verschlusskappen nachgefuellt
+  - Boden am Ausgang gereinigt
+
+context_notes:
+  changeover:
+    - Formatwechsel auf 1,0L
+    - changeover to 0.33L glass
+  cip:
+    - CIP laut Plan
+    - scheduled cleaning cycle
