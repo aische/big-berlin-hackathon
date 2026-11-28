@@ -252,6 +252,8 @@ def main() -> None:
     ap.add_argument("--firmware", choices=["fw3", "fw2"], default="fw3")
     ap.add_argument("--model", action="append", nargs="+", default=[], metavar="ARG",
                     help="LABEL URL MODEL [API_KEY_ENV] — an OpenAI-compatible endpoint; repeat to compare models")
+    ap.add_argument("--allow-think", action="store_true",
+                    help="let thinking models reason before answering (slow; off by default)")
     ap.add_argument("--system-prompt", default=str(ROOT / "data" / "system_prompt.txt"),
                     help="the frozen prompt the model was trained with (built from the spec if missing)")
     a = ap.parse_args()
@@ -261,7 +263,7 @@ def main() -> None:
 
     hub = Hub(LiveMachine(seed=a.seed, firmware=a.firmware), a.speed)
     hub.models = [ModelSpec.parse_arg(m) for m in a.model]
-    hub.workers = [ModelWorker(i, m, hub, prompt) for i, m in enumerate(hub.models)]
+    hub.workers = [ModelWorker(i, m, hub, prompt, no_think=not a.allow_think) for i, m in enumerate(hub.models)]
     for w in hub.workers:
         w.start()
     threading.Thread(target=hub.loop, daemon=True, name="clock").start()
