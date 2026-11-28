@@ -29,7 +29,7 @@ Best model: - · Best Dataset: -
 | D0 | Dataset (upload) | a6ff4aa7-0780-46e6-b350-8bedeab89882 | none | 8 seed rows (train) + 150 simulator test rows, converted to chat format with convert.py; job description v1 = data/system_prompt.txt + graded judge rubric | 0 | done |
 | TE1 | TeacherEvaluation | a843f5df-400c-48cb-8e43-dc5f1f51dc6f | D0 | GLM-5.3 low-thinking, job description v1, run 1 | 2.96 | 0.967 |
 | TE2 | TeacherEvaluation | 6b53088d-86ac-46bb-ad0c-7d6972a31566 | D0 | GLM-5.3 low-thinking, job description v1, run 2 (noise) | 2.96 | 0.960 |
-| S1 | Dataset (synthgen train, smoke) | 284d2053-98ea-4f54-b38a-5470df8bed03 | D0 | smoke-1: 128 rows, iteration-1 settings (side branch, not a parent) | 3.32 | running |
+| S1 | Dataset (synthgen train, smoke) | 284d2053-98ea-4f54-b38a-5470df8bed03 | D0 | smoke-1: 128 rows, iteration-1 settings (side branch, not a parent) | 3.32 | done: +225 rows, 91% validator pass |
 
 ## Ledger
 
@@ -46,3 +46,4 @@ Best model: - · Best Dataset: -
 - 2026-11-28: user approved freezing: job description v1, judge and the 150-row simulator test set are frozen. No prompt rounds (teacher 0.96, misses only 5 early warnings).
 - 2026-11-28: iteration 1 settings written (synthetic-data-generation-train/smoke-1). Priced: smoke 128 rows $3.32, full 1,500 rows $38.87. Training not priced yet (needs the generated rows); estimate from token counts ~$20-30 per 2B training because the 1,300-token system prompt is in every row.
 - 2026-11-28: user approved the smoke. Submitted smoke-1 (284d2053-98ea-4f54-b38a-5470df8bed03) on D0, $3.32.
+- 2026-11-28: smoke-1 done (see run.md): format and labels pass on all 225 rows; fixes needed: alarm-line texts (5 label leaks), controller thresholds, sensor set brg/tmp/vib, mix (CIP 1, bearing alarm 6, normals 13%).

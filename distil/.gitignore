@@ -1,0 +1,5 @@
+# redundant files in downloaded Datasets (copies of the frozen test set, per-turn duplicates, empty files)
+**/output/new/test.jsonl
+**/output/new/turn_by_turn_*.jsonl
+**/output/new/*_rollout_specs.jsonl
+**/output/new/traces.jsonl

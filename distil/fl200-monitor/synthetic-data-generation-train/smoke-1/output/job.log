@@ -1,0 +1,17 @@
+2026-11-28 19:11:10Z WARNING  train: 8 rows got the job description's system prompt in place of their own (base.variable_system_prompt is false)
+2026-11-28 19:11:10Z WARNING  test: 150 rows got the job description's system prompt in place of their own (base.variable_system_prompt is false)
+2026-11-28 19:11:10Z INFO     train: 8 rows give 8 turn-by-turn examples.
+2026-11-28 19:11:10Z INFO     test: 150 rows give 150 turn-by-turn examples.
+2026/11/28 19:11:10 INFO mlflow.tracking.fluent: Experiment with name '5145203f-87d8-4ffa-b53b-5a81c9bae6d0' does not exist. Creating a new experiment.
+2026-11-28 19:11:10Z INFO     Dedup: 0 unique traces
+2026-11-28 19:11:10Z WARNING  The dataset has no traces, generating without context.
+2026-11-28 19:11:10Z INFO     Generating 128 synthetic train rows for question-answering from 8 examples and 0 context traces; 0 traces remain in the dataset.
+2026-11-28 19:11:10Z INFO     Storing intermediate base/valid generation batches in /tmp/tmpyiq3cgv9/output/intermediate
+2026-11-28 19:12:13Z INFO     Synthetic example LLM validation: 107/124 accepted
+2026-11-28 19:12:13Z INFO     Iteration 0, generated 107 examples.
+2026-11-28 19:13:12Z INFO     Synthetic example LLM validation: 118/123 accepted
+2026-11-28 19:13:12Z INFO     Iteration 1, generated 225 examples.
+2026-11-28 19:13:12Z INFO     Synthetic data generation complete.
+/usr/local/lib/python3.13/site-packages/google_crc32c/__init__.py:32: RuntimeWarning: As the c extension couldn't be imported, `google-crc32c` is using a pure python implementation that is significantly slower. If possible, please configure a c build environment and compile the extension
+  warnings.warn(_SLOW_CRC32C_WARNING, RuntimeWarning)
+
