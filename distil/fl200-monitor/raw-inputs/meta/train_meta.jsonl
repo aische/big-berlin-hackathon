@@ -1,0 +1,8 @@
+{"seed": 0, "fault": "none", "status": "normal", "context": "startup", "firmware": "fw2", "tricky": true}
+{"seed": 1000, "fault": "none", "status": "normal", "context": "cip", "firmware": "fw2", "tricky": true}
+{"seed": 2000, "fault": "bearing_wear", "status": "warning", "context": "startup", "firmware": "fw3", "tricky": false}
+{"seed": 3000, "fault": "motor_overload", "status": "alarm", "context": "cip", "firmware": "fw3", "tricky": false}
+{"seed": 4000, "fault": "valve_clog", "status": "warning", "context": "cip", "firmware": "fw2", "tricky": false}
+{"seed": 5000, "fault": "conveyor_jam", "status": "alarm", "context": "cip", "firmware": "fw3", "tricky": false}
+{"seed": 6000, "fault": "sensor_fault", "status": "warning", "context": "steady", "firmware": "fw3", "tricky": false}
+{"seed": 7000, "fault": "bearing_wear", "status": "alarm", "context": "steady", "firmware": "fw2", "tricky": false}
