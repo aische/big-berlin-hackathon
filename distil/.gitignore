@@ -3,3 +3,7 @@
 **/output/new/turn_by_turn_*.jsonl
 **/output/new/*_rollout_specs.jsonl
 **/output/new/traces.jsonl
+
+# downloaded model weights (re-download with: distil slm download --destination <dir> <slm-id>)
+**/model-training/*/model/model.tar
+**/model-training/*/model/model-adapter/

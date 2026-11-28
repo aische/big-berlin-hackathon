@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def chat(base_url: str, model: str, system: str, user: str, api_key: str | None, timeout: float,
-         no_think: bool = False) -> str:
+         no_think: bool = False, json_mode: bool = False) -> str:
     body = {
         "model": model,
         "temperature": 0,
@@ -32,6 +32,9 @@ def chat(base_url: str, model: str, system: str, user: str, api_key: str | None,
     }
     if no_think:  # thinking models (Qwen3.5): answer directly, as the fine-tuned student is served
         body["reasoning_effort"] = "none"
+        body["chat_template_kwargs"] = {"enable_thinking": False}  # llama-server's switch
+    if json_mode:  # as distil's model_client.py and platform evaluation
+        body["response_format"] = {"type": "json_object"}
     req = urllib.request.Request(
         base_url.rstrip("/") + "/chat/completions",
         data=json.dumps(body).encode(),
@@ -53,6 +56,7 @@ def main() -> None:
     p.add_argument("--limit", type=int)
     p.add_argument("--timeout", type=float, default=120)
     p.add_argument("--no-think", action="store_true", help="disable reasoning for thinking models (Qwen3/3.5)")
+    p.add_argument("--json-mode", action="store_true", help="request JSON output (response_format json_object)")
     a = p.parse_args()
 
     system = Path(a.system_prompt).read_text().strip()
@@ -63,7 +67,7 @@ def main() -> None:
         i, row = i_row
         t0 = time.time()
         try:
-            raw = chat(a.base_url, a.model, system, row["question"], key, a.timeout, a.no_think)
+            raw = chat(a.base_url, a.model, system, row["question"], key, a.timeout, a.no_think, a.json_mode)
             err = None
         except Exception as e:  # keep going; the scorer counts it as invalid
             raw, err = "", repr(e)

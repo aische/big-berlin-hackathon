@@ -254,6 +254,8 @@ def main() -> None:
                     help="LABEL URL MODEL [API_KEY_ENV] — an OpenAI-compatible endpoint; repeat to compare models")
     ap.add_argument("--allow-think", action="store_true",
                     help="let thinking models reason before answering (slow; off by default)")
+    ap.add_argument("--no-json-mode", action="store_true",
+                    help="don't request JSON output (response_format json_object is on by default)")
     ap.add_argument("--system-prompt", default=str(ROOT / "data" / "system_prompt.txt"),
                     help="the frozen prompt the model was trained with (built from the spec if missing)")
     a = ap.parse_args()
@@ -263,7 +265,7 @@ def main() -> None:
 
     hub = Hub(LiveMachine(seed=a.seed, firmware=a.firmware), a.speed)
     hub.models = [ModelSpec.parse_arg(m) for m in a.model]
-    hub.workers = [ModelWorker(i, m, hub, prompt, no_think=not a.allow_think) for i, m in enumerate(hub.models)]
+    hub.workers = [ModelWorker(i, m, hub, prompt, no_think=not a.allow_think, json_mode=not a.no_json_mode) for i, m in enumerate(hub.models)]
     for w in hub.workers:
         w.start()
     threading.Thread(target=hub.loop, daemon=True, name="clock").start()

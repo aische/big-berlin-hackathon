@@ -15,14 +15,17 @@ FIELDS = ["status", "fault", "component", "action"]
 
 
 def chat(base_url: str, model: str, system: str, user: str, api_key: str | None = None, timeout: float = 120,
-         no_think: bool = True) -> str:
+         no_think: bool = True, json_mode: bool = True) -> str:
     body = {
         "model": model,
         "temperature": 0,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
     }
     if no_think:  # a live monitor can't wait for a thinking model's reasoning
-        body["reasoning_effort"] = "none"
+        body["reasoning_effort"] = "none"  # Ollama
+        body["chat_template_kwargs"] = {"enable_thinking": False}  # llama-server
+    if json_mode:  # as distil's model_client.py: without it small models sometimes write broken JSON
+        body["response_format"] = {"type": "json_object"}
     req = urllib.request.Request(
         base_url.rstrip("/") + "/chat/completions",
         data=json.dumps(body).encode(),
@@ -106,11 +109,12 @@ class ModelWorker(threading.Thread):
     """Repeatedly analyzes the newest window; skips windows it could not keep up with."""
 
     def __init__(self, idx: int, spec: ModelSpec, hub, system_prompt: str, min_interval: float = 0.5,
-                 no_think: bool = True):
+                 no_think: bool = True, json_mode: bool = True):
         super().__init__(daemon=True, name=f"model-{spec.label}")
         self.idx, self.spec, self.hub, self.system = idx, spec, hub, system_prompt
         self.min_interval = min_interval
         self.no_think = no_think
+        self.json_mode = json_mode
         self.stats = Stats()
         self.last_end = -1
         self.last_verdict: dict | None = None
@@ -130,7 +134,7 @@ class ModelWorker(threading.Thread):
             error, raw = None, ""
             try:
                 raw = chat(self.spec.base_url, self.spec.model, self.system, self.hub.machine.window_text(win), key,
-                           no_think=self.no_think)
+                           no_think=self.no_think, json_mode=self.json_mode)
             except Exception as e:  # endpoint down, timeout, ...
                 error = describe_error(e, self.spec.base_url)
             latency = time.time() - t0
