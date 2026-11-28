@@ -35,6 +35,8 @@ Best model: - · Best Dataset: d3a0bab5-30fa-4fcb-a963-7a9e6e978dec (D2, 1,512 t
 | D2 | Dataset (upload) | d3a0bab5-30fa-4fcb-a963-7a9e6e978dec | none (from D1) | D1 minus 4 rows with 31 lines (dataset-uploads/d2-full1-clean/filter.py): 1,512 train, same 150 test | 0 | done |
 | M1 | SLM | 50e20bca-9ce2-4b0c-9081-428487656669 | D2 | iteration 1, Qwen3.5-2B | 2.03 est., refunded | JOB_FAILURE (platform) |
 | M2 | SLM | 3a1c338f-d8b2-44c9-935d-7c124bffdddb | D2 | iteration 1, Qwen3.5-0.8B | 0.81 est., refunded | JOB_FAILURE (platform) |
+| M1r | SLM | be64854f-b4f0-4247-a546-f657b95df116 | D2 | retry of M1, Qwen3.5-2B | 2.03 est. | running |
+| M2r | SLM | 7ae086d8-8a54-4077-8f93-ed48d89dd2e4 | D2 | retry of M2, Qwen3.5-0.8B | 0.81 est. | running |
 
 ## Ledger
 
@@ -64,3 +66,4 @@ Target 0.963 · Noise: evaluation ±0.007, training not measured · Base: from t
 - 2026-11-28: user approved both iteration-1 trainings. Submitted M1 Qwen3.5-2B (50e20bca-9ce2-4b0c-9081-428487656669) and M2 Qwen3.5-0.8B (3a1c338f-d8b2-44c9-935d-7c124bffdddb) on D2. Balance right after: $199.68 (not charged yet). Pilot timing: ~33 min GPU queue/setup, 156 s training for 233 rows x 2 epochs.
 - 2026-11-28: pilot P1 done: llm-as-a-judge base 0.588 -> tuned 0.911; local strict 'all' 0.893 vs stock 2B 0.233; traps 13/15. Balance now $196.85: the two iteration-1 trainings ($2.03 + $0.81) were charged a few minutes after submission; teacher jobs still uncharged.
 - 2026-11-28: M1 and M2 both JOB_FAILURE before training started: platform-side SkyPilot error on every launch attempt (`InvalidSkyPilotConfigError ... Found unsupported field 'max_launching_jobs_per_user'` in the API server's jobs config). Not caused by our config or data (the pilot on the same settings trained at 19:53 UTC). Both refunded: balance back to $199.68. Logs: model-training/it1-*/output/job.log.
+- 2026-11-28: user asked to retry once. Resubmitted M1r (be64854f-b4f0-4247-a546-f657b95df116) and M2r (7ae086d8-8a54-4077-8f93-ed48d89dd2e4) on D2 with the same configs.
