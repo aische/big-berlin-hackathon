@@ -106,14 +106,21 @@ A prediction counts as correct ("all") when status, fault, component and action 
 
 ## Results
 
-| Model | Test rows | all | Median latency |
-|---|---|---|---|
-| phi4-mini 3.8B, base, manual in prompt (Ollama) | 20 | 0.55 | 7.3 s |
-| fine-tuned student (distil labs) | | | |
-| teacher / Gemini | | | |
+All rows: the 150 held-out test windows, full manual in the system prompt, scored against the simulator's
+ground truth with `eval/score.py`. "All correct" means status, fault, component and exact action text match and
+the evidence shares a line with the truth. Stock models run locally via Ollama with thinking off.
 
-The base model's typical errors: it flags run-up and changeover windows as faults, mixes up
-similar faults, and paraphrases the action text.
+| Model | All correct | Diagnosis correct (ignoring evidence) | Traps correct (run-up, CIP, changeover) | Median latency |
+|---|---|---|---|---|
+| Qwen3.5 0.8B, stock | 0.033 | 0.167 | 4/15 | 3.0 s |
+| Qwen3.5 2B, stock | 0.233 | 0.607 | 6/15 | 6.3 s |
+| phi4-mini 3.8B, stock | 0.440 | 0.453 | 1/15 | 3.5 s |
+| Qwen3.5 4B, stock | 0.473 | 0.873 | 6/15 | 4.9 s |
+| GLM-5.3 (distil teacher, cloud), 2 runs | 0.967 / 0.960 | 0.967 / 0.960 | 15/15 | — |
+| fine-tuned student (distil labs) | | | | |
+
+Typical stock-model errors: false alarms on run-up, CIP and changeover windows; evidence as quoted log lines
+instead of line numbers; missing keys; paraphrased action texts. The teacher only misses a few early warnings.
 
 ## Notes
 
