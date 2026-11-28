@@ -7,6 +7,7 @@ import os
 import re
 import threading
 import time
+import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
 
@@ -26,6 +27,29 @@ def chat(base_url: str, model: str, system: str, user: str, api_key: str | None 
     )
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.load(r)["choices"][0]["message"]["content"] or ""
+
+
+def describe_error(e: Exception, base_url: str) -> str:
+    reason = getattr(e, "reason", e)
+    if isinstance(reason, ConnectionRefusedError):
+        return f"Connection refused: nothing is listening at {base_url}. Start the model server, or drop this --model."
+    if isinstance(e, urllib.error.HTTPError):
+        body = e.read().decode(errors="replace")[:300]
+        return f"HTTP {e.code} from {base_url}: {body}"
+    return f"{type(e).__name__}: {e}"
+
+
+def probe(base_url: str, api_key: str | None = None, timeout: float = 2) -> str | None:
+    """None if the endpoint answers GET /models, else a short reason."""
+    req = urllib.request.Request(base_url.rstrip("/") + "/models",
+                                 headers={"Authorization": f"Bearer {api_key}"} if api_key else {})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout):
+            return None
+    except urllib.error.HTTPError:
+        return None  # it answered; some servers just don't implement /models
+    except Exception as e:
+        return describe_error(e, base_url)
 
 
 def parse(raw: str) -> dict | None:
@@ -102,7 +126,7 @@ class ModelWorker(threading.Thread):
             try:
                 raw = chat(self.spec.base_url, self.spec.model, self.system, self.hub.machine.window_text(win), key)
             except Exception as e:  # endpoint down, timeout, ...
-                error = f"{type(e).__name__}: {e}"
+                error = describe_error(e, self.spec.base_url)
             latency = time.time() - t0
             pred = parse(raw) if not error else None
             if error:

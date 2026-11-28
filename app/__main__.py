@@ -1,8 +1,8 @@
 """FL-200 live dashboard.
 
-  python -m app                                           # simulator + ground truth only
-  python -m app --model Base http://localhost:11434/v1 phi4-mini:3.8b
-  python -m app --model Fine-tuned http://localhost:8080/v1 fl200 \\
+  python3 -m app                                           # simulator + ground truth only
+  python3 -m app --model Base http://localhost:11434/v1 phi4-mini:3.8b
+  python3 -m app --model Fine-tuned http://localhost:8080/v1 fl200 \\
                 --model Base http://localhost:11434/v1 phi4-mini:3.8b
 
 Then open http://127.0.0.1:8000. Everything runs locally; no internet needed.
@@ -24,7 +24,7 @@ from sim.dataset import system_prompt
 from sim.simulator import FAULTS, load_spec
 
 from .live import LiveMachine
-from .model import ModelSpec, ModelWorker
+from .model import ModelSpec, ModelWorker, probe
 
 ROOT = Path(__file__).resolve().parent.parent
 STATIC = Path(__file__).resolve().parent / "static"
@@ -208,7 +208,7 @@ def make_handler(hub: Hub):
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(prog="python -m app", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(prog="python3 -m app", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--speed", type=float, default=1.0, help="real seconds per 30 s log interval")
@@ -232,11 +232,13 @@ def main() -> None:
 
     server = ThreadingHTTPServer((a.host, a.port), make_handler(hub))
     server.daemon_threads = True
-    print(f"FL-200 dashboard on http://{a.host}:{a.port}")
+    print(f"FL-200 dashboard on http://{a.host}:{a.port}", flush=True)
+    import os
     for m in hub.models:
-        print(f"  model {m.label}: {m.model} @ {m.base_url}")
+        problem = probe(m.base_url, os.environ.get(m.api_key_env) if m.api_key_env else None)
+        print(f"  model {m.label}: {m.model} @ {m.base_url}" + (f"\n    WARNING: {problem}" if problem else "  (reachable)"), flush=True)
     if not hub.models:
-        print("  no model configured: showing simulator truth only (see --help)")
+        print("  no model configured: showing simulator truth only (see --help)", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

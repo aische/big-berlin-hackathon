@@ -1,4 +1,4 @@
-"""CLI: python -m sim {stream,dataset,prompt}"""
+"""CLI: python3 -m sim {stream,dataset,prompt}"""
 
 from __future__ import annotations
 
@@ -54,7 +54,7 @@ def cmd_prompt(a: argparse.Namespace) -> None:
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(prog="python -m sim")
+    p = argparse.ArgumentParser(prog="python3 -m sim")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     s = sub.add_parser("stream", help="print one simulated run as a live log stream")

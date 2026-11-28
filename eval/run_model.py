@@ -2,11 +2,11 @@
 
 Examples:
   # fine-tuned model on the laptop (llama-server)
-  python eval/run_model.py --base-url http://localhost:8080/v1 --model fl200 --out eval/preds/student.jsonl
+  python3 eval/run_model.py --base-url http://localhost:8080/v1 --model fl200 --out eval/preds/student.jsonl
   # base model via Ollama
-  python eval/run_model.py --base-url http://localhost:11434/v1 --model qwen3:4b --out eval/preds/base.jsonl
+  python3 eval/run_model.py --base-url http://localhost:11434/v1 --model qwen3:4b --out eval/preds/base.jsonl
   # cloud comparison via Gemini's OpenAI-compatible endpoint
-  python eval/run_model.py --base-url https://generativelanguage.googleapis.com/v1beta/openai \
+  python3 eval/run_model.py --base-url https://generativelanguage.googleapis.com/v1beta/openai \
       --model gemini-2.5-flash --api-key-env GEMINI_API_KEY --out eval/preds/gemini.jsonl
 """
 

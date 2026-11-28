@@ -338,7 +338,7 @@ function renderVerdict(i) {
   if (!v) { $(".t", card).textContent = busy ? "analyzing…" : "waiting for 30 lines…"; return; }
   $(".t", card).textContent = busy ? `analyzing… · last ${v.latency_s}s` : `${v.latency_s}s`;
   if (v.error) {
-    $(".body", card).innerHTML = `<div class="err">${esc(v.error)}</div><div class="muted" style="margin-top:6px;font-size:11px">Is the endpoint running? ${esc(S.models[i].base_url)}</div>`;
+    $(".body", card).innerHTML = `<div class="err">${esc(v.error)}</div><div class="muted" style="margin-top:6px;font-size:11px">Retrying every few seconds. The card fills in once the server is up.</div>`;
     return;
   }
   const newest = S.lines.size ? [...S.lines.keys()].pop() : v.end;

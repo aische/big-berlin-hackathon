@@ -1,7 +1,7 @@
 """Score prediction files against the simulator's ground truth.
 
-  python eval/score.py eval/preds/base.jsonl eval/preds/student.jsonl eval/preds/gemini.jsonl
-  python eval/score.py --by-class eval/preds/student.jsonl
+  python3 eval/score.py eval/preds/base.jsonl eval/preds/student.jsonl eval/preds/gemini.jsonl
+  python3 eval/score.py --by-class eval/preds/student.jsonl
 """
 
 from __future__ import annotations

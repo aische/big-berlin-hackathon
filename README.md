@@ -29,7 +29,7 @@ machine_spec.yaml        the fictional manual (domain knowledge)
 sim/simulator.py         machine dynamics, fault injection, log formatting
 sim/dataset.py           30-line windows, labels, system prompt, distil labs files
 sim/__main__.py          CLI: stream | dataset | prompt
-app/                     live dashboard: python -m app (stdlib server + static/index.html)
+app/                     live dashboard: python3 -m app (stdlib server + static/index.html)
 data/train.jsonl         8 seed examples (one per fault + tricky normals)
 data/test.jsonl          150 held-out windows, ground truth from the simulator
 data/sim_train.jsonl     1,500 simulator-labelled windows (optional training set)
@@ -42,32 +42,40 @@ eval/score.py            per-field accuracy, evidence, latency; --by-class
 ## Usage
 
 ```bash
-pip install pyyaml
+pip3 install pyyaml
 
 # watch a live log stream (* marks symptom lines with --show-truth)
-python -m sim stream --fault bearing_wear --context startup --delay 0.3 --show-truth
-python -m sim stream --fault sensor_fault --firmware fw2 --out /tmp/fl200.log   # then: tail -f
+python3 -m sim stream --fault bearing_wear --context startup --delay 0.3 --show-truth
+python3 -m sim stream --fault sensor_fault --firmware fw2 --out /tmp/fl200.log   # then: tail -f
 
 # regenerate dataset + distil files (deterministic seeds; test and train never overlap)
-python -m sim dataset --test 150 --sim-train 1500
+python3 -m sim dataset --test 150 --sim-train 1500
 
 # evaluate: base model, fine-tuned model, cloud model
-python eval/run_model.py --base-url http://localhost:11434/v1 --model phi4-mini:3.8b --out eval/preds/base.jsonl
-python eval/run_model.py --base-url http://localhost:8080/v1 --model fl200 --out eval/preds/student.jsonl
-python eval/run_model.py --base-url https://generativelanguage.googleapis.com/v1beta/openai \
+python3 eval/run_model.py --base-url http://localhost:11434/v1 --model phi4-mini:3.8b --out eval/preds/base.jsonl
+python3 eval/run_model.py --base-url http://localhost:8080/v1 --model fl200 --out eval/preds/student.jsonl
+python3 eval/run_model.py --base-url https://generativelanguage.googleapis.com/v1beta/openai \
     --model gemini-2.5-flash --api-key-env GEMINI_API_KEY --out eval/preds/gemini.jsonl
-python eval/score.py eval/preds/*.jsonl --by-class
+python3 eval/score.py eval/preds/*.jsonl --by-class
 ```
 
 ## Live dashboard
 
 ```bash
 # simulator only (ground truth, no model)
-python -m app
-# one model, or several side by side (fine-tuned vs base)
-python -m app --model Fine-tuned http://localhost:8080/v1 fl200 \
-              --model Base http://localhost:11434/v1 phi4-mini:3.8b
+python3 -m app
+
+# base model via Ollama (works now; Ollama listens on 11434)
+python3 -m app --model Base http://localhost:11434/v1 phi4-mini:3.8b
+
+# after training: serve the fine-tuned GGUF with llama-server on 8080, then compare side by side
+llama-server -m fl200.gguf --jinja --port 8080 --chat-template-kwargs '{"enable_thinking": false}'
+python3 -m app --model Fine-tuned http://localhost:8080/v1 fl200 \
+               --model Base http://localhost:11434/v1 phi4-mini:3.8b
 ```
+
+Each `--model` needs a running OpenAI-compatible server at its URL. The app checks them at startup and
+warns about any it can't reach (`Connection refused` means nothing is listening on that port yet).
 
 Open http://127.0.0.1:8000 (add `?truth` to start with the simulator's truth shown). The app uses only the
 Python standard library and a single self-contained HTML page, so it runs with Wi-Fi off.
@@ -109,6 +117,6 @@ similar faults, and paraphrases the action text.
 
 ## Notes
 
-- The system prompt is built from the spec (`python -m sim prompt`). Changing the spec changes
+- The system prompt is built from the spec (`python3 -m sim prompt`). Changing the spec changes
   the prompt, so freeze the spec once training starts.
 - The simulator is the only source of test labels. Never take test labels from the teacher.
