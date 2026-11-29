@@ -12,7 +12,7 @@ import random
 import threading
 from datetime import timedelta
 
-from sim.dataset import WINDOW, label_window, window_text
+from sim.dataset import WINDOW, label_window, window_text, window_valid
 from sim.simulator import FAULTS, Line, Scenario, Simulator, load_spec
 
 REPAIR_NOTES = {
@@ -35,6 +35,7 @@ class LiveMachine:
         self.busy: str | None = None  # segment being played: a fault name, cip, changeover, repair
         self.last_fault: str | None = None
         self.fault_start = 0  # index of the first line written for the injected fault
+        self.repair_notes: list[int] = []  # line indices of the maintenance notes written by repairs
         self.lock = threading.RLock()
 
     # ---------- state ----------
@@ -180,12 +181,12 @@ class LiveMachine:
             note = REPAIR_NOTES.get(fault, "Instandhaltung abgeschlossen").format(n=sc.valve, s=sc.sensor)
             sc.fault = "none"  # lines from here on are healthy
             if fault == "sensor_fault":
-                sim.note(note)
+                self.repair_notes.append(sim.note(note))
             else:
                 if sim.state == "RUN":
                     sim.event("I-011", sec=-9)
                 sim.stopped(2)
-                sim.note(note)
+                self.repair_notes.append(sim.note(note))
                 sim.stopped(1)
                 sim.startup()
             self.mode = "running"
@@ -217,6 +218,23 @@ class LiveMachine:
 
     def truth(self, win: list[Line]) -> dict:
         return label_window(win, self.spec)
+
+    def unscored_reason(self, start: int, end: int) -> str | None:
+        """Why the window start..end is left out of scoring, or None when it is scored.
+
+        Training and test windows never had these situations, and the log alone is ambiguous in them:
+        - a run-up or CIP line whose START / CIP-start line has scrolled out (it would look like a fault)
+        - symptoms of a fault that a maintenance note later in the window says was repaired
+          (the rule "alarm while the E-code is in the window" would still call it an alarm)
+        """
+        with self.lock:
+            lines = self.sim.lines
+            if not window_valid(lines, start, end):
+                return "the START or CIP-start line has scrolled out of this window"
+            signs = [i for i in range(start, end + 1) if lines[i].sign]
+            if signs and any(signs[-1] < r <= end for r in self.repair_notes):
+                return "the fault was repaired inside this window"
+            return None
 
     @staticmethod
     def window_text(win: list[Line]) -> str:

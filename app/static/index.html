@@ -129,6 +129,10 @@
   .hist { display: flex; gap: 2px; margin-top: 8px; height: 10px; }
   .hist i { flex: 1; max-width: 9px; border-radius: 1px; background: var(--faint); }
   .hist i.normal { background: var(--ok); } .hist i.warning { background: var(--warn); } .hist i.alarm { background: var(--alarm); }
+  .hist i.unscored { opacity: .3; }
+  .ctruth { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 11px; color: var(--muted); }
+  .ctruth .chip { font-size: 10px; padding: 3px 6px; }
+  .unscored-note { color: var(--muted); font-style: italic; }
   .hist i.miss { outline: 1px solid var(--text); outline-offset: -1px; opacity: .55; }
   .err { color: var(--alarm); font: 11px var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
   .muted { color: var(--muted); }
@@ -337,7 +341,7 @@ function buildVerdicts() {
   const wrap = $("#verdicts");
   if (!S.models.length) {
     wrap.innerHTML = `<div class="card"><h3>Model</h3><div class="empty">No model connected. Showing the simulator only.<br>
-      <code>python -m app --model Fine-tuned http://localhost:8080/v1 fl200</code></div></div>`;
+      <code>python3 -m app --model Fine-tuned http://127.0.0.1:8080/v1 fl200</code></div></div>`;
     return;
   }
   wrap.innerHTML = S.models.map((m, i) => `<div class="card verdict" id="v-${i}" style="--mc:${MODEL_COLORS[i]}; margin-bottom:14px">
@@ -371,10 +375,18 @@ function renderVerdict(i) {
   const pct = st.analyzed ? Math.round((100 * st.agreed) / st.analyzed) : 0;
   $(".body", card).innerHTML = verdictBody(v, v.verdict, false) + `
     <div class="vfoot"><span>window ${v.start}–${v.end}${lag ? ` · ${lag} lines behind` : ""}</span>
-      <span class="agree tonly ${v.agrees ? "yes" : "no"}" ${S.showTruth ? "" : "hidden"}>${v.agrees ? "✓ matches truth" : "✗ differs from truth"}</span></div>
-    <div class="vfoot tonly" style="border:0;padding-top:0;margin-top:4px" ${S.showTruth ? "" : "hidden"}><span>agreement with truth</span><span class="agree" style="color:var(--text)">${st.agreed}/${st.analyzed} · ${pct}%</span></div>
+      ${v.unscored
+        ? `<span class="agree unscored-note" title="${esc(v.unscored)}">not scored</span>`
+        : `<span class="agree tonly ${v.agrees ? "yes" : "no"}" ${S.showTruth ? "" : "hidden"}>${v.agrees ? "✓ matches truth" : "✗ differs from truth"}</span>`}</div>
+    ${v.unscored ? `<div class="ctruth unscored-note">Not scored: ${esc(v.unscored)}.</div>` : ""}
+    <div class="ctruth tonly" ${S.showTruth ? "" : "hidden"}><span>truth for this window</span>${truthChip(v.truth)}</div>
+    <div class="vfoot tonly" style="border:0;padding-top:0;margin-top:4px" ${S.showTruth ? "" : "hidden"}><span>agreement with truth</span><span class="agree" style="color:var(--text)">${st.agreed}/${st.analyzed} · ${pct}%${st.unscored ? ` · ${st.unscored} not scored` : ""}</span></div>
     ${scoreboard(st)}
-    <div class="hist">${st.history.map(([s, ok]) => `<i class="${esc(s)} ${S.showTruth && !ok ? "miss" : ""}" title="${esc(s)}${ok ? "" : " (differs from truth)"}"></i>`).join("")}</div>`;
+    <div class="hist">${st.history.map(([s, ok]) => `<i class="${esc(s)} ${ok === null ? "unscored" : S.showTruth && !ok ? "miss" : ""}" title="${esc(s)}${ok === null ? " (not scored)" : ok ? "" : " (differs from truth)"}"></i>`).join("")}</div>`;
+}
+function truthChip(t) {
+  if (!t) return "";
+  return `<span class="chip ${esc(t.status)}">${esc(t.status)}</span><b>${esc(nice(t.fault))}</b>`;
 }
 function scoreboard(st) {
   // measured against the simulator's truth for every window this model analyzed in this session
@@ -395,7 +407,9 @@ function renderTruth() {
   document.querySelectorAll(".tonly").forEach((el) => (el.hidden = !S.showTruth));
   if (!S.showTruth || !S.truth) return;
   $("#truthwin").textContent = `window ${S.truth.start}–${S.truth.end}`;
-  $("#truthbody").innerHTML = verdictBody(S.truth, S.truth.truth, true);
+  $("#truthbody").innerHTML = verdictBody(S.truth, S.truth.truth, true)
+    + `<div class="ctruth">Newest window. Each model card shows the truth for the window it analyzed.</div>`
+    + (S.truth.unscored ? `<div class="ctruth unscored-note">Not scored: ${esc(S.truth.unscored)}.</div>` : "");
 }
 
 // ---------- alert history ----------
@@ -404,7 +418,8 @@ function alertRow(a) {
   const color = truth ? "transparent" : MODEL_HEX[a.model];
   const who = truth ? "Simulator truth" : S.models[a.model]?.label || "model";
   const range = a.time_first === a.time_last ? a.time_first : `${a.time_first}–${a.time_last}`;
-  const agree = !truth && S.showTruth ? ` · ${a.agreed}/${a.count} match truth` : "";
+  const scored = a.scored ?? a.count;
+  const agree = !truth && S.showTruth ? (scored ? ` · ${a.agreed}/${scored} match truth` : " · not scored") : "";
   return `<span class="md" style="background:${color};${truth ? "border:1.5px solid #e6edf3" : ""}" title="${esc(who)}"></span>
     <span class="chip ${esc(a.status)}">${esc(a.status)}</span>
     <span class="what"><b>${esc(nice(a.fault))}</b><span>${esc(who)} · ${esc(a.component)}${agree}</span></span>
@@ -478,7 +493,8 @@ function activity(a) {
   const what = {
     inject: () => `Injected <b>${esc(nice(a.fault))}</b>${a.valve ? ` on valve V${a.valve}` : ""}${a.sensor ? ` on sensor ${esc(a.sensor)}` : ""}. Nothing shows in the log yet: wait for the first symptom (countdown above), then watch the models react. Repair unlocks with the first symptom.`,
     operate: () => a.op === "cip" ? "Started <b>CIP cleaning</b>. W-112 warnings are expected and should stay <b>normal</b>." : "Started a <b>format changeover</b>. A planned stop should stay <b>normal</b>.",
-    repair: () => "<b>Repair</b> done, line restarting. Run-up vibration is normal.",
+    repair: () => a.fault === "sensor_fault" ? "<b>Repair</b> done: sensor replaced, the line kept running."
+      : "<b>Repair</b> done, line restarting. Run-up vibration is normal.",
   }[a.action];
   if (what) $("#activity").innerHTML = what();
 }

@@ -108,6 +108,7 @@ class Stats:
     normal_windows: int = 0  # truth says normal
     false_alarms: int = 0  # ... and the model reported a fault or a warning/alarm
     invalid: int = 0  # no JSON, or no valid status
+    unscored: int = 0  # windows left out of scoring (ambiguous, see LiveMachine.unscored_reason)
 
     def count(self, pred: dict | None, truth: dict) -> None:
         status = (pred or {}).get("status")
@@ -123,7 +124,7 @@ class Stats:
     def summary(self) -> dict:
         return {"analyzed": self.analyzed, "agreed": self.agreed, "errors": self.errors, "history": self.history,
                 "fault_windows": self.fault_windows, "caught": self.caught, "normal_windows": self.normal_windows,
-                "false_alarms": self.false_alarms, "invalid": self.invalid}
+                "false_alarms": self.false_alarms, "invalid": self.invalid, "unscored": self.unscored}
 
 
 class ModelWorker(threading.Thread):
@@ -150,6 +151,7 @@ class ModelWorker(threading.Thread):
                 continue
             start, win = got
             truth = self.hub.machine.truth(win)
+            unscored = self.hub.machine.unscored_reason(start, end)
             self.hub.broadcast("analyzing", {"model": self.idx, "start": start, "end": end})
             t0 = time.time()
             error, raw = None, ""
@@ -162,6 +164,9 @@ class ModelWorker(threading.Thread):
             pred = parse(raw) if not error else None
             if error:
                 self.stats.errors += 1
+            elif unscored:
+                self.stats.unscored += 1
+                self.stats.history = (self.stats.history + [[(pred or {}).get("status", "invalid"), None]])[-40:]
             else:
                 ok = matches(pred, truth)
                 self.stats.analyzed += 1
@@ -181,7 +186,8 @@ class ModelWorker(threading.Thread):
                 "evidence_ids": [start + int(n) - 1 for n in ev if isinstance(n, int) and 1 <= n <= len(win)],
                 "truth": truth,
                 "truth_evidence_ids": [start + n - 1 for n in truth["evidence"]],
-                "agrees": matches(pred, truth) if not error else None,
+                "agrees": matches(pred, truth) if not error and not unscored else None,
+                "unscored": unscored,
                 "stats": self.stats.summary(),
             }
             self.hub.broadcast("verdict", self.last_verdict)

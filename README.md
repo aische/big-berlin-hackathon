@@ -121,7 +121,11 @@ Python standard library and a single self-contained HTML page, so it runs with W
   click an evidence chip to jump to it
 - **Scoreboard** per model, against the simulator's truth for every window it analyzed: faults caught,
   false alarms, invalid answers (no JSON or no valid status)
-- **Truth** toggle (`T`): shows the simulator's label, whether each verdict matches it, and each model's running agreement rate
+- **Truth** toggle (`T`): shows the simulator's label for each model's own window (models trail the newest
+  window by a few lines), whether each verdict matches it, and each model's running agreement rate
+- **Not scored** windows: ambiguous situations that training and test never contained are left out of all
+  scores: a run-up or CIP whose START / CIP-start line has scrolled out, and symptoms of a fault that a
+  maintenance note later in the window says was repaired
 - Speed 0.5x to 4x (1x = one 30 s log interval per second), pause, and a switch between controller firmwares fw3 and fw2
 
 Demo flow: start normally, run a CIP cycle (the base model raises false alarms, the fine-tuned one stays normal),

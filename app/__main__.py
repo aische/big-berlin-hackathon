@@ -45,6 +45,7 @@ class Hub:
         self.latest_end = -1
         self.recent = deque(maxlen=1500)
         self.alerts: list[dict] = []  # incidents, oldest first
+        self.alert_seq = 0  # incident ids stay unique after old incidents are trimmed
         self.open_alert: dict[int, dict] = {}  # model idx (-1 = truth) -> its open incident
         self.sensors = deque(maxlen=120)
         self.truth: dict | None = None
@@ -93,7 +94,8 @@ class Hub:
             updates = []
             if cur and (cur["status"], cur["fault"], cur["component"]) == key:
                 cur.update(last_end=end, time_last=self.machine.clock(end), count=cur["count"] + 1,
-                           evidence_ids=evidence_ids or cur["evidence_ids"], agreed=cur["agreed"] + bool(agrees))
+                           evidence_ids=evidence_ids or cur["evidence_ids"], agreed=cur["agreed"] + bool(agrees),
+                           scored=cur["scored"] + (agrees is not None))
                 updates.append(cur)
             else:
                 if cur:
@@ -102,11 +104,13 @@ class Hub:
                     del self.open_alert[model]
                     updates.append(cur)
                 if status in ("warning", "alarm"):
-                    new = {"id": len(self.alerts), "model": model, "status": status, "fault": pred.get("fault"),
+                    new = {"id": self.alert_seq, "model": model, "status": status, "fault": pred.get("fault"),
                            "component": pred.get("component"), "action": pred.get("action"),
                            "first_end": end, "last_end": end, "start": start,
                            "time_first": self.machine.clock(end), "time_last": self.machine.clock(end),
-                           "count": 1, "agreed": int(bool(agrees)), "evidence_ids": evidence_ids, "open": True}
+                           "count": 1, "agreed": int(bool(agrees)), "scored": int(agrees is not None),
+                           "evidence_ids": evidence_ids, "open": True}
+                    self.alert_seq += 1
                     self.alerts.append(new)
                     self.open_alert[model] = new
                     updates.append(new)
@@ -147,9 +151,12 @@ class Hub:
         if got:
             start, win = got
             t = self.machine.truth(win)
-            self.truth = {"start": start, "end": start + len(win) - 1, "truth": t,
+            end = start + len(win) - 1
+            reason = self.machine.unscored_reason(start, end)
+            self.truth = {"start": start, "end": end, "truth": t, "unscored": reason,
                           "evidence_ids": [start + n - 1 for n in t["evidence"]]}
-            self.record_alert(-1, t, start, self.truth["end"], self.truth["evidence_ids"], True)
+            # an unscored window closes the truth's open incident instead of extending it
+            self.record_alert(-1, {"status": "unscored"} if reason else t, start, end, self.truth["evidence_ids"], True)
         self.broadcast("lines", {"lines": out, "sensors": new_sensors})
         if self.truth:
             self.broadcast("truth", self.truth)
@@ -168,6 +175,7 @@ class Hub:
             m.operate(body.get("op", ""))
         elif path == "/api/repair":
             m.repair()
+            body = {**body, "fault": m.last_fault}  # the page words a sensor swap differently from a restart
         elif path == "/api/firmware":
             m.set_firmware(body.get("firmware", ""))
         elif path == "/api/speed":
