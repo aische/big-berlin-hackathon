@@ -1,0 +1,105 @@
+{
+  "cross_split_families": 0,
+  "cross_split_exact_inputs": 0,
+  "cross_split_normalized_observations": 0,
+  "cross_split_parameter_bundles": 0,
+  "shared_number_masked_render_templates": 75,
+  "future_events_in_inputs": 0,
+  "future_notes_in_inputs": 0,
+  "gold_labels_in_event_or_note_text": 0,
+  "derived_diagnostic_counters_in_public_events": 0,
+  "oracle_observations": "raw timestamped readings from last20 events plus contemporaneous notes; no pre-window diagnostic history",
+  "material_note_episodes": 46,
+  "note_presence_by_label": {
+    "normal": 300,
+    "material_starvation": 300,
+    "transfer_jam": 300,
+    "cap_feed_interruption": 300,
+    "inspection_sync_fault": 300,
+    "insufficient_evidence": 300
+  },
+  "independent_rendering_phrases_by_split_label": {
+    "train": {
+      "normal": {
+        "receive_acquire": 50,
+        "entry_strobe": 50
+      },
+      "material_starvation": {
+        "entry_strobe": 50,
+        "receive_acquire": 50
+      },
+      "transfer_jam": {
+        "entry_strobe": 50,
+        "receive_acquire": 50
+      },
+      "cap_feed_interruption": {
+        "entry_strobe": 50,
+        "receive_acquire": 50
+      },
+      "inspection_sync_fault": {
+        "receive_acquire": 50,
+        "entry_strobe": 50
+      },
+      "insufficient_evidence": {
+        "entry_strobe": 50,
+        "receive_acquire": 50
+      }
+    },
+    "dev": {
+      "normal": {
+        "receive_acquire": 5,
+        "entry_strobe": 5
+      },
+      "material_starvation": {
+        "receive_acquire": 5,
+        "entry_strobe": 5
+      },
+      "transfer_jam": {
+        "entry_strobe": 5,
+        "receive_acquire": 5
+      },
+      "cap_feed_interruption": {
+        "receive_acquire": 5,
+        "entry_strobe": 5
+      },
+      "inspection_sync_fault": {
+        "entry_strobe": 5,
+        "receive_acquire": 5
+      },
+      "insufficient_evidence": {
+        "receive_acquire": 5,
+        "entry_strobe": 5
+      }
+    },
+    "test": {
+      "normal": {
+        "entry_strobe": 20,
+        "receive_acquire": 20
+      },
+      "material_starvation": {
+        "receive_acquire": 20,
+        "entry_strobe": 20
+      },
+      "transfer_jam": {
+        "receive_acquire": 20,
+        "entry_strobe": 20
+      },
+      "cap_feed_interruption": {
+        "entry_strobe": 20,
+        "receive_acquire": 20
+      },
+      "inspection_sync_fault": {
+        "entry_strobe": 20,
+        "receive_acquire": 20
+      },
+      "insufficient_evidence": {
+        "receive_acquire": 20,
+        "entry_strobe": 20
+      }
+    }
+  },
+  "maximum_input_characters": 2536,
+  "maximum_input_approximate_tokens": 846,
+  "token_estimator": "characters / 3; conservative estimate, not a model tokenizer",
+  "passed": true
+}

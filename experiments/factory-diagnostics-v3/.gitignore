@@ -1,0 +1,30 @@
+# Reproduce simulator data with prepare.py; keep held-out observations local.
+/data/*
+!/data/manifest.json
+!/data/integrity.json
+/dataset/
+/runtime/
+/evaluation/
+/selection.json
+# Cloud receipts, downloads and mutable run state remain on the operator's machine.
+/RUN_LOG.md
+/training/*
+!/training/.gitignore
+!/training/config.yaml
+!/training/job_description.json
+!/training/SELECTION_PROTOCOL.md
+/teacher-checks/*
+!/teacher-checks/run.py
+/teacher-final/
+/deployment/*
+!/deployment/.gitignore
+!/deployment/base-0.6b-provenance.json
+!/deployment/convert_adapter.py
+!/deployment/setup_converter.sh
+!/deployment/requirements-lock.txt
+!/deployment/qwen06b/
+!/deployment/qwen4b/
+/deployment/qwen06b/*
+/deployment/qwen4b/*
+!/deployment/qwen06b/base-config/
+!/deployment/qwen4b/base-config/

@@ -1,0 +1,11 @@
+{
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "quantization": "Q8_0",
+  "source_repository": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+  "revision": "a06e946bb6b655725eafa393f4a9745d460374c9",
+  "filename": "Qwen3-4B-Instruct-2507-Q8_0.gguf",
+  "sha256": "391c1e410fd9f4cf2de2b510273b56a84c19ce18f4fa3bfb3774031dac4ef068",
+  "bytes": 4280405600,
+  "runtime": "llama.cpp 0.9.0 build 12110 cd959bae9",
+  "note": "Community quantization of the supported base. Both local evaluation arms share these exact weights. Platform development scores use a different inference setup."
+}

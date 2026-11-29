@@ -1,0 +1,6 @@
+tooling/
+.venv/
+.cache/
+python/
+model/
+*.gguf

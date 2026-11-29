@@ -1,0 +1,434 @@
+
+--- Page 1 ---
+LogTinyLLM: Tiny Large Language Models
+Based Contextual Log Anomaly Detection
+Isaiah Thompson Ocansey1, Ritwik Bhattacharya1, and Tanmay Sen2
+1 Department of Mathematical Sciences, University of Texas at El Paso, El Paso,
+TX, USA
+iocansey@miners.utep.edu, ritwik@utep.edu
+2 SQC & OR Unit, Indian Statistical Institute, Kolkata, India
+tanmay.sen@isical.ac.in
+arXiv:2507.11071v1 [cs.LG] 15 Jul 2025
+Abstract. Log anomaly detection using traditional rule based or deep
+learning based methods is often challenging due to the large volumne
+and highly complex nature of log sequence. So effective way of detec-
+tion of anomalous seqeunce of logs is crucial for system maintenance and
+development. This paper proposes parameter efficient finetuning specif-
+ically low rank adaptation (LoRA) and adapter based approaches for
+finding contextual anomalies in sequence of logs in large log data set.
+It compares different tiny large language models (LLMs) on the Thun-
+derbird dataset. The results show that LoRA based finetuning provides
+substantial performance improvements of 18 to 19 percentage over Log-
+Bert based full finetuing approach, achieving accuracy scores between
+97.76% and 98.83% compared to 79.37%.
+Keywords: Anomaly Detection, LoRA, LLMs, Log Analysis
+1 Introduction
+System logs are crucial for monitoring system activities and events, providing insights
+into performance and security. However, detecting anomalies in these logs are challeng-
+ing due to their large volume and often unstructured nature. Over the years, traditional
+machine learning methods, such as Principal Component Analysis (PCA) and one class
+support vector machines (OC-SVM) [8], have been employed to detect log anomalies.
+However, these approaches often fail to capture the temporal information within log
+sequences, limiting their effectiveness. Deep learning techniques, particularly recurrent
+neural networks (RNNs) [13], have improved upon these methods by preserving the
+temporal information of the tokens (log lines) in the log sequences. To enhance RNNs,
+the DeepLog model [9] introduced Long Short-Term Memory (LSTM) networks, which
+effectively model temporal relationships. Despite of being a key benchmark, DeepLog
+struggles with long-range dependencies. The introduction of the transformer architec-
+ture in the 2017 paper "Attention Is All You Need" [10] revolutionized log anomaly
+detection. Transformer models utilize multi-headed self-attention, allowing for the nu-
+anced interpretation of log sequences while preserving contextual information, thereby
+improving the accuracy of the anomaly detection. The LogBert model [11], based on
+the Transformer architecture, achieved improved results over DeepLog in log anomaly
+detection. A decoder based unsupervised approach LogGPT [6] is also employed, which
+
+--- Page 2 ---
+2 Isaiah Thompson Ocansey, Ritwik Bhattacharya, and Tanmay Sen
+leverages the GPT architecture for sequential log key prediction. The model captures
+inherent dependencies in log sequences through the next-token prediction and incor-
+porates a reinforcement learning strategy with top-k reward mechanisms to improve
+detection accuracy. While LogGPT demonstrates superior performance compared to
+BERT-based approaches, both LogBERT and LogGPT face computational scalabil-
+ity challenges inherent to large transformer models. Traditional full fine tuning of
+large language models (LLMs) for log anomaly detection can be expensive in terms
+of computational resources and time. Advancements in parameter efficient fine tun-
+ing (PEFT) techniques, such as Low Rank Adaptation (LoRA)[2], have revolutionized
+adapting large pre-trained models for specific anomaly detection tasks. LoRA strate-
+gically reduces the number of trainable parameters by freezing the original weights of
+the model and training only a small subset of additional parameters. This methodology
+significantly lowers memory consumption and computational cost while preserving the
+model’s high performance, making it especially suitable for anomaly detection in large
+scale system logs [5]. In this article we propose LogTinyLLM, a parameter-efficient fine-
+tuning (PEFT) methods with tiny large language models, utilizing low rank adaptation
+(LoRA) and adapter methods to reduce training cost and model size. This framework
+aims for a lightweight, resource efficient solution for log anomaly detection. We present
+our findings in the subsequent sections.
+2 Methodology
+2.1 Log parsing
+Log parsing transforms raw log data into a structured format, making it easier to
+identify anomalies using the drain algorithm [7]. This algorithm extracts "log keys"
+(or message types) from the raw logs through a tree-like structure with a fixed depth,
+organizing them systematically. After the logs are parsed, the log keys are organized
+into sequences using sliding window technique. This approach enables the analysis of
+system activity over time. The extracted log sequences are utilized with tiny large
+language models to capture the inherent semantics present in the log data.
+2.2 Tiny Large Language Models (Tiny LLMs)
+Fine tuning pretraind LLMs requires substantial computational resources, which can
+be very costly. To reduce training expenses, we utilize tiny LLMs optimized to provide
+similar performance while significantly lowering the training cost. This approach makes
+it more affordable for organizations with limited resources and easy deployment into
+applications. The following are the tiny LLMs used in this research:
+OPT-1.3B: Zhang et al. [19] introduced open pre-trained transformers (OPT), a
+family of auto regressive causal language models (decoder only) developed by Meta AI,
+which range from 125 million to 175 billion parameters which is open source alternative
+to GPT-3 for language modeling, text generation, and other NLP tasks. The model
+supports a context window that is appropriate for modeling sequential dependencies in
+log data and provides reliable inference performance for log classification. It consists of
+24layers,eachcontaining32attentionheads,anembeddingsizeof2048andvocabulary
+size of 50272.
+
+--- Page 3 ---
+LogTinyLLM 3
+Phi-1.5: Li et al. [18] introduced Phi-1.5, a decoder only transformer based language
+model with 1.3 billion parameters developed by Microsoft and designed for efficient
+reasoning, coding, and math problem-solving. It was trained on a high quality dataset
+consisting of 30 billion tokens, which includes 7 billion tokens from Phi-1’s filtered
+code corpus and 20 billion synthetically generated tokens modeled after textbooks.
+The model has 24 transformer layers, each with 32 attention heads and a hidden size
+of 2048, using Rotary Positional Embeddings (RoPE) with a rotary dimension of 32.
+TinyLlama-1.1B: Zhang et al. [4] introduced TinyLlama, a open source tiny large
+languagemodelwith1.1billionparametersbasedontheLLaMA2architecture.Itbuilt
+as a decoder only transformer with 22 transformer layers, 32 attention heads, and a
+hidden size of 2048. The latest version, TinyLlama v1.1, was trained on up to 2 trillion
+tokens, utilizing a multi-stage pre-training process that incorporated domain-specific
+corpora, including SlimPajama, StarCoder, ProofPile, and Skypile.
+DeepSeek-R1-Distill-Qwen-1.5B: Guo et al. [12] introduced DeepSeek-R1, a family
+of first generation reasoning optimized language models developed using reinforcement
+learning (RL) without supervised fine tuning (SFT) as a preliminary step. DeepSeek-
+R1-Distill-Qwen-1.5B model is distilled from the larger DeepSeek-R1 model, with the
+basearchitectureofQwen-2.5-Math-1.5B.Itconsistsof28transformerlayers,eachwith
+a hidden size of 2048, and uses Grouped-Query Attention (GQA), where 32 attention
+heads are split into 12 query heads and 2 shared key value heads, reducing memory
+cost while preserving performance. The model employs RoPE to encode position in-
+formation within queries and keys, supporting a maximum context length of 32,768
+tokens. It uses SwiGLU activation in the feedforward blocks for better non-linearity.
+3 Parameter Efficient Fine Tuning (PEFT)
+PEFT builds on the concept of finetuning by introducing additional layers or param-
+eters to the pre-trained model, focusing training exclusively on the newly added com-
+ponents and keeping most of the original model’s parameters frozen. In this paper, we
+explore low-rank adaptation (LoRa) and adapter based PEFT methods.
+3.1 Low-Rank Adaptation (LoRA)
+We consider Low Rank Adaptation (LoRA) [2], a peft based method for finetuning
+pretrained large language models for log sequence anomaly detection task. Specifi-
+cally, instead of updating the full weight matrices in the attention mechanism, we
+keep the original pretrained weights fixed and update it with small trainable low rank
+matrices into the query, key, and value projections. These low rank matrices adapt
+the new task without changing most of the original parameters. Let the input se-
+quence be represented as H ∈ RT ×d, where each row ht = et + pt combines the
+log token embedding et ∈Rd and its positional encoding pt ∈Rd. For each trans-
+former layer and attention head l, the standard self-attention operation is given by
+[8], Attention(Q,K,V) = softmax QK⊤
+√dk
+V, with the query, key, and value matrices
+computed as: Q= HWl
+Q, K= HWl
+K , V= HWl
+V , where Wl
+Q,Wl
+K ,Wl
+V ∈Rd×dk
+are the learnable projection matrices in the pretrained model. Instead of directly up-
+dating these large projection matrices, LoRA introduces a low rank decomposition
+of the update as Wl
+adapted = Wl + ∆Wl
+= Wl + α·BlAl, where Bl
+= 0 and
+
+--- Page 4 ---
+4 Isaiah Thompson Ocansey, Ritwik Bhattacharya, and Tanmay Sen
+Input: log key sequence [k? , k?, k?, ..., k?]
+Embedding Layer: log keys ? vectors[dimension d]
+Transformer Attention Block with LoRA
+W
+_
+k(frozen)+W
+_q(frozen)+
+W
+_
+V(frozen)+LoRA
+LoRA Components
+W+A.B
+rank(A,B)=r<<d
+Output Representations: [h? , h?, h?, ..., h?]
+Classification Head
+sequence classification output y_
+t
+Fig. 1. LoRA architecture for LogTinyLLMs.
+Al ∼ N(0,σ2). We apply this decomposition to each of the projection matrices:
+Q= H(Wl
+Q + α·BQAQ), K= H(Wl
+K + α·BK AK ), V= H(Wl
+V + α·BV AV ).
+The proposed methodology is given in Algorithm 1 and the flowchart is given in Fig 1.
+3.2 Adapter Based Finetuning
+Another parameter efficient fine tuning (PEFT) method, adapter modules, was pro-
+posed by [3]. In this article, we adopt a simplified version of this approach by adding
+two trainable linear layers on top of the final hidden layer of a frozen decoder only
+pretrained model to adapt it for the long sequence of log anomaly detection task. Since
+only these two additional layers are trained, this method requires fine tuning only a
+small fraction of the total model parameters, making it computationally efficient while
+preserving the pretrained knowledge. The proposed methodologies is given in Algo-
+rithm 2.
+4 Experiment
+4.1 Dataset
+This research utilizes an open sourced log dataset, Thunderbird [17,16], which is a
+comprehensive collection of logs sourced from the Thunderbird supercomputer located
+at Sandia National Labs (SNL) in Albuquerque and available on GitHub. This dataset
+comprises 211,212,192 log entries, with a total raw size of 29.60 GB. In the dataset,
+log entries that begin with a "-" indicate normal logs, whereas those that do not begin
+with a "-" in the first column are classified as abnormal logs.
+4.2 Experimental Results and Discussion
+The results presented in Fig 2 clearly demonstrate the effectiveness of the LoRA ap-
+proach for finetuning various query, key and value projection parameters. The experi-
+mental result in Table 1 based on the LoRA method significantly outperforms LogBert
+
+--- Page 5 ---
+LogTinyLLM 5
+Algorithm 1 LoRA Fine Tuning for Log Sequence Anomaly Detection
+1: Input: Pretrained model Mpretrained, Training data D= {(ki,ai,yi)}N
+i=1, ki is a
+sequence of log keys, N is the number of log sequence, LoRA rank r, scaling factor
+α, learning rate η, and number of epochs T Set of target layers Ltarget ⊆{1,...,L}
+2: Output: Fine-tuned model MLoRA
+3: // Step 1: Freeze all original weights
+4: Freeze all parameters of Mpretrained
+5: // Step 2: Inject LoRA into selected attention projection matrices
+6: for each layer ℓ∈Ltarget do
+7: for each projection matrix W∗
+ℓ ∈{WQ
+ℓ ,WK
+ℓ ,WV
+ℓ }do
+8: Initialize trainable low-rank matrices A∗
+ℓ ∈Rr×d, B∗
+ℓ ∈Rd×r
+9: Modify projection: W∗
+ℓ ←W∗
+ℓ + α(B∗
+ℓ A∗
+ℓ )
+10: end for
+11: end for
+12: // Step 3: Add a lightweight classifier head (if needed)
+13: Add classifier fcls : Rd →R2
+14: // Step 4: Optimize only LoRA parameters and classifier
+15: for epoch t= 1 to T do
+16: for each mini-batch {(ki,ai,yi)}⊂D do
+17: Compute transformer output: Hi = MLoRA(ki,ai)
+18: Pooling: si = MeanPool(Hi,ai)
+19: Predict: logitsi = fcls(si)
+20: P(yi = c|ki) = exp(logitsi,c )
+1
+j=0 exp(logitsi,j )
+21: LWCE =−
+1
+N
+N
+i=1
+1
+c=0 wcyi,c log(P(yi = c|ki))
+22: Backpropagate and update: A∗
+ℓ ,B∗
+ℓ , and classifier
+23: end for
+24: end for
+25: // Step 5: Return fine-tuned model
+26: Return MLoRA
+for log anomaly detection. It achieves accuracy scores ranging from 97.76% to 98.83%
+and F1 scores between 97.98% and 98.57%. In contrast, LogBert only achieves an
+accuracy of 79.37% and an F1-score of 66.02%. The optimal configuration employs
+single-module adaptation that targets the key projection layer, with the DeepSeek-
+R1-Distill-Qwen-1.5B model achieving the highest F1-score of 98.56%. Other models,
+such as Microsoft Phi-1.5, Facebook OPT-1.3B, and TinyLLama-1.1B, also perform
+well; however, DeepSeek-R1-Distill-Qwen-1.5B demonstrates the lowest validation loss.
+LoRA configurations exhibit precision exceeding 98% and recall rates between 94.91%
+and96.93%,providingbetterstabilityandgeneralizationcomparedtoLogBert.Among
+the adapter-based models (see Table 2), the DeepSeek R1-Distill-Qwen-1.5B model
+achieved the highest metrics, including an accuracy of 87.95%, precision of 88.79%,
+recall of 87.95%, and an F1-score of 0.8669, making it the top performer. The other
+adapter-based models also demonstrated strong performance, with accuracies ranging
+from 84.17% to 85.04%, precision ranging from 84.07% to 86.62%, recall from 82.44%
+to 85.04%, and F1-scores ranging from 0.8243 to 0.8313. In contrast, LogBERT, despite
+having the lowest loss of 0.0958, did not perform as well in other metrics, achieving an
+accuracy of 79.37%, precision of 92.03%, recall of 51.47%, and an F1-score of 0.6602.
+
+--- Page 6 ---
+6 Isaiah Thompson Ocansey, Ritwik Bhattacharya, and Tanmay Sen
+Algorithm 2 Adapter based parameter efficient fine tuning for log sequence
+anomaly detection
+Require: A set of N log sequences {k1,...,kN }, where ki ∈Zseq_len; attention masks
+{a1,...,aN }, where ai ∈{0,1}seq_len; binary labels {y1,c,...,yN,c}, with yi,c ∈
+{0,1}
+1: for each input sequence (ki,ai) in the batch do
+2: 3: // Step 1: Contextual encoding via frozen TinyLLM
+Hi = TinyLLM(ki,ai) ∈Rseq_len×d {Token-level hidden states from final frozen
+layer}
+4: // Step 2: Mean pooling for sequence representation
+5: si =
+1
+seq_len
+t=1 at
+i
+seq_len
+t=1 at
+i·Hi[t] ∈Rd
+6: // Step 3: Adapter MLP (stacked trainable layers)
+7: z(1)
+i = ReLU(W1si + b1), W1 ∈Rdhidden ×dhidden
+8: z(2)
+i = ReLU(W2z(1)
+i + b2), W2 ∈Rdhidden ×dhidden
+9: // Step 4: Final classification layer
+10: logitsi = Wclsz(2)
+i + bcls, Wcls ∈R2×dhidden
+11: // Step 5: Probability with softmax
+12: P(yi = c|ki) = exp(logitsi,c )
+1
+j=0 exp(logitsi,j )
+13: end for
+14: // Step 6: Binary cross-entropy loss over the batch
+15: LWCE =−
+1
+N
+N
+i=1
+1
+c=0 wcyi,c log(P(yi = c|ki))
+16: return logits1,...,logitsN ; LWCE
+Loss
+0.050
+0.045
+0.040
+0.035
+0.030
+0.990
+0.990
+Accuracy
+0.985
+0.980
+0.975
+0.970
+Precision
+0.985
+Recall
+0.960
+0.980
+0.950
+0.975
+K K+V K+Q+V
+K K+V K+Q+V
+LoRA Configuration
+Qwen-1.5B OPT-1.3B Phi-1.5 TinyLLama
+Fig. 2. Performance analysis of LoRA on Thunderbird dataset.
+These results indicate that adapter based models are more effective than LogBERT
+for log anomaly detection on the Thunderbird dataset, with the DeepSeek R1-Distill-
+Qwen-1.5B model achieving the best overall performance.
+
+--- Page 7 ---
+LogTinyLLM 7
+Table 1. Comparative performance analysis of LoRA-based fine-tuning across multiple
+Tiny-LLMs on the Thunderbird dataset.
+Model Architecture LoRA Target Modules Loss Accuracy Precision Recall F1-Score
+Single Module Configuration
+Microsoft Phi-1.5 kproj 0.0411 98.68% 98.47% 95.86% 98.42%
+Facebook OPT-1.3B kproj 0.0450 98.73% 98.57% 96.93% 98.48%
+DeepSeek-R1-Distill-Qwen-1.5B kproj 0.0335 98.83% 98.77% 96.05% 98.56%
+TinyLLama-1.1B kproj 0.0394 98.65% 98.42% 94.91% 98.35%
+Dual Module Configuration
+Microsoft Phi-1.5 kproj,vproj 0.0409 98.78% 98.64% 96.39% 98.51%
+Facebook OPT-1.3B kproj,vproj 0.0459 98.72% 98.60% 96.41% 98.42%
+DeepSeek-R1-Distill-Qwen-1.5B kproj,vproj 0.0355 98.79% 98.62% 95.60% 98.57%
+TinyLLama-1.1B kproj,vproj 0.0358 98.63% 98.45% 95.21% 98.34%
+Triple Module Configuration
+Microsoft Phi-1.5 kproj,qproj,vproj 0.0399 98.78% 98.76% 96.29% 98.44%
+Facebook OPT-1.3B kproj,qproj,vproj 0.0414 98.19% 98.14% 96.33% 98.16%
+DeepSeek-R1-Distill-Qwen-1.5B kproj,qproj,vproj 0.0328 97.76% 98.28% 96.29% 97.98%
+TinyLLama-1.1B kproj,qproj,vproj 0.0376 98.27% 98.03% 95.84% 98.12%
+Baseline Comparison
+LogBERT† Full fine-tuning 0.0958 79.37% 92.03% 51.47% 66.02%
+All LoRA configurations use rank r= 2, scaling factor α= 16, dropout p= 0.05, Batch size=2,
+learning rate=5×10-5 , AdamW optimizer and 3 epochs.
+Table 2. Comparative Performance Analysis of Adapter Based finetuning on Thun-
+derbird Dataset
+Model Family Architecture Parameters Performance Metrics
+Loss Accuracy Precision Recall F1-Score
+TinyLLama TinyLLama-1.1B-Chat 1.1B 0.8420 84.17% 84.20% 82.44% 0.8243
+Microsoft Phi-1.5-Base 1.3B 0.3716 84.30% 84.07% 84.20% 0.8250
+Meta AI OPT-1.3B-Base 1.3B 0.2598 85.04% 86.62% 85.04% 0.8313
+DeepSeek R1-Distill-Qwen-1.5B 1.5B 0.3020 87.95% 88.79% 87.95% 0.8669
+LogBERT BERT-Base 110M 0.0958 79.37% 92.03% 51.47% 0.6602
+4.3 Conclusion
+This paper evaluates two, parameter efficient fine (PEFT) tuning approaches for log
+sequence anomaly detection, and shows that LoRA works better than LogBert based
+full fine tuning approach. Our study reveals that applying LoRA to just a single layer
+offers the best trade-off between performance and efficiency. Among the models eval-
+uated, DeepSeek R1-Distill-Qwen-1.5B consistently achieves the highest accuracy on
+the Thunderbird dataset. Adapter-based fine-tuningmethods alsoperform well, though
+they show a drop of about 10% in F1 score compared to LoRA. However, they require
+fewer trainable parameters as well, making them more lightweight than LoRA-based
+approaches. Finally, our approach avoids full model fine tuning and still achieves high
+accuracy with lower computational cost, making it suitable for real world use cases
+with limited resources.
+
+--- Page 8 ---
+8 Isaiah Thompson Ocansey, Ritwik Bhattacharya, and Tanmay Sen
+References
+1. Crudu, A.: The impact of big data on software development - MoldStud.
+https://moldstud.com/articles/p-the-impact-of-big-data-on-software-development
+(2024)
+2. Hu, E.J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., Chen, W.,
+et al.: Lora: Low-rank adaptation of large language models. ICLR 1(2), 3 (2022)
+3. Houlsby, N., Giurgiu, A., Jastrzebski, S., Morrone, B., De Laroussilhe, Q., Ges-
+mundo, A., Attariyan, M., Gelly, S.: Parameter-efficient transfer learning for NLP.
+In: International Conference on Machine Learning, pp. 2790–2799. PMLR (2019)
+4. Zhang, P., Zeng, G., Wang, T., Lu, W.: Tinyllama: An open-source small language
+model. arXiv preprint arXiv:2401.02385 (2024)
+5. Zhang, L., Zhang, L., Shi, S., Chu, X., Li, B.: Lora-fa: Memory-efficient low-rank
+adaptation for large language models fine-tuning. arXiv preprint arXiv:2308.03303
+(2023)
+6. Han, Xiao and Yuan, Shuhan and Trabelsi, Mohamed Loggpt: Log anomaly detec-
+tion via gpt.2023 IEEE International Conference on Big Data (BigData)(2023)
+7. He,PinjiaandZhu,JiemingandZheng,ZibinandLyu,MichaelR:Drain:Anonline
+log parsing approach with fixed depth tree. IEEE international conference on web
+services (ICWS) (2017)
+8. Vaswani,A.,Shazeer,N.,Parmar,N.,Uszkoreit,J.,Jones,L.,Gomez,A.N.,Kaiser,
+Ł., Polosukhin, I.: Attention is all you need. Advances in Neural Information Pro-
+cessing Systems 30 (2017)
+9. Du, M., Li, F., Zheng, G., Srikumar, V.: Deeplog: Anomaly detection and diagnosis
+from system logs through deep learning. In: Proceedings of the 2017 ACM SIGSAC
+Conference on Computer and Communications Security, pp. 1285–1298 (2017)
+10. Vaswani, A.: Attention is all you need. Advances in Neural Information Processing
+Systems (2017)
+11. Guo, H., Yuan, S., Wu, X.: Logbert: Log anomaly detection via bert. In: 2021
+International JointConference onNeuralNetworks(IJCNN),pp.1–8.IEEE(2021)
+12. Guo, Daya and Yang, Dejian and Zhang, Haowei and Song, Junxiao and Zhang,
+Ruoyu and Xu, Runxin and Zhu, Qihao and Ma, Shirong and Wang, Peiyi and
+Bi, Xiao and others:Deepseek-r1: Incentivizing reasoning capability in llms via
+reinforcement learning.arXiv preprint arXiv:2501.12948(2025)
+13. Schmidt, Robin M:A gentle introduction and overview.arXiv preprint
+arXiv:1912.05911(1912)
+14. Guo, H., Yuan, S., Wu, X.: Logbert: Log anomaly detection via bert. In: 2021
+International JointConference onNeuralNetworks(IJCNN),pp.1–8.IEEE(2021)
+15. The Naked Scientists Forum User: How does ChatGPT work?
+https://www.thenakedscientists.com/forum/index.php?topic=86257.0 (2024)
+16. Zhu, J., He, S., He, P., Liu, J., Lyu, M.R.: Loghub: A large collection of system log
+datasets for ai-driven log analytics. In: 2023 IEEE 34th International Symposium
+on Software Reliability Engineering (ISSRE), pp. 355–366. IEEE (2023)
+17. Oliner, A., Stearley, J.: What supercomputers say: A study of five system logs.
+In: 37th Annual IEEE/IFIP International Conference on Dependable Systems and
+Networks (DSN’07), pp. 575–584. IEEE (2007)
+18. Li, Y., Bubeck, S., Eldan, R., Del Giorno, A., Gunasekar, S., Lee, Y.T.: Textbooks
+are all you need ii: phi-1.5 technical report. arXiv preprint arXiv:2309.05463 (2023)
+19. Zhang, S., Roller, S., Goyal, N., Artetxe, M., Chen, M., Chen, S., Dewan, C., Diab,
+M., Li, X., Lin, X.V., et al.: Opt: Open pre-trained transformer language models.
+arXiv preprint arXiv:2205.01068 (2022)

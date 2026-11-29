@@ -1,0 +1,17 @@
+.tools/
+**/.venv/
+**/__pycache__/
+experiments/**/data/raw/
+experiments/**/model-training/**/model.tar
+.DS_Store
+.env
+.env.*
+!.env.example
+**/node_modules/
+experiments/**/*.log
+experiments/**/.lock
+experiments/**/*lock
+experiments/**/*.gguf
+experiments/**/*.safetensors
+experiments/**/*.tar
+experiments/**/*.part
