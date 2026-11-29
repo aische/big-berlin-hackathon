@@ -53,7 +53,7 @@ python3 -m sim dataset --test 150 --sim-train 1500
 
 # evaluate: base model, fine-tuned model, cloud model
 python3 eval/run_model.py --base-url http://localhost:11434/v1 --model phi4-mini:3.8b --out eval/preds/base.jsonl
-python3 eval/run_model.py --base-url http://localhost:8080/v1 --model fl200 --out eval/preds/student.jsonl
+python3 eval/run_model.py --base-url http://127.0.0.1:8080/v1 --model fl200 --out eval/preds/student.jsonl
 python3 eval/run_model.py --base-url https://generativelanguage.googleapis.com/v1beta/openai \
     --model gemini-2.5-flash --api-key-env GEMINI_API_KEY --out eval/preds/gemini.jsonl
 python3 eval/score.py eval/preds/*.jsonl --by-class
@@ -61,18 +61,35 @@ python3 eval/score.py eval/preds/*.jsonl --by-class
 
 ## Live dashboard
 
+Fine-tuned vs stock model side by side (the demo):
+
 ```bash
-# simulator only (ground truth, no model)
-python3 -m app
+# 1. fine-tuned model in llama-server on port 8080 (base GGUF + LoRA adapter GGUF, built once, see below)
+llama-server -m deploy/models/qwen3.5-0.8b-base-F16.gguf --lora deploy/models/fl200-0.8b-lora-F16.gguf \
+  --jinja --host 127.0.0.1 --port 8080 --ctx-size 8192 --alias fl200 \
+  --chat-template-kwargs '{"enable_thinking": false}'
 
-# base model via Ollama (works now; Ollama listens on 11434)
-python3 -m app --model Base http://localhost:11434/v1 phi4-mini:3.8b
+# 2. stock model in Ollama (listens on 11434)
+ollama pull qwen3.5:0.8b
 
-# fine-tuned model: download it from distil, convert base + LoRA adapter to GGUF, serve with llama-server
-distil slm download --destination model <slm-id> && tar -xf model/model.tar -C model
-deploy/build_gguf.sh model fl200-0.8b          # prints the llama-server command; run it (port 8080)
+# 3. dashboard with both models, in a second terminal
 python3 -m app --model Fine-tuned http://127.0.0.1:8080/v1 fl200 \
                --model Base http://localhost:11434/v1 qwen3.5:0.8b
+```
+
+Building the GGUF files (once): download the trained model from distil labs and convert the base model and
+the LoRA adapter.
+
+```bash
+distil slm download --destination model <slm-id> && tar -xf model/model.tar -C model
+deploy/build_gguf.sh model fl200-0.8b          # writes deploy/models/*.gguf, prints the llama-server command
+```
+
+Other ways to run it:
+
+```bash
+python3 -m app                                                    # simulator only (ground truth, no model)
+python3 -m app --model Base http://localhost:11434/v1 qwen3.5:4b  # any OpenAI-compatible endpoint
 ```
 
 Each `--model` needs a running OpenAI-compatible server at its URL. The app checks them at startup and
