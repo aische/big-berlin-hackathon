@@ -149,6 +149,23 @@ while the same model untrained gets 3% right. Platform scores (distil's judge, p
 Typical stock-model errors: false alarms on run-up, CIP and changeover windows; evidence as quoted log lines
 instead of line numbers; missing keys; paraphrased action texts. The teacher only misses a few early warnings.
 
+### How small can the model be?
+
+The same 1,512 training rows and settings, only the student changed. Scored on the same 150 test windows.
+
+| Fine-tuned student | Size | All correct | Diagnosis correct (ignoring evidence) | Traps correct | distil judge (base → tuned) |
+|---|---|---|---|---|---|
+| Qwen3.5 2B | 2B | 0.947 | 0.947 | 15/15 | 0.569 → 0.955 |
+| **Qwen3.5 0.8B** | 800M | **0.967** | 0.967 | 15/15 | 0.379 → 0.965 |
+| **Qwen3 0.6B** | 600M | **0.927** | 0.927 | 15/15 | 0.179 → 0.935 |
+| **LFM2.5 350M** | 350M | **0.900** | 0.907 | 15/15 | 0.112 → 0.913 |
+| SmolLM2 135M | 135M | 0.187 | 0.240 | 0/15 | 0.017 → 0.392 |
+
+From 350M up, fine-tuned models get every trap right, and their remaining errors are early warnings, mostly
+motor overload and bearing wear before the first warning code. A fine-tuned 350M model scores about twice the
+stock Qwen3.5 4B (0.473) at less than a tenth of its size. At 135M the model learns the output format but not
+the task. A gemma-3 270M run trained, but distil's evaluation could not load its adapter (platform-side, refunded).
+
 ## Notes
 
 - The system prompt is built from the spec (`python3 -m sim prompt`). Changing the spec changes
