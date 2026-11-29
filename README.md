@@ -4,6 +4,34 @@ A small fine-tuned model that reads the raw logs of a (simulated) bottle filling
 fully offline, whether the machine is healthy, what is failing, which component, what to do,
 and which log lines prove it.
 
+## Quick start (macOS or Linux, runs offline after the first download)
+
+```bash
+brew install llama.cpp ollama        # llama-server for the fine-tuned models, Ollama for the stock model
+pip3 install pyyaml
+ollama pull qwen3.5:0.8b             # optional: the stock model, for comparison
+
+./run_demo.sh                        # downloads the fine-tuned models (~2.4 GB, once), starts them, opens the dashboard
+```
+
+Then open http://127.0.0.1:8000, inject a fault and watch the models. `run_demo.sh` starts the fine-tuned
+Qwen3.5-0.8B on port 8080 and the fine-tuned LFM2.5-350M on port 8082 with llama-server, adds the stock
+Qwen3.5-0.8B from Ollama if it is installed, and runs the dashboard with all models analyzing the same windows.
+Ctrl+C stops everything. Extra arguments go to the dashboard (`./run_demo.sh --port 8001`).
+
+The fine-tuned models are attached to the [v1.0 release](https://github.com/aische/big-berlin-hackathon/releases/tag/v1.0)
+(`deploy/download_models.sh` fetches them; `--small` for the 350M only):
+
+| File | What it is |
+|---|---|
+| `qwen3.5-0.8b-base-F16.gguf` + `fl200-0.8b-lora-F16.gguf` | Qwen3.5-0.8B base + fine-tuned LoRA adapter (0.967 on the test set) |
+| `lfm2.5-350m-base-F16.gguf` + `fl200-350m-lora-F16.gguf` | LFM2.5-350M base + fine-tuned LoRA adapter (0.900, ~1 s per window) |
+| `fl200-*-adapter.tar.gz` | the original PEFT adapters as downloaded from distil labs |
+
+Licenses: the trained models are under the distil labs R&D license (non-commercial prototyping and research,
+`LICENSE-distil-trained-models.txt`), the base models under their own licenses (Qwen3.5: Apache 2.0,
+LFM2.5: LFM Open License v1.0), all attached to the release.
+
 ## Why a simulator
 
 There is no real factory here, so the machine is invented: [machine_spec.yaml](machine_spec.yaml)
@@ -30,6 +58,10 @@ sim/simulator.py         machine dynamics, fault injection, log formatting
 sim/dataset.py           30-line windows, labels, system prompt, distil labs files
 sim/__main__.py          CLI: stream | dataset | prompt
 app/                     live dashboard: python3 -m app (stdlib server + static/index.html)
+run_demo.sh              one command: download the models, start llama-server, run the dashboard
+deploy/download_models.sh  fetch the fine-tuned models (GGUF) from the GitHub release
+deploy/build_gguf.sh     build the GGUF files from a distil labs download instead
+distil/fl200-monitor/    the distil labs run: log.md (every job, id, score, cost), configs, metrics, predictions
 data/train.jsonl         8 seed examples (one per fault + tricky normals)
 data/test.jsonl          150 held-out windows, ground truth from the simulator
 data/sim_train.jsonl     1,500 simulator-labelled windows (optional training set)
@@ -61,10 +93,11 @@ python3 eval/score.py eval/preds/*.jsonl --by-class
 
 ## Live dashboard
 
-Fine-tuned vs stock model side by side (the demo):
+`./run_demo.sh` (see Quick start) does all of the following. The same steps by hand, with the models from
+`deploy/download_models.sh` in `deploy/models/`:
 
 ```bash
-# 1. fine-tuned model in llama-server on port 8080 (base GGUF + LoRA adapter GGUF, built once, see below)
+# 1. fine-tuned model in llama-server on port 8080 (base GGUF + LoRA adapter GGUF)
 llama-server -m deploy/models/qwen3.5-0.8b-base-F16.gguf --lora deploy/models/fl200-0.8b-lora-F16.gguf \
   --jinja --host 127.0.0.1 --port 8080 --ctx-size 8192 --alias fl200 \
   --chat-template-kwargs '{"enable_thinking": false}'
@@ -80,22 +113,22 @@ python3 -m app --model Fine-tuned http://127.0.0.1:8080/v1 fl200 \
 With the fine-tuned 350M model as a third card (the dashboard shows up to three models):
 
 ```bash
-# fine-tuned LFM2.5-350M in a second llama-server on port 8082 (built like the 0.8B, see below)
+# fine-tuned LFM2.5-350M in a second llama-server on port 8082
 llama-server -m deploy/models/lfm2.5-350m-base-F16.gguf --lora deploy/models/fl200-350m-lora-F16.gguf \
   --jinja --host 127.0.0.1 --port 8082 --ctx-size 8192 --alias fl200-350m \
   --chat-template-kwargs '{"enable_thinking": false}'
 
-# dashboard with all three models
-python3 -m app --model Fine-tuned-0.8B http://127.0.0.1:8080/v1 fl200 \
+# dashboard with all three models (--same-windows: all analyze the same windows)
+python3 -m app --same-windows --model Fine-tuned-0.8B http://127.0.0.1:8080/v1 fl200 \
                --model Fine-tuned-350M http://127.0.0.1:8082/v1 fl200-350m \
                --model Base http://localhost:11434/v1 qwen3.5:0.8b
 ```
 
-Building the GGUF files (once): download the trained model from distil labs and convert the base model and
-the LoRA adapter.
+Building the GGUF files yourself instead of downloading them (needs a distil labs account and llama.cpp's
+Python converters): download the trained model from distil labs and convert the base model and the LoRA adapter.
 
 ```bash
-distil slm download --destination model <slm-id> && tar -xf model/model.tar -C model
+distil slm download --destination model 7ae086d8-8a54-4077-8f93-ed48d89dd2e4 && tar -xf model/model.tar -C model
 deploy/build_gguf.sh model fl200-0.8b          # writes deploy/models/*.gguf, prints the llama-server command
 # the 350M: SLM 1fe1f559-637d-45c5-a4d9-e03a0d05ca39, then: deploy/build_gguf.sh <dir> fl200-350m
 ```
