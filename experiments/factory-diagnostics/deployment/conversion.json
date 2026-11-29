@@ -1,0 +1,23 @@
+{
+  "slm_id": "185e6649-7c4e-42fe-986e-ce3cc8e4ce3f",
+  "converter_revision": "cd959bae9",
+  "converter_source": "https://github.com/ggml-org/llama.cpp/tree/cd959bae9",
+  "adapter_input_sha256": "6dd2ca1f5f70a2199cc7d596aff7eebbf66f1b67e3d740cc5d32b99e81cb8a59",
+  "base_config_sha256": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba",
+  "output": "/Users/rezabanazadeh/Projects/hackathons/deepmind-hackathon/big-berlin-hackathon/experiments/factory-diagnostics/deployment/factory-diagnostics-lora-f16.gguf",
+  "output_sha256": "152598bdf12ce8aa8ae53142bc3949801b9c6bd65b3f0073e64f3bd77222ffe1",
+  "bytes": 47195808,
+  "outtype": "f16",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "command": [
+    "/Users/rezabanazadeh/Projects/hackathons/deepmind-hackathon/big-berlin-hackathon/experiments/factory-diagnostics/deployment/.venv/bin/python",
+    "/Users/rezabanazadeh/Projects/hackathons/deepmind-hackathon/big-berlin-hackathon/experiments/factory-diagnostics/deployment/tooling/convert_lora_to_gguf.py",
+    "--base",
+    "/Users/rezabanazadeh/Projects/hackathons/deepmind-hackathon/big-berlin-hackathon/experiments/factory-diagnostics/deployment/base-config",
+    "--outtype",
+    "f16",
+    "--outfile",
+    "/Users/rezabanazadeh/Projects/hackathons/deepmind-hackathon/big-berlin-hackathon/experiments/factory-diagnostics/deployment/factory-diagnostics-lora-f16.gguf",
+    "/Users/rezabanazadeh/Projects/hackathons/deepmind-hackathon/big-berlin-hackathon/experiments/factory-diagnostics/deployment/model/model-adapter"
+  ]
+}

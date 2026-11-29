@@ -1,0 +1,8 @@
+{
+  "method": "Constant answer chosen only from training labels",
+  "answer": "A",
+  "train_count": 113,
+  "test_accuracy": 0.11,
+  "test_rows": 200,
+  "model": false
+}

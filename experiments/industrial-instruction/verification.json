@@ -1,0 +1,16 @@
+{
+  "tests_passed": 9,
+  "frozen_input_hashes": "pass",
+  "train_dev_test_source_group_isolation": "pass",
+  "near_duplicate_threshold_check": "pass",
+  "prediction_rows": 200,
+  "unique_aligned_rows": 200,
+  "references_match": true,
+  "local_equals_platform_binary": true,
+  "returned_config_matches": true,
+  "returned_job_description_matches": true,
+  "cancelled_run_status": "JOB_STOPPED",
+  "initial_balance_usd": 200,
+  "final_balance_usd": 199.57663,
+  "net_spend_usd": 0.42337
+}

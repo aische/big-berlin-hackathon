@@ -1,0 +1,29 @@
+base:
+  task: question-answering
+  student_model_name: Qwen3-4B-Instruct-2507
+  teacher_model_name: zai.glm-5.3-low-thinking
+  llm_num_parallel_requests: 32
+  random_seed: 20261128
+  enable_thinking: false
+tuning:
+  num_train_epochs: 2
+  use_qlora: true
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 4
+  learning_rate: 0.0002
+  lora_r: 64
+  enable_trainer_internal_eval: false
+  max_completion_length: 64
+evaluation:
+  llm_as_a_judge_model_name: zai.glm-5.3-low-thinking
+synthgen:
+  train_generation_target: 0
+  test_generation_target: 0
+  validation_instructions: Check the engineering facts against the reference excerpt.
+    Reject unsupported answers or answers not formatted as sorted comma-separated
+    option letters.
+  mutators:
+  - name: ticket
+    values:
+    - a factory component troubleshooting question
+    - a factory component specification question

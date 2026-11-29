@@ -1,0 +1,17 @@
+{
+  "version": "factory-v1",
+  "frozen_before_final_test": true,
+  "budget_usd_total": 40,
+  "previous_experiment_spend_usd": 0.42337,
+  "minimum_tuned_target_macro_f1": 0.80,
+  "minimum_target_gain": 0.10,
+  "minimum_valid_rate": 0.99,
+  "maximum_source_regression": 0.05,
+  "minimum_fault_recall": 0.80,
+  "maximum_normal_false_alarm_rate": 0.10,
+  "minimum_source_macro_f1_for_shift_claim": 0.75,
+  "minimum_drop_for_shift_claim": 0.10,
+  "bootstrap_repetitions": 1000,
+  "bootstrap_seed": 29112026,
+  "note": "Demo thresholds, not industrial certification. Main verdict tests held-out adaptation; shift-and-recovery has a separate verdict. No metrics are presumed to pass."
+}

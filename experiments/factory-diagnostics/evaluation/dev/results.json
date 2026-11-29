@@ -1,0 +1,521 @@
+{
+  "status": "pending",
+  "verdict": "PENDING",
+  "split": "dev",
+  "scope": "development smoke / development only",
+  "metrics": {
+    "base_source": {
+      "n": 2,
+      "accuracy": 1.0,
+      "macro_f1": 0.3333333333333333,
+      "valid_rate": 1.0,
+      "per_class": {
+        "normal": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1,
+          "predicted": 1,
+          "true_positive": 1
+        },
+        "material_starvation": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1,
+          "predicted": 1,
+          "true_positive": 1
+        },
+        "transfer_jam": {
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "support": 0,
+          "predicted": 0,
+          "true_positive": 0
+        },
+        "cap_feed_interruption": {
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "support": 0,
+          "predicted": 0,
+          "true_positive": 0
+        },
+        "inspection_sync_fault": {
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "support": 0,
+          "predicted": 0,
+          "true_positive": 0
+        },
+        "insufficient_evidence": {
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "support": 0,
+          "predicted": 0,
+          "true_positive": 0
+        }
+      },
+      "fault_recall": {
+        "material_starvation": 1.0,
+        "transfer_jam": 0,
+        "cap_feed_interruption": 0,
+        "inspection_sync_fault": 0
+      },
+      "fault_macro_recall": 0.25,
+      "fault_exact_recall": 1.0,
+      "normal_false_alarm_rate": 0.0,
+      "normal_error_rate": 0.0,
+      "abstention_rate": 0.0,
+      "normal_abstention_rate": 0.0
+    },
+    "base_retrofit": {
+      "n": 2,
+      "accuracy": 0.5,
+      "macro_f1": 0.1111111111111111,
+      "valid_rate": 1.0,
+      "per_class": {
+        "normal": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0,
+          "support": 1,
+          "predicted": 0,
+          "true_positive": 0
+        },
+        "material_starvation": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "support": 1,
+          "predicted": 2,
+          "true_positive": 1
+        },
+        "transfer_jam": {
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "support": 0,
+          "predicted": 0,
+          "true_positive": 0
+        },
+        "cap_feed_interruption": {
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "support": 0,
+          "predicted": 0,
+          "true_positive": 0
+        },
+        "inspection_sync_fault": {
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "support": 0,
+          "predicted": 0,
+          "true_positive": 0
+        },
+        "insufficient_evidence": {
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "support": 0,
+          "predicted": 0,
+          "true_positive": 0
+        }
+      },
+      "fault_recall": {
+        "material_starvation": 1.0,
+        "transfer_jam": 0,
+        "cap_feed_interruption": 0,
+        "inspection_sync_fault": 0
+      },
+      "fault_macro_recall": 0.25,
+      "fault_exact_recall": 1.0,
+      "normal_false_alarm_rate": 1.0,
+      "normal_error_rate": 1.0,
+      "abstention_rate": 0.0,
+      "normal_abstention_rate": 0.0
+    }
+  },
+  "predictions": [
+    {
+      "episode_id": "dev-0000-source",
+      "mode": "live",
+      "model": "base",
+      "prediction": "normal",
+      "valid": true,
+      "raw": "normal",
+      "latency_ms": 3183,
+      "runtime": "Local llama.cpp / Q8_0",
+      "correct": true,
+      "family_id": "dev-0000",
+      "variant": "source",
+      "split": "dev",
+      "binding_sha256": "45814d20b7e3fa01f1a43f89c590137389815c4c5cced82c50adf187ce9e2927",
+      "input_sha256": "85d0e9fae7e04b1b03006f523d4b45446dfd464d46081d751a21a18a49336081",
+      "model_fingerprint": "6a4b91d9cccd152229e158ede20c989d50dd19be9cb8515aea512f6b36da7b22",
+      "recorded_at": 1795949851.404566
+    },
+    {
+      "episode_id": "dev-0000-retrofit",
+      "mode": "live",
+      "model": "base",
+      "prediction": "material_starvation",
+      "valid": true,
+      "raw": "material_starvation",
+      "latency_ms": 398,
+      "runtime": "Local llama.cpp / Q8_0",
+      "correct": false,
+      "family_id": "dev-0000",
+      "variant": "retrofit",
+      "split": "dev",
+      "binding_sha256": "45814d20b7e3fa01f1a43f89c590137389815c4c5cced82c50adf187ce9e2927",
+      "input_sha256": "988a87e3fca948da7a527aa9ac9bff6c39cf87f19045ae0881b8b828a6f82985",
+      "model_fingerprint": "6a4b91d9cccd152229e158ede20c989d50dd19be9cb8515aea512f6b36da7b22",
+      "recorded_at": 1795949851.803843
+    },
+    {
+      "episode_id": "dev-0001-source",
+      "mode": "live",
+      "model": "base",
+      "prediction": "material_starvation",
+      "valid": true,
+      "raw": "material_starvation",
+      "latency_ms": 3646,
+      "runtime": "Local llama.cpp / Q8_0",
+      "correct": true,
+      "family_id": "dev-0001",
+      "variant": "source",
+      "split": "dev",
+      "binding_sha256": "45814d20b7e3fa01f1a43f89c590137389815c4c5cced82c50adf187ce9e2927",
+      "input_sha256": "a14a71717051908e91328b371dcbab98e445176bb57d91800505073ec0537c6e",
+      "model_fingerprint": "6a4b91d9cccd152229e158ede20c989d50dd19be9cb8515aea512f6b36da7b22",
+      "recorded_at": 1795949855.452258
+    },
+    {
+      "episode_id": "dev-0001-retrofit",
+      "mode": "live",
+      "model": "base",
+      "prediction": "material_starvation",
+      "valid": true,
+      "raw": "material_starvation",
+      "latency_ms": 3563,
+      "runtime": "Local llama.cpp / Q8_0",
+      "correct": true,
+      "family_id": "dev-0001",
+      "variant": "retrofit",
+      "split": "dev",
+      "binding_sha256": "45814d20b7e3fa01f1a43f89c590137389815c4c5cced82c50adf187ce9e2927",
+      "input_sha256": "641fedece406998ea18f667a27dd9ec2516cb3e469f96486ef007224b5a428b9",
+      "model_fingerprint": "6a4b91d9cccd152229e158ede20c989d50dd19be9cb8515aea512f6b36da7b22",
+      "recorded_at": 1795949859.0254028
+    }
+  ],
+  "gates": [],
+  "shift_claim": {
+    "verdict": "PENDING",
+    "demonstrated": false
+  },
+  "paired_target_gain": {
+    "n_families": 0,
+    "repetitions": 1000,
+    "estimate": null,
+    "ci95": null
+  },
+  "simple_baselines": {
+    "train_only_unigram_nb": {
+      "source": {
+        "n": 2,
+        "accuracy": 1.0,
+        "macro_f1": 0.3333333333333333,
+        "valid_rate": 1.0,
+        "per_class": {
+          "normal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1,
+            "predicted": 1,
+            "true_positive": 1
+          },
+          "material_starvation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1,
+            "predicted": 1,
+            "true_positive": 1
+          },
+          "transfer_jam": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0,
+            "predicted": 0,
+            "true_positive": 0
+          },
+          "cap_feed_interruption": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0,
+            "predicted": 0,
+            "true_positive": 0
+          },
+          "inspection_sync_fault": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0,
+            "predicted": 0,
+            "true_positive": 0
+          },
+          "insufficient_evidence": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0,
+            "predicted": 0,
+            "true_positive": 0
+          }
+        },
+        "fault_recall": {
+          "material_starvation": 1.0,
+          "transfer_jam": 0,
+          "cap_feed_interruption": 0,
+          "inspection_sync_fault": 0
+        },
+        "fault_macro_recall": 0.25,
+        "fault_exact_recall": 1.0,
+        "normal_false_alarm_rate": 0.0,
+        "normal_error_rate": 0.0,
+        "abstention_rate": 0.0,
+        "normal_abstention_rate": 0.0
+      },
+      "retrofit": {
+        "n": 2,
+        "accuracy": 1.0,
+        "macro_f1": 0.3333333333333333,
+        "valid_rate": 1.0,
+        "per_class": {
+          "normal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1,
+            "predicted": 1,
+            "true_positive": 1
+          },
+          "material_starvation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1,
+            "predicted": 1,
+            "true_positive": 1
+          },
+          "transfer_jam": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0,
+            "predicted": 0,
+            "true_positive": 0
+          },
+          "cap_feed_interruption": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0,
+            "predicted": 0,
+            "true_positive": 0
+          },
+          "inspection_sync_fault": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0,
+            "predicted": 0,
+            "true_positive": 0
+          },
+          "insufficient_evidence": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0,
+            "predicted": 0,
+            "true_positive": 0
+          }
+        },
+        "fault_recall": {
+          "material_starvation": 1.0,
+          "transfer_jam": 0,
+          "cap_feed_interruption": 0,
+          "inspection_sync_fault": 0
+        },
+        "fault_macro_recall": 0.25,
+        "fault_exact_recall": 1.0,
+        "normal_false_alarm_rate": 0.0,
+        "normal_error_rate": 0.0,
+        "abstention_rate": 0.0,
+        "normal_abstention_rate": 0.0
+      }
+    },
+    "context_blind_keywords": {
+      "source": {
+        "n": 2,
+        "accuracy": 0.5,
+        "macro_f1": 0.1111111111111111,
+        "valid_rate": 1.0,
+        "per_class": {
+          "normal": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "support": 1,
+            "predicted": 2,
+            "true_positive": 1
+          },
+          "material_starvation": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 1,
+            "predicted": 0,
+            "true_positive": 0
+          },
+          "transfer_jam": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0,
+            "predicted": 0,
+            "true_positive": 0
+          },
+          "cap_feed_interruption": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0,
+            "predicted": 0,
+            "true_positive": 0
+          },
+          "inspection_sync_fault": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0,
+            "predicted": 0,
+            "true_positive": 0
+          },
+          "insufficient_evidence": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0,
+            "predicted": 0,
+            "true_positive": 0
+          }
+        },
+        "fault_recall": {
+          "material_starvation": 0.0,
+          "transfer_jam": 0,
+          "cap_feed_interruption": 0,
+          "inspection_sync_fault": 0
+        },
+        "fault_macro_recall": 0.0,
+        "fault_exact_recall": 0.0,
+        "normal_false_alarm_rate": 0.0,
+        "normal_error_rate": 0.0,
+        "abstention_rate": 0.0,
+        "normal_abstention_rate": 0.0
+      },
+      "retrofit": {
+        "n": 2,
+        "accuracy": 1.0,
+        "macro_f1": 0.3333333333333333,
+        "valid_rate": 1.0,
+        "per_class": {
+          "normal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1,
+            "predicted": 1,
+            "true_positive": 1
+          },
+          "material_starvation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1,
+            "predicted": 1,
+            "true_positive": 1
+          },
+          "transfer_jam": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0,
+            "predicted": 0,
+            "true_positive": 0
+          },
+          "cap_feed_interruption": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0,
+            "predicted": 0,
+            "true_positive": 0
+          },
+          "inspection_sync_fault": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0,
+            "predicted": 0,
+            "true_positive": 0
+          },
+          "insufficient_evidence": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0,
+            "predicted": 0,
+            "true_positive": 0
+          }
+        },
+        "fault_recall": {
+          "material_starvation": 1.0,
+          "transfer_jam": 0,
+          "cap_feed_interruption": 0,
+          "inspection_sync_fault": 0
+        },
+        "fault_macro_recall": 0.25,
+        "fault_exact_recall": 1.0,
+        "normal_false_alarm_rate": 0.0,
+        "normal_error_rate": 0.0,
+        "abstention_rate": 0.0,
+        "normal_abstention_rate": 0.0
+      }
+    }
+  },
+  "coverage": {
+    "selected_episodes": 4,
+    "frozen_episodes": 120,
+    "prediction_rows": 4
+  },
+  "errors": [],
+  "limitations": [
+    "Balanced invented simulation; not validated factory reliability.",
+    "Source and retrofit share mechanisms and rendering templates; no real-site transfer is established.",
+    "Label-only outputs: displayed evidence belongs to the simulator, not model reasoning.",
+    "Normal false alarms count predicted fault labels; abstentions and all normal errors are reported separately.",
+    "Local base and tuned use the same Q8_0 base; platform development scores are not these final metrics.",
+    "Keyword and training-only NB baselines may solve much of this synthetic task; no SLM superiority is presumed."
+  ]
+}

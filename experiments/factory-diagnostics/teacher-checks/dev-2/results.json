@@ -1,0 +1,1414 @@
+{
+  "status": "complete",
+  "scope": "development only",
+  "teacher_evaluation_id": "e98dc19b-a480-43fd-98c4-86b43f928243",
+  "metrics": {
+    "source": {
+      "n": 60,
+      "accuracy": 0.7666666666666667,
+      "macro_f1": 0.7580501369975053,
+      "valid_rate": 1.0,
+      "per_class": {
+        "normal": {
+          "precision": 0.43478260869565216,
+          "recall": 1.0,
+          "f1": 0.6060606060606061,
+          "support": 10,
+          "predicted": 23,
+          "true_positive": 10
+        },
+        "material_starvation": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10,
+          "predicted": 10,
+          "true_positive": 10
+        },
+        "transfer_jam": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9473684210526316,
+          "support": 10,
+          "predicted": 9,
+          "true_positive": 9
+        },
+        "cap_feed_interruption": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10,
+          "predicted": 10,
+          "true_positive": 10
+        },
+        "inspection_sync_fault": {
+          "precision": 1.0,
+          "recall": 0.3,
+          "f1": 0.4615384615384615,
+          "support": 10,
+          "predicted": 3,
+          "true_positive": 3
+        },
+        "insufficient_evidence": {
+          "precision": 0.8,
+          "recall": 0.4,
+          "f1": 0.5333333333333333,
+          "support": 10,
+          "predicted": 5,
+          "true_positive": 4
+        }
+      },
+      "fault_recall": {
+        "material_starvation": 1.0,
+        "transfer_jam": 0.9,
+        "cap_feed_interruption": 1.0,
+        "inspection_sync_fault": 0.3
+      },
+      "fault_macro_recall": 0.7999999999999999,
+      "fault_exact_recall": 0.8,
+      "normal_false_alarm_rate": 0.0,
+      "normal_error_rate": 0.0,
+      "abstention_rate": 0.08333333333333333,
+      "normal_abstention_rate": 0.0
+    },
+    "retrofit": {
+      "n": 60,
+      "accuracy": 0.5666666666666667,
+      "macro_f1": 0.5215425913955326,
+      "valid_rate": 1.0,
+      "per_class": {
+        "normal": {
+          "precision": 0.4166666666666667,
+          "recall": 1.0,
+          "f1": 0.5882352941176471,
+          "support": 10,
+          "predicted": 24,
+          "true_positive": 10
+        },
+        "material_starvation": {
+          "precision": 0.5555555555555556,
+          "recall": 1.0,
+          "f1": 0.7142857142857143,
+          "support": 10,
+          "predicted": 18,
+          "true_positive": 10
+        },
+        "transfer_jam": {
+          "precision": 0.5,
+          "recall": 0.1,
+          "f1": 0.16666666666666669,
+          "support": 10,
+          "predicted": 2,
+          "true_positive": 1
+        },
+        "cap_feed_interruption": {
+          "precision": 1.0,
+          "recall": 0.7,
+          "f1": 0.8235294117647058,
+          "support": 10,
+          "predicted": 7,
+          "true_positive": 7
+        },
+        "inspection_sync_fault": {
+          "precision": 1.0,
+          "recall": 0.3,
+          "f1": 0.4615384615384615,
+          "support": 10,
+          "predicted": 3,
+          "true_positive": 3
+        },
+        "insufficient_evidence": {
+          "precision": 0.5,
+          "recall": 0.3,
+          "f1": 0.37499999999999994,
+          "support": 10,
+          "predicted": 6,
+          "true_positive": 3
+        }
+      },
+      "fault_recall": {
+        "material_starvation": 1.0,
+        "transfer_jam": 0.1,
+        "cap_feed_interruption": 0.7,
+        "inspection_sync_fault": 0.3
+      },
+      "fault_macro_recall": 0.525,
+      "fault_exact_recall": 0.525,
+      "normal_false_alarm_rate": 0.0,
+      "normal_error_rate": 0.0,
+      "abstention_rate": 0.1,
+      "normal_abstention_rate": 0.0
+    },
+    "overall": {
+      "n": 120,
+      "accuracy": 0.6666666666666666,
+      "macro_f1": 0.6512633054520393,
+      "valid_rate": 1.0,
+      "per_class": {
+        "normal": {
+          "precision": 0.425531914893617,
+          "recall": 1.0,
+          "f1": 0.5970149253731344,
+          "support": 20,
+          "predicted": 47,
+          "true_positive": 20
+        },
+        "material_starvation": {
+          "precision": 0.7142857142857143,
+          "recall": 1.0,
+          "f1": 0.8333333333333333,
+          "support": 20,
+          "predicted": 28,
+          "true_positive": 20
+        },
+        "transfer_jam": {
+          "precision": 0.9090909090909091,
+          "recall": 0.5,
+          "f1": 0.6451612903225806,
+          "support": 20,
+          "predicted": 11,
+          "true_positive": 10
+        },
+        "cap_feed_interruption": {
+          "precision": 1.0,
+          "recall": 0.85,
+          "f1": 0.9189189189189189,
+          "support": 20,
+          "predicted": 17,
+          "true_positive": 17
+        },
+        "inspection_sync_fault": {
+          "precision": 1.0,
+          "recall": 0.3,
+          "f1": 0.4615384615384615,
+          "support": 20,
+          "predicted": 6,
+          "true_positive": 6
+        },
+        "insufficient_evidence": {
+          "precision": 0.6363636363636364,
+          "recall": 0.35,
+          "f1": 0.45161290322580644,
+          "support": 20,
+          "predicted": 11,
+          "true_positive": 7
+        }
+      },
+      "fault_recall": {
+        "material_starvation": 1.0,
+        "transfer_jam": 0.5,
+        "cap_feed_interruption": 0.85,
+        "inspection_sync_fault": 0.3
+      },
+      "fault_macro_recall": 0.6625,
+      "fault_exact_recall": 0.6625,
+      "normal_false_alarm_rate": 0.0,
+      "normal_error_rate": 0.0,
+      "abstention_rate": 0.09166666666666666,
+      "normal_abstention_rate": 0.0
+    }
+  },
+  "predictions": [
+    {
+      "episode_id": "dev-0000-source",
+      "family_id": "dev-0000",
+      "variant": "source",
+      "reference": "normal",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0000-retrofit",
+      "family_id": "dev-0000",
+      "variant": "retrofit",
+      "reference": "normal",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0006-source",
+      "family_id": "dev-0006",
+      "variant": "source",
+      "reference": "normal",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0006-retrofit",
+      "family_id": "dev-0006",
+      "variant": "retrofit",
+      "reference": "normal",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0012-source",
+      "family_id": "dev-0012",
+      "variant": "source",
+      "reference": "normal",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0012-retrofit",
+      "family_id": "dev-0012",
+      "variant": "retrofit",
+      "reference": "normal",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0018-source",
+      "family_id": "dev-0018",
+      "variant": "source",
+      "reference": "normal",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0018-retrofit",
+      "family_id": "dev-0018",
+      "variant": "retrofit",
+      "reference": "normal",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0024-source",
+      "family_id": "dev-0024",
+      "variant": "source",
+      "reference": "normal",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0024-retrofit",
+      "family_id": "dev-0024",
+      "variant": "retrofit",
+      "reference": "normal",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0030-source",
+      "family_id": "dev-0030",
+      "variant": "source",
+      "reference": "normal",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0030-retrofit",
+      "family_id": "dev-0030",
+      "variant": "retrofit",
+      "reference": "normal",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0036-source",
+      "family_id": "dev-0036",
+      "variant": "source",
+      "reference": "normal",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0036-retrofit",
+      "family_id": "dev-0036",
+      "variant": "retrofit",
+      "reference": "normal",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0042-source",
+      "family_id": "dev-0042",
+      "variant": "source",
+      "reference": "normal",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0042-retrofit",
+      "family_id": "dev-0042",
+      "variant": "retrofit",
+      "reference": "normal",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0048-source",
+      "family_id": "dev-0048",
+      "variant": "source",
+      "reference": "normal",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0048-retrofit",
+      "family_id": "dev-0048",
+      "variant": "retrofit",
+      "reference": "normal",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0054-source",
+      "family_id": "dev-0054",
+      "variant": "source",
+      "reference": "normal",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0054-retrofit",
+      "family_id": "dev-0054",
+      "variant": "retrofit",
+      "reference": "normal",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0001-source",
+      "family_id": "dev-0001",
+      "variant": "source",
+      "reference": "material_starvation",
+      "raw_prediction": "material_starvation",
+      "prediction": "material_starvation",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0001-retrofit",
+      "family_id": "dev-0001",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "raw_prediction": "material_starvation",
+      "prediction": "material_starvation",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0007-source",
+      "family_id": "dev-0007",
+      "variant": "source",
+      "reference": "material_starvation",
+      "raw_prediction": "material_starvation",
+      "prediction": "material_starvation",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0007-retrofit",
+      "family_id": "dev-0007",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "raw_prediction": "material_starvation",
+      "prediction": "material_starvation",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0013-source",
+      "family_id": "dev-0013",
+      "variant": "source",
+      "reference": "material_starvation",
+      "raw_prediction": "material_starvation",
+      "prediction": "material_starvation",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0013-retrofit",
+      "family_id": "dev-0013",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "raw_prediction": "material_starvation",
+      "prediction": "material_starvation",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0019-source",
+      "family_id": "dev-0019",
+      "variant": "source",
+      "reference": "material_starvation",
+      "raw_prediction": "material_starvation",
+      "prediction": "material_starvation",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0019-retrofit",
+      "family_id": "dev-0019",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "raw_prediction": "material_starvation",
+      "prediction": "material_starvation",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0025-source",
+      "family_id": "dev-0025",
+      "variant": "source",
+      "reference": "material_starvation",
+      "raw_prediction": "material_starvation",
+      "prediction": "material_starvation",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0025-retrofit",
+      "family_id": "dev-0025",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "raw_prediction": "material_starvation",
+      "prediction": "material_starvation",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0031-source",
+      "family_id": "dev-0031",
+      "variant": "source",
+      "reference": "material_starvation",
+      "raw_prediction": "material_starvation",
+      "prediction": "material_starvation",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0031-retrofit",
+      "family_id": "dev-0031",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "raw_prediction": "material_starvation",
+      "prediction": "material_starvation",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0037-source",
+      "family_id": "dev-0037",
+      "variant": "source",
+      "reference": "material_starvation",
+      "raw_prediction": "material_starvation",
+      "prediction": "material_starvation",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0037-retrofit",
+      "family_id": "dev-0037",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "raw_prediction": "material_starvation",
+      "prediction": "material_starvation",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0043-source",
+      "family_id": "dev-0043",
+      "variant": "source",
+      "reference": "material_starvation",
+      "raw_prediction": "material_starvation",
+      "prediction": "material_starvation",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0043-retrofit",
+      "family_id": "dev-0043",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "raw_prediction": "material_starvation",
+      "prediction": "material_starvation",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0049-source",
+      "family_id": "dev-0049",
+      "variant": "source",
+      "reference": "material_starvation",
+      "raw_prediction": "material_starvation",
+      "prediction": "material_starvation",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0049-retrofit",
+      "family_id": "dev-0049",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "raw_prediction": "material_starvation",
+      "prediction": "material_starvation",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0055-source",
+      "family_id": "dev-0055",
+      "variant": "source",
+      "reference": "material_starvation",
+      "raw_prediction": "material_starvation",
+      "prediction": "material_starvation",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0055-retrofit",
+      "family_id": "dev-0055",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "raw_prediction": "material_starvation",
+      "prediction": "material_starvation",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0002-source",
+      "family_id": "dev-0002",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "raw_prediction": "transfer_jam",
+      "prediction": "transfer_jam",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0002-retrofit",
+      "family_id": "dev-0002",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "raw_prediction": "material_starvation",
+      "prediction": "material_starvation",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0008-source",
+      "family_id": "dev-0008",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "raw_prediction": "transfer_jam",
+      "prediction": "transfer_jam",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0008-retrofit",
+      "family_id": "dev-0008",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "raw_prediction": "insufficient_evidence",
+      "prediction": "insufficient_evidence",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0014-source",
+      "family_id": "dev-0014",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "raw_prediction": "transfer_jam",
+      "prediction": "transfer_jam",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0014-retrofit",
+      "family_id": "dev-0014",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "raw_prediction": "insufficient_evidence",
+      "prediction": "insufficient_evidence",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0020-source",
+      "family_id": "dev-0020",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "raw_prediction": "transfer_jam",
+      "prediction": "transfer_jam",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0020-retrofit",
+      "family_id": "dev-0020",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "raw_prediction": "material_starvation",
+      "prediction": "material_starvation",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0026-source",
+      "family_id": "dev-0026",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "raw_prediction": "transfer_jam",
+      "prediction": "transfer_jam",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0026-retrofit",
+      "family_id": "dev-0026",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "raw_prediction": "transfer_jam",
+      "prediction": "transfer_jam",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0032-source",
+      "family_id": "dev-0032",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "raw_prediction": "transfer_jam",
+      "prediction": "transfer_jam",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0032-retrofit",
+      "family_id": "dev-0032",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "raw_prediction": "insufficient_evidence",
+      "prediction": "insufficient_evidence",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0038-source",
+      "family_id": "dev-0038",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "raw_prediction": "transfer_jam",
+      "prediction": "transfer_jam",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0038-retrofit",
+      "family_id": "dev-0038",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "raw_prediction": "material_starvation",
+      "prediction": "material_starvation",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0044-source",
+      "family_id": "dev-0044",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "raw_prediction": "insufficient_evidence",
+      "prediction": "insufficient_evidence",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0044-retrofit",
+      "family_id": "dev-0044",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "raw_prediction": "material_starvation",
+      "prediction": "material_starvation",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0050-source",
+      "family_id": "dev-0050",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "raw_prediction": "transfer_jam",
+      "prediction": "transfer_jam",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0050-retrofit",
+      "family_id": "dev-0050",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "raw_prediction": "material_starvation",
+      "prediction": "material_starvation",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0056-source",
+      "family_id": "dev-0056",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "raw_prediction": "transfer_jam",
+      "prediction": "transfer_jam",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0056-retrofit",
+      "family_id": "dev-0056",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "raw_prediction": "material_starvation",
+      "prediction": "material_starvation",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0003-source",
+      "family_id": "dev-0003",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "raw_prediction": "cap_feed_interruption",
+      "prediction": "cap_feed_interruption",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0003-retrofit",
+      "family_id": "dev-0003",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "raw_prediction": "cap_feed_interruption",
+      "prediction": "cap_feed_interruption",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0009-source",
+      "family_id": "dev-0009",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "raw_prediction": "cap_feed_interruption",
+      "prediction": "cap_feed_interruption",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0009-retrofit",
+      "family_id": "dev-0009",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "raw_prediction": "cap_feed_interruption",
+      "prediction": "cap_feed_interruption",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0015-source",
+      "family_id": "dev-0015",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "raw_prediction": "cap_feed_interruption",
+      "prediction": "cap_feed_interruption",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0015-retrofit",
+      "family_id": "dev-0015",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "raw_prediction": "cap_feed_interruption",
+      "prediction": "cap_feed_interruption",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0021-source",
+      "family_id": "dev-0021",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "raw_prediction": "cap_feed_interruption",
+      "prediction": "cap_feed_interruption",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0021-retrofit",
+      "family_id": "dev-0021",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "raw_prediction": "cap_feed_interruption",
+      "prediction": "cap_feed_interruption",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0027-source",
+      "family_id": "dev-0027",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "raw_prediction": "cap_feed_interruption",
+      "prediction": "cap_feed_interruption",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0027-retrofit",
+      "family_id": "dev-0027",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "raw_prediction": "cap_feed_interruption",
+      "prediction": "cap_feed_interruption",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0033-source",
+      "family_id": "dev-0033",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "raw_prediction": "cap_feed_interruption",
+      "prediction": "cap_feed_interruption",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0033-retrofit",
+      "family_id": "dev-0033",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "raw_prediction": "cap_feed_interruption",
+      "prediction": "cap_feed_interruption",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0039-source",
+      "family_id": "dev-0039",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "raw_prediction": "cap_feed_interruption",
+      "prediction": "cap_feed_interruption",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0039-retrofit",
+      "family_id": "dev-0039",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "raw_prediction": "material_starvation",
+      "prediction": "material_starvation",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0045-source",
+      "family_id": "dev-0045",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "raw_prediction": "cap_feed_interruption",
+      "prediction": "cap_feed_interruption",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0045-retrofit",
+      "family_id": "dev-0045",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "raw_prediction": "transfer_jam",
+      "prediction": "transfer_jam",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0051-source",
+      "family_id": "dev-0051",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "raw_prediction": "cap_feed_interruption",
+      "prediction": "cap_feed_interruption",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0051-retrofit",
+      "family_id": "dev-0051",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "raw_prediction": "cap_feed_interruption",
+      "prediction": "cap_feed_interruption",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0057-source",
+      "family_id": "dev-0057",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "raw_prediction": "cap_feed_interruption",
+      "prediction": "cap_feed_interruption",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0057-retrofit",
+      "family_id": "dev-0057",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "raw_prediction": "material_starvation",
+      "prediction": "material_starvation",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0004-source",
+      "family_id": "dev-0004",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0004-retrofit",
+      "family_id": "dev-0004",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0010-source",
+      "family_id": "dev-0010",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0010-retrofit",
+      "family_id": "dev-0010",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0016-source",
+      "family_id": "dev-0016",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "raw_prediction": "inspection_sync_fault",
+      "prediction": "inspection_sync_fault",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0016-retrofit",
+      "family_id": "dev-0016",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "raw_prediction": "inspection_sync_fault",
+      "prediction": "inspection_sync_fault",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0022-source",
+      "family_id": "dev-0022",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0022-retrofit",
+      "family_id": "dev-0022",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0028-source",
+      "family_id": "dev-0028",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0028-retrofit",
+      "family_id": "dev-0028",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0034-source",
+      "family_id": "dev-0034",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0034-retrofit",
+      "family_id": "dev-0034",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0040-source",
+      "family_id": "dev-0040",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "raw_prediction": "inspection_sync_fault",
+      "prediction": "inspection_sync_fault",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0040-retrofit",
+      "family_id": "dev-0040",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0046-source",
+      "family_id": "dev-0046",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0046-retrofit",
+      "family_id": "dev-0046",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "raw_prediction": "inspection_sync_fault",
+      "prediction": "inspection_sync_fault",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0052-source",
+      "family_id": "dev-0052",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0052-retrofit",
+      "family_id": "dev-0052",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "raw_prediction": "inspection_sync_fault",
+      "prediction": "inspection_sync_fault",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0058-source",
+      "family_id": "dev-0058",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "raw_prediction": "inspection_sync_fault",
+      "prediction": "inspection_sync_fault",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0058-retrofit",
+      "family_id": "dev-0058",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0005-source",
+      "family_id": "dev-0005",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0005-retrofit",
+      "family_id": "dev-0005",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0011-source",
+      "family_id": "dev-0011",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "raw_prediction": "insufficient_evidence",
+      "prediction": "insufficient_evidence",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0011-retrofit",
+      "family_id": "dev-0011",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0017-source",
+      "family_id": "dev-0017",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0017-retrofit",
+      "family_id": "dev-0017",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "raw_prediction": "insufficient_evidence",
+      "prediction": "insufficient_evidence",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0023-source",
+      "family_id": "dev-0023",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "raw_prediction": "insufficient_evidence",
+      "prediction": "insufficient_evidence",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0023-retrofit",
+      "family_id": "dev-0023",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0029-source",
+      "family_id": "dev-0029",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0029-retrofit",
+      "family_id": "dev-0029",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0035-source",
+      "family_id": "dev-0035",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0035-retrofit",
+      "family_id": "dev-0035",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "raw_prediction": "insufficient_evidence",
+      "prediction": "insufficient_evidence",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0041-source",
+      "family_id": "dev-0041",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0041-retrofit",
+      "family_id": "dev-0041",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "raw_prediction": "insufficient_evidence",
+      "prediction": "insufficient_evidence",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0047-source",
+      "family_id": "dev-0047",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "raw_prediction": "insufficient_evidence",
+      "prediction": "insufficient_evidence",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0047-retrofit",
+      "family_id": "dev-0047",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0053-source",
+      "family_id": "dev-0053",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0053-retrofit",
+      "family_id": "dev-0053",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0059-source",
+      "family_id": "dev-0059",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "raw_prediction": "insufficient_evidence",
+      "prediction": "insufficient_evidence",
+      "correct": true,
+      "model": "zai.glm-5.3-low-thinking"
+    },
+    {
+      "episode_id": "dev-0059-retrofit",
+      "family_id": "dev-0059",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "raw_prediction": "normal",
+      "prediction": "normal",
+      "correct": false,
+      "model": "zai.glm-5.3-low-thinking"
+    }
+  ],
+  "normalization": "whitespace only"
+}

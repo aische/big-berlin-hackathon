@@ -32,3 +32,7 @@ Verified the PDF signature, 29-page count, first-page rendering, and nonempty ex
 - [FailureSensorIQ feasibility](../failuresensoriq-distil-feasibility.md)
 - [Alternative paper candidates](../distil-compatible-paper-candidates-evidence.md)
 - [Original SysDiagBench availability](../sysdiagbench-asset-availability.md)
+
+## Hackathon experiment
+
+The executable Distil experiment, frozen split, spending guard and automated verdict are in [experiments/industrial-instruction](../../experiments/industrial-instruction/README.md). See [actual train/dev samples](../../experiments/industrial-instruction/SAMPLES.md) and the [run log](../../experiments/industrial-instruction/log.md). The completed first run improved frozen-subset exact match from 43.5% to 66.0% (+22.5 percentage points), net cost $0.42. See [results and limitations](../../experiments/industrial-instruction/RESULTS.md); this is a single-run benchmark demo result, not a paper reproduction or production validation.

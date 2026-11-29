@@ -1,0 +1,20 @@
+{
+  "charges": [
+    {
+      "event": "teacher_eval_tokens",
+      "pricing_group": "zai.glm-5.3",
+      "quantity": 92202
+    }
+  ],
+  "price_cents": 68.22948000000001,
+  "price": {
+    "usd": 0.6822948000000001,
+    "label": "$0.69"
+  },
+  "balance_cents": 19934.68735,
+  "balance": {
+    "usd": 199.3468735,
+    "label": "$199.34"
+  },
+  "sufficient_balance": true
+}

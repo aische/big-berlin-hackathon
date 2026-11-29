@@ -1,0 +1,54 @@
+{
+  "method": "4-word-shingle Jaccard >= 0.65",
+  "matches": [
+    {
+      "train_index": 3,
+      "test_index": 136,
+      "similarity": 0.6551724137931034,
+      "train_question": "Which of the following components is responsible for initiating the start-up sequence of the Matsushita QA91K22GAU6 compressor by providing a temporary boost to the starting winding?",
+      "test_question": "Which of the following components is responsible for initiating the start-up sequence of the Matsushita QA110K27GAU6 compressor by providing a temporary boost to the starting torque?"
+    },
+    {
+      "train_index": 92,
+      "test_index": 60,
+      "similarity": 0.9090909090909091,
+      "train_question": "Which of the following statements about the temperature sensor characteristics of the SAM D21E/G/J devices is correct based on the provided documentation?",
+      "test_question": "Which of the following statements about the temperature sensor characteristics of the SAM D21E/G/J devices is correct based on the provided specifications?"
+    },
+    {
+      "train_index": 92,
+      "test_index": 88,
+      "similarity": 0.9090909090909091,
+      "train_question": "Which of the following statements about the temperature sensor characteristics of the SAM D21E/G/J devices is correct based on the provided documentation?",
+      "test_question": "Which of the following statements about the temperature sensor characteristics of the SAM D21E/G/J devices is correct based on the provided data?"
+    },
+    {
+      "train_index": 109,
+      "test_index": 60,
+      "similarity": 0.68,
+      "train_question": "Which of the following statements about the temperature sensor characteristics of the SAM D21E/G/J devices is accurate based on the provided specifications?",
+      "test_question": "Which of the following statements about the temperature sensor characteristics of the SAM D21E/G/J devices is correct based on the provided specifications?"
+    },
+    {
+      "train_index": 109,
+      "test_index": 102,
+      "similarity": 0.72,
+      "train_question": "Which of the following statements about the temperature sensor characteristics of the SAM D21E/G/J devices is accurate based on the provided specifications?",
+      "test_question": "Which of the following statements about the temperature sensor characteristics of the SAM D21E/G/J devices is most accurate based on the provided specifications?"
+    },
+    {
+      "train_index": 139,
+      "test_index": 60,
+      "similarity": 0.6923076923076923,
+      "train_question": "Which of the following statements about the temperature sensor characteristics and calibration of the SAM D21E/G/J devices is correct based on the provided specifications?",
+      "test_question": "Which of the following statements about the temperature sensor characteristics of the SAM D21E/G/J devices is correct based on the provided specifications?"
+    },
+    {
+      "train_index": 551,
+      "test_index": 103,
+      "similarity": 0.7619047619047619,
+      "train_question": "Which of the following components is responsible for protecting the compressor motor from overheating and excessive current during operation, based on the provided specifications?",
+      "test_question": "Which of the following components is responsible for protecting the compressor motor from overheating and excessive current during operation?"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "verdict": "GO",
+  "scope": "single-run hackathon benchmark demonstration, not significance or deployment approval",
+  "base_accuracy": 0.435,
+  "tuned_accuracy": 0.66,
+  "gain_percentage_points": 22.500000000000004,
+  "valid_format_rate": 1.0,
+  "base_struggles": true,
+  "test_rows": 200,
+  "test_source_groups": 12,
+  "price_usd": 0.42337,
+  "slm_id": "31a97c06-e5f0-40bb-aa03-01a0170b90f9",
+  "paired_confidence_interval": null,
+  "limitations": [
+    "Source header grouping is heuristic; complete document IDs and equipment-family IDs are unavailable.",
+    "Synthetic public labels are not engineering ground truth.",
+    "Single training seed; no training variance estimate.",
+    "Base per-row predictions unavailable from Distil; no paired confidence interval or clean-regression claim.",
+    "This is a new grouped subset, not the paper original split or a reproduction of published scores.",
+    "Post-result audit found 9 test rows with duplicate original option blocks; headline score remains frozen. See the separately labelled sensitivity check."
+  ],
+  "groups": {
+    "09e1e265f80ff2b0a0dc1343215ce56ed6e98f2eda461a260a3d75491768fcb5": {
+      "n": 2,
+      "tuned_accuracy": 1.0
+    },
+    "20a5182e461b977f9b1a9664aa2f810fa96cd787b1ddf5aa248f76f4dee73ec9": {
+      "n": 2,
+      "tuned_accuracy": 1.0
+    },
+    "34cf189cbb883cea298140f8cda69fa5191d3c444b12ef5bceafac7c7868fd24": {
+      "n": 2,
+      "tuned_accuracy": 0.5
+    },
+    "5dccdcfb7dcfc900ac21e0c7147042a74dea6ed00cfefd2efbd3d073e9a0297b": {
+      "n": 3,
+      "tuned_accuracy": 1.0
+    },
+    "778e9f4fc2c6d7ed6f7c68575e3ef23e31506b519f7fa50e86df01e6504a174b": {
+      "n": 23,
+      "tuned_accuracy": 0.6956521739130435
+    },
+    "96bd3dea53cd0231c63ff2032e1f00352dca99f450821610b3f89da2752d4f27": {
+      "n": 37,
+      "tuned_accuracy": 0.2702702702702703
+    },
+    "9ac4432027e4241bbb4093322a0e1dafc946b336b25abcb31d0229177713207e": {
+      "n": 3,
+      "tuned_accuracy": 1.0
+    },
+    "a5c67227ab82bb84f93622406a0cef1ca8eebb4b744ccb3f99dc37b3123f6d41": {
+      "n": 14,
+      "tuned_accuracy": 1.0
+    },
+    "b2282fb8a901bd5caff802bd9a4b2feada32b7b4e31710ae7e53db3e859fab6d": {
+      "n": 23,
+      "tuned_accuracy": 0.7391304347826086
+    },
+    "ce9a9cbdc07146f0cd22b008a98a7dc961a47cd32c261ebc4de4793aab5a0eba": {
+      "n": 38,
+      "tuned_accuracy": 0.631578947368421
+    },
+    "e2b53bbd2e046772e068bfeb6f9241824101ee7c16886b16923b7681015041a7": {
+      "n": 38,
+      "tuned_accuracy": 0.7631578947368421
+    },
+    "efdeeaf846a2074c5bbec1bbab7418d47fcb89672ffbfce8126805ffa961e14b": {
+      "n": 15,
+      "tuned_accuracy": 0.7333333333333333
+    }
+  },
+  "posthoc_sensitivity": {
+    "posthoc": true,
+    "removed_test_rows": 9,
+    "remaining_test_rows": 191,
+    "tuned_accuracy": 0.6649214659685864,
+    "base_accuracy_bounds": [
+      0.4083769633507853,
+      0.45549738219895286
+    ],
+    "gain_pp_lower_bound": 20.94240837696335,
+    "reason": "Questions contain an embedded original option block as well as the permuted block; no frozen inputs, labels or headline thresholds changed."
+  }
+}

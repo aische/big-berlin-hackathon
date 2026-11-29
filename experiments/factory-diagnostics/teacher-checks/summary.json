@@ -1,0 +1,11 @@
+{
+  "scope": "development only",
+  "teacher": "zai.glm-5.3-low-thinking",
+  "mean_accuracy": 0.6583333333333333,
+  "observed_repeat_difference": 0.016666666666666607,
+  "accuracy_runs": [
+    0.65,
+    0.6666666666666666
+  ],
+  "note": "Two repeats provide a limited observed noise estimate, not a confidence interval."
+}

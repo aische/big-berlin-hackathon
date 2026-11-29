@@ -1,0 +1,101 @@
+{
+  "error_categories": {
+    "extra choices only": 42,
+    "different choices": 20,
+    "missing choices only": 6
+  },
+  "examples": [
+    {
+      "kind": "extra choices only",
+      "question": "For the Matsushita QA91K22CAU6 compressor, if a failure event involving excessive current draw during startup occurs, which component is most likely responsible for detecting and interrupting the circuit to prevent damage?\nOptions:\nA. Capillary tube\nB. Evaporator temperature sensor\nC. Overload protector\nD. Start capacitor\nE. Current relay",
+      "reference": "C",
+      "prediction": "C,E",
+      "reference_free_judge": 0.0
+    },
+    {
+      "kind": "different choices",
+      "question": "Which of the following components is most likely to fail under prolonged high back pressure conditions in a refrigeration system using the Matsushita QA110K27GAU6 compressor?\nOptions:\nA. PTC Starting Device\nB. Run Capacitor\nC. Compressor Cooling Fan\nD. Overload Protector\nE. Evaporator Coil",
+      "reference": "D",
+      "prediction": "A",
+      "reference_free_judge": 0.0
+    },
+    {
+      "kind": "extra choices only",
+      "question": "When a non-recoverable fault occurs in the system, what is the effect on the output state according to the device's fault handling mechanism?\nOptions:\nA. The output is set to a high impedance state.\nB. The output remains in its previous state.\nC. The output is tri-stated.\nD. The output is forced to a logic high level.\nE. The output is maintained at the NRVx level.",
+      "reference": "C",
+      "prediction": "A,C,E",
+      "reference_free_judge": 0.0
+    },
+    {
+      "kind": "different choices",
+      "question": "When evaluating the performance of the Matsushita QA110K27GAU6 compressor under varying condensing temperatures, which evaporating temperature condition results in the highest E.E.R. value at a condensing temperature of 130\u00b0F?\nOptions:\nA. +59\u00b0F evaporating temperature\nB. +30\u00b0F evaporating temperature\nC. +45\u00b0F evaporating temperature\nD. +45\u00b0F evaporating temperature at 130\u00b0F condensing temperature\nE. +59\u00b0F evaporating temperature at 140\u00b0F condensing temperature",
+      "reference": "D",
+      "prediction": "A",
+      "reference_free_judge": 1.0
+    },
+    {
+      "kind": "extra choices only",
+      "question": "In a safety interlock system using a light curtain, which of the following conditions would most likely result in a failure to detect an intrusion during machine operation?\nOptions:\nA. The sensing area is partially obstructed by a reflective surface that causes false reflections.\nB. The safety guard is slightly loose but still prevents access to dangerous parts.\nC. The muting function is enabled during normal operation without proper timing synchronization.\nD. The test rod used for verification is bent and does not meet the specified diameter tolerance.\nE. The emitter and receiver are aligned with a slight angular deviation of 2 degrees.",
+      "reference": "D",
+      "prediction": "A,C,D",
+      "reference_free_judge": 1.0
+    },
+    {
+      "kind": "different choices",
+      "question": "In the context of low-power microcontroller operation, which of the following power consumption scenarios would most likely result in the highest energy efficiency during active mode with a single sensor and noise countermeasures enabled?\nOptions:\nA. 1.8 mA at 3.3V, 48MHz with noise countermeasures disabled\nB. 2.1 mA at 3.3V, 48MHz with noise countermeasures enabled\nC. 2.5 mA at 3.3V, 48MHz with noise countermeasures enabled\nD. 1.2 mA at 3.3V, 48MHz with noise countermeasures disabled\nE. 1.5 mA at 3.3V, 48MHz with noise countermeasures enabled",
+      "reference": "B",
+      "prediction": "D",
+      "reference_free_judge": 0.0
+    },
+    {
+      "kind": "missing choices only",
+      "question": "Which of the following conditions would most likely result in a failure to detect an intruding object during a safety device inspection, even when the device is properly installed and powered? A. A slight accumulation of dust on the light-emitting surface of the emitter B. A test rod with a diameter slightly smaller than the specified size C. A minor misalignment of the receiver unit by less than 1 mm D. A temporary increase in ambient light levels E. A loose connector on the control output cable.\nOptions:\nA. A slight accumulation of dust on the light-emitting surface of the emitter\nB. A temporary increase in ambient light levels\nC. A minor misalignment of the receiver unit by less than 1 mm\nD. A test rod with a diameter slightly smaller than the specified size\nE. A loose connector on the control output cable",
+      "reference": "A,E",
+      "prediction": "E",
+      "reference_free_judge": 0.0
+    },
+    {
+      "kind": "different choices",
+      "question": "Which of the following best describes the temperature sensor output characteristics at 25\u00b0C and 3.3V supply voltage for Device Variant A?\nOptions:\nA. Output voltage of 0.667 V with a slope of 2.7 mV/\u00b0C\nB. Output voltage of 0.688 V with a slope of 2.4 mV/\u00b0C\nC. Output voltage of 0.667 V with a slope of 2.2 mV/\u00b0C\nD. Output voltage of 0.667 V with a slope of 2.4 mV/\u00b0C\nE. Output voltage of 0.688 V with a slope of 2.06 mV/\u00b0C",
+      "reference": "D",
+      "prediction": "C",
+      "reference_free_judge": 0.0
+    },
+    {
+      "kind": "different choices",
+      "question": "Which of the following conditions would most likely result in a failure to detect an intruding object during the daily inspection of a safety light curtain system?\nOptions:\nA. The emitter and receiver are misaligned by more than 5 degrees.\nB. The test rod used is slightly smaller than the specified diameter.\nC. The control output (OSSD 1/2) remains ON when an object is present in the sensing area.\nD. The safety guard is slightly loose but still intact.\nE. The light emitting surface is covered with a thin layer of dust.",
+      "reference": "C,E",
+      "prediction": "A",
+      "reference_free_judge": 0.0
+    },
+    {
+      "kind": "extra choices only",
+      "question": "When a non-recoverable fault occurs in the system, what happens to the output according to the specified behavior?\nOptions:\nA. The output is forced to a default low level.\nB. The output is set to the NRVx level.\nC. The output is tri-stated.\nD. The output is set to a high impedance state.\nE. The output remains unchanged.",
+      "reference": "C",
+      "prediction": "B,C",
+      "reference_free_judge": 1.0
+    },
+    {
+      "kind": "missing choices only",
+      "question": "When calculating the safety distance S for a press machine with a slide that can be stopped at any position, which of the following factors must be considered in the calculation using Equation 1? Assume the interlock (start-restart interlock) function is not used and the sensing object is greater than 20mm but less than or equal to 30mm.\nOptions:\nA. The additional distance C of 130mm due to the sensing object size\nB. The number of clutch grooves N for determining T_s\nC. The time for one revolution of the crankshaft T_n as part of T_s calculation\nD. The intrusion speed K based on vertical approach and safety distance S > 500mm\nE. The overall response time T of the system, including machine response time T_m and device response time T_SF4D",
+      "reference": "A,D,E",
+      "prediction": "A,E",
+      "reference_free_judge": 0.0
+    },
+    {
+      "kind": "extra choices only",
+      "question": "When a non-recoverable fault is detected in the system, what is the effect on the output according to the specified behavior?\nOptions:\nA. The output is driven to the NRVx level.\nB. The output is set to a high-impedance state.\nC. The output is tri-stated.\nD. The output remains unchanged.\nE. The output is disabled and reset to zero.",
+      "reference": "C",
+      "prediction": "A,C",
+      "reference_free_judge": 1.0
+    }
+  ],
+  "single_answer": {
+    "correct": 89,
+    "total": 144
+  },
+  "multiple_answer": {
+    "correct": 43,
+    "total": 56
+  }
+}

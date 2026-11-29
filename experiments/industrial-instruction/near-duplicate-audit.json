@@ -1,0 +1,42 @@
+{
+  "method": "Exclude dev against test, then train against test and dev at 4-word-shingle Jaccard >= 0.65, before scoring.",
+  "removed": [
+    {
+      "removed_split": "train",
+      "removed_id": "b5fced212509292e9b36d908861c82a053d784160a82acf9575e7ef3a6a96503",
+      "protected_ids": [
+        "dabc17b0e7384b2b9ae69ae349d4a1a4b5a95e2c11e31067a06b2685f95b8725"
+      ]
+    },
+    {
+      "removed_split": "train",
+      "removed_id": "289a1ba7b970be640cf47700895d944e3262dd833a96ade3158f6c2e226c0e7a",
+      "protected_ids": [
+        "a9e07a0217f1d36a51f9ed842189df25d3623be786ca5a6ebe10afb4e9eeb14e",
+        "c9423c5f2555f58f703dd20283b2c073474cb9b6b767b79b5fc3c6ea57e1a9dd"
+      ]
+    },
+    {
+      "removed_split": "train",
+      "removed_id": "367f6b7b1118b2aa165f055b8d5b7252b8920440e48fab3402045b079f446a6a",
+      "protected_ids": [
+        "a9e07a0217f1d36a51f9ed842189df25d3623be786ca5a6ebe10afb4e9eeb14e",
+        "96f8a19ca3bec2ec03f105493eb8fba441be0456595032e6bd71d374757c4da0"
+      ]
+    },
+    {
+      "removed_split": "train",
+      "removed_id": "0b86ad0f97f797c0fb234539e8b7c08f513522dd83a113e14d2451e035bdf87c",
+      "protected_ids": [
+        "a9e07a0217f1d36a51f9ed842189df25d3623be786ca5a6ebe10afb4e9eeb14e"
+      ]
+    },
+    {
+      "removed_split": "train",
+      "removed_id": "2e6f4f007ccdbaf9afb7675100077992a1a30349ce209ccefde04c5493c06b26",
+      "protected_ids": [
+        "e4217f8b6525b284172b6fd26623204e497d94a3da2782f03d1d85df2135fb9a"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "split": "test",
+  "model": "base",
+  "dataset_sha256": "91c05795b62b191e137c7dba382430837950dc370123541a9289e07c8d6c6c7d",
+  "training_dataset_sha256": "0284eeeb35180372dcf9c813caa362ddbc61a63db5c44dae264eb36ee71e6171",
+  "system_prompt_sha256": "fbb6f036440c42480fca52b2d814cd77ad1e6472bd6d29121f09f594b4432bbd",
+  "model_files": {
+    "base_sha256": "391c1e410fd9f4cf2de2b510273b56a84c19ce18f4fa3bfb3774031dac4ef068"
+  },
+  "policy_sha256": "7ad2c67662eec0ba30ed640a9b194b31c43f8d0e5d2b6bb7af83da1b05b0ae0a",
+  "inference_implementation_sha256": "78b8f2d4d8eece5628c36c1b4858594dda65e574d7607977721ddff101cf21ba",
+  "decoding": {
+    "temperature": 0,
+    "seed": 29112026,
+    "max_tokens": 64,
+    "grammar": null
+  },
+  "model_fingerprint": "6a4b91d9cccd152229e158ede20c989d50dd19be9cb8515aea512f6b36da7b22"
+}

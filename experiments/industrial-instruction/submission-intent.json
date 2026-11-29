@@ -1,0 +1,24 @@
+{
+  "dataset_id": "11098766-e914-44f2-9c2f-31e0730c2f65",
+  "price": {
+    "charges": [
+      {
+        "event": "sft_training_tokens",
+        "pricing_group": "medium",
+        "quantity": 1693480
+      }
+    ],
+    "price_cents": 42.337,
+    "price": {
+      "usd": 0.42337,
+      "label": "$0.43"
+    },
+    "balance_cents": 19957.36505,
+    "balance": {
+      "usd": 199.5736505,
+      "label": "$199.57"
+    },
+    "sufficient_balance": true
+  },
+  "manifest_sha256": "2cd777f93e62636ad7b04a2468cbacd0993bb68c28e06f062925e2509b2a2167"
+}

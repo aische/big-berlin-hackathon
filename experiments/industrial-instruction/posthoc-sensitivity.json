@@ -1,0 +1,12 @@
+{
+  "posthoc": true,
+  "removed_test_rows": 9,
+  "remaining_test_rows": 191,
+  "tuned_accuracy": 0.6649214659685864,
+  "base_accuracy_bounds": [
+    0.4083769633507853,
+    0.45549738219895286
+  ],
+  "gain_pp_lower_bound": 20.94240837696335,
+  "reason": "Questions contain an embedded original option block as well as the permuted block; no frozen inputs, labels or headline thresholds changed."
+}

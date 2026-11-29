@@ -1,0 +1,8 @@
+{"time": "2026-11-28T20:35:03.107550+00:00", "message": "Reserved $0.43 of $40 cap for one training; dataset 3b30a8ee-afc2-494a-b380-c5c77167fa5a."}
+{"time": "2026-11-28T20:35:09.750786+00:00", "message": "Submitted SLM 929f41c9-c16c-4524-854c-e53777e4d9ce: https://app.distillabs.ai/slms/929f41c9-c16c-4524-854c-e53777e4d9ce"}
+{"time": "2026-11-28T20:37:38.998639+00:00", "message": "Reserved $0.42 of $40 cap for one training; dataset 11098766-e914-44f2-9c2f-31e0730c2f65."}
+{"time": "2026-11-28T20:37:42.903764+00:00", "message": "Submitted SLM 31a97c06-e5f0-40bb-aa03-01a0170b90f9: https://app.distillabs.ai/slms/31a97c06-e5f0-40bb-aa03-01a0170b90f9"}
+{"time": "2026-11-28T20:44:28.556968+00:00", "message": "Runner stopped safely: TypeError: getaddrinfo ENOTFOUND auth-api.distillabs.ai\n     path: \"https://auth-api.distillabs.ai/user_management/authenticate\",\n  syscall: \"getaddrinfo\",\n hostname: \"auth-api.distillabs.ai\",\n    errno: 4,\n     code: \"ENOTFOUND\"\n\n      at nT (../../libs/workos-client/src/workosFetch.ts:17:26)\n      at iV (../../libs/workos-client/src/refreshTokens.ts:19:28)\n      at Hx (src/utils/session/refreshSession.ts:18:27)\n      at P2e (src/data/getClient.ts:36:27)"}
+{"time": "2026-11-29T09:16:54.002788+00:00", "message": "Runner stopped safely: Reference differs from frozen test answer"}
+{"time": "2026-11-29T09:17:20.400247+00:00", "message": "Final verdict GO: base 0.435, tuned 0.660, gain +22.5 pp."}
+{"time": "2026-11-29T09:18:54.472595+00:00", "message": "Final verdict GO: base 0.435, tuned 0.660, gain +22.5 pp."}

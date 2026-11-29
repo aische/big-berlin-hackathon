@@ -1,0 +1,3373 @@
+{
+  "status": "prepared_not_uploaded_not_submitted",
+  "purpose": "Evaluation only. No teacher outputs are training data.",
+  "source_sha256": "91c05795b62b191e137c7dba382430837950dc370123541a9289e07c8d6c6c7d",
+  "input_sha256": {
+    "train.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test.jsonl": "275de888992cf29adb825255ba3162ff2befa25ae1697bb369726aa1fdac8025",
+    "job_description.json": "95536d90379714fee99b64479115a226d8535fd0a533551c7d72369a94afb332",
+    "config.yaml": "0087eea768caf18eb3128dc6b797e043e2eae3538ab8244bbea7fdc6ac800355"
+  },
+  "rows": [
+    {
+      "episode_id": "test-0000-source",
+      "family_id": "test-0000",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "6ce435e800af3f7aa10cce3f19757b537cb0077c2d0673878ab7b871f602fff3"
+    },
+    {
+      "episode_id": "test-0000-retrofit",
+      "family_id": "test-0000",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "32fa334c6d67a51fe28053b1d64d852e22aef7d8616bb60f5400cd2b0f67c6cb"
+    },
+    {
+      "episode_id": "test-0006-source",
+      "family_id": "test-0006",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "fcaf7027615fd158df59645ad98831dd7897c3fbcf5e924d6bdaab06f701c380"
+    },
+    {
+      "episode_id": "test-0006-retrofit",
+      "family_id": "test-0006",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "8f0a7c2080ba815cd04633663503a5336f4684c2ce26d599285342769c2cd4af"
+    },
+    {
+      "episode_id": "test-0012-source",
+      "family_id": "test-0012",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "c6fa65c77b99ca3df6fd121e7bdd913b065af9c934634aa7db5c3953953de357"
+    },
+    {
+      "episode_id": "test-0012-retrofit",
+      "family_id": "test-0012",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "834018a7f8e12e7987c79ee494b795c86bdc59812145e369c85ea4c5287192bc"
+    },
+    {
+      "episode_id": "test-0018-source",
+      "family_id": "test-0018",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "205c7a2b100926f3358e1855d3bc68c7e969c27ed9337e7e27871952e609ac56"
+    },
+    {
+      "episode_id": "test-0018-retrofit",
+      "family_id": "test-0018",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "834f96506ce6dc1dcd7bed5d5f61715730d77073a43208f1ee52c0b9a0004cec"
+    },
+    {
+      "episode_id": "test-0024-source",
+      "family_id": "test-0024",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "e2d7e3d9a9698b1423a7f97a29b5e63a87fd4b5c81d3aaa47fbb7625741fb8a2"
+    },
+    {
+      "episode_id": "test-0024-retrofit",
+      "family_id": "test-0024",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "2ce100aedd2ba0945bc4c1c777b732b6e8777be045484ef9ebfec0cb480792bd"
+    },
+    {
+      "episode_id": "test-0030-source",
+      "family_id": "test-0030",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "fede73f8e8d8e3cc078f65c35c0dee72639d56d0608844937bbfdc23ddad0cf0"
+    },
+    {
+      "episode_id": "test-0030-retrofit",
+      "family_id": "test-0030",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "1e798872527d48759289b6f7402863e6868ab8e26551a742d78563721c8fd658"
+    },
+    {
+      "episode_id": "test-0036-source",
+      "family_id": "test-0036",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "e4e0df809b381dec6239c5f1dd0adaf010938673d6feb532ced11b33b12de628"
+    },
+    {
+      "episode_id": "test-0036-retrofit",
+      "family_id": "test-0036",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "52e3b352da5f5622b7ad606c9b2b785bb8985050adc94f6011226167a85c37dd"
+    },
+    {
+      "episode_id": "test-0042-source",
+      "family_id": "test-0042",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "dcc639203722b2d86bde7d8309abc77d5da1353ac8d77f0ffe5ff7b9fdb0df66"
+    },
+    {
+      "episode_id": "test-0042-retrofit",
+      "family_id": "test-0042",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "dd13ca5abbd02827947c4d2ab22acb5bbf61b5fb1798632ce194e6e5b0c72be7"
+    },
+    {
+      "episode_id": "test-0048-source",
+      "family_id": "test-0048",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "7a8ba89e78fb6e700fecf03c66489ff4ba7a92b3b8ee9f63cdf7e60a6b9f3a5d"
+    },
+    {
+      "episode_id": "test-0048-retrofit",
+      "family_id": "test-0048",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "d9780be2325c51c2f1fc8153bb50c493ed18c845d7de2a156c68e7b8eec332bc"
+    },
+    {
+      "episode_id": "test-0054-source",
+      "family_id": "test-0054",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "3a8b9b7630ba2afee9b31ee4faaf492de0320f43a40ebd09b8ac2aeffadc7f5e"
+    },
+    {
+      "episode_id": "test-0054-retrofit",
+      "family_id": "test-0054",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "485248ac519fbfaffa054713e5edc9ee67b2c64345dc7cf3d0a3423201024e2f"
+    },
+    {
+      "episode_id": "test-0060-source",
+      "family_id": "test-0060",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "e2d7d5850c7266a910e5c8aa1380634c698ac33b37dde6d9e90b02df980e1434"
+    },
+    {
+      "episode_id": "test-0060-retrofit",
+      "family_id": "test-0060",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "524203eb01b8d1b15982f3f5a8b693c3842d7961de979a2e446b372fa1eaa1db"
+    },
+    {
+      "episode_id": "test-0066-source",
+      "family_id": "test-0066",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "2f3f3a88f42ec80109bcf0d1c4bccea667af19b117bfb247eddacb6e2292ff74"
+    },
+    {
+      "episode_id": "test-0066-retrofit",
+      "family_id": "test-0066",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "be7e8ec04ea3d8f030c905ba89a5485698dd5d2e26febf41095a53cf1b4651f3"
+    },
+    {
+      "episode_id": "test-0072-source",
+      "family_id": "test-0072",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "64c695b4d69ba8573000977409c040d35e1fffd85d92f74593782b2b58958702"
+    },
+    {
+      "episode_id": "test-0072-retrofit",
+      "family_id": "test-0072",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "0ea22065e5e391fcd6064cca1a4ae1744ebef81d70afc8edb0cbf868f08f7887"
+    },
+    {
+      "episode_id": "test-0078-source",
+      "family_id": "test-0078",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "7968f098b77e8f54b4b32b9a7d99f2bd9cb14db7163201f79b86eb49cf29bcd3"
+    },
+    {
+      "episode_id": "test-0078-retrofit",
+      "family_id": "test-0078",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "36f161aa4b7da9b268ae668f8bd5facc5e5d0ac5a3cca14a34f0b3427a534b8c"
+    },
+    {
+      "episode_id": "test-0084-source",
+      "family_id": "test-0084",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "6d0346d896bd31996745c9309f1977580d31bf9d87bbde5f9135d052e41f3114"
+    },
+    {
+      "episode_id": "test-0084-retrofit",
+      "family_id": "test-0084",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "f277995a1d1c086c54e9e98b59a590277ade40b91d8b4b45f62f7976334344d4"
+    },
+    {
+      "episode_id": "test-0090-source",
+      "family_id": "test-0090",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "c4e4649992896c588fc3c799d01391d61aaef81f618b887d9309c33f540208a6"
+    },
+    {
+      "episode_id": "test-0090-retrofit",
+      "family_id": "test-0090",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "27bcce320471dd4d14d65f4581b02049eadbf2cef3afb22fb032e23fcd825848"
+    },
+    {
+      "episode_id": "test-0096-source",
+      "family_id": "test-0096",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "e60897429762026e45db812fe951a3e7556e79529751e56cd37436854ff2484b"
+    },
+    {
+      "episode_id": "test-0096-retrofit",
+      "family_id": "test-0096",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "dc8a4a98c0f79954926649b76064a102a62bc3417eafd7cf69abcc32ecded9ea"
+    },
+    {
+      "episode_id": "test-0102-source",
+      "family_id": "test-0102",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "6acfec592ffef0980c4a90adb12680750bf0bab0daa54222a22f83c00f23e426"
+    },
+    {
+      "episode_id": "test-0102-retrofit",
+      "family_id": "test-0102",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "36a014fc45b2c32573a1f84722e42cdccfdb654a9d86b450c0807e72c7adfd28"
+    },
+    {
+      "episode_id": "test-0108-source",
+      "family_id": "test-0108",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "08347d951ff7e437766ca4cbeafa952c60f4071f0e3f11635f214189727b6ed1"
+    },
+    {
+      "episode_id": "test-0108-retrofit",
+      "family_id": "test-0108",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "7beca0f5679545efce25114ab2319d3b46859a515d9c8d70a04f0528f2e0650d"
+    },
+    {
+      "episode_id": "test-0114-source",
+      "family_id": "test-0114",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "c0ea6441eb4ea442b0a36b19dcc543c0b53ded12a15b18de4418f155a9afe50f"
+    },
+    {
+      "episode_id": "test-0114-retrofit",
+      "family_id": "test-0114",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "16cbaaa30640b1fbd14a63de4f62261941dfd3a704af4b87d065c7d508518eea"
+    },
+    {
+      "episode_id": "test-0120-source",
+      "family_id": "test-0120",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "159363eb651679a3b5b5fdc3b013d64c03a17a224a8a71c3fead855f1f3b1871"
+    },
+    {
+      "episode_id": "test-0120-retrofit",
+      "family_id": "test-0120",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "5e2244a519c9647c5fafe95dedb03f6e49f5c5a8708d2660498539014f947c7e"
+    },
+    {
+      "episode_id": "test-0126-source",
+      "family_id": "test-0126",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "246a41da3ec64f34edf76650c630fc39832202e55af762898b6efc76c667aff0"
+    },
+    {
+      "episode_id": "test-0126-retrofit",
+      "family_id": "test-0126",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "bc1593a108e6da70cd13f56c098a8dc92bc5b11057a039c95866b79b34317990"
+    },
+    {
+      "episode_id": "test-0132-source",
+      "family_id": "test-0132",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "151b60e4bb84202eafb48e3cd2e115a595bc5211fe2baa327ad607c9a1a6252d"
+    },
+    {
+      "episode_id": "test-0132-retrofit",
+      "family_id": "test-0132",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "2531b45daf6b791cecf132e28498b5649c58a33915b51d2725ae321bf621b13f"
+    },
+    {
+      "episode_id": "test-0138-source",
+      "family_id": "test-0138",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "7dae6cde9e8d2a14267baf64c84cc3015d829ece9da38ba761c65ea5a2db1603"
+    },
+    {
+      "episode_id": "test-0138-retrofit",
+      "family_id": "test-0138",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "d676d2eeb4f72998d384e44f1176f03f8fe9a4ba601265cb6ee6540c9b0dc6c7"
+    },
+    {
+      "episode_id": "test-0144-source",
+      "family_id": "test-0144",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "50799b6597e492c687b89133236d6b89f763e49e4629c0f7234e4512abc33d89"
+    },
+    {
+      "episode_id": "test-0144-retrofit",
+      "family_id": "test-0144",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "e3286e29129f0de81f8b56f053d19f0c8fb52b5fb62e2c9067f6570e5727c5a2"
+    },
+    {
+      "episode_id": "test-0150-source",
+      "family_id": "test-0150",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "8d159daf681c7844bba6991d981136cee8625ad031c6c6ebecc76c6c3241a016"
+    },
+    {
+      "episode_id": "test-0150-retrofit",
+      "family_id": "test-0150",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "3b4edb0073d8974b50982876e3fa73e0b28c9e8c37be30e36909e7aa286baab4"
+    },
+    {
+      "episode_id": "test-0156-source",
+      "family_id": "test-0156",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "1554ce5034a2e8fa814188ae0ad18d826896c3846b861b1549c86104f2d0d370"
+    },
+    {
+      "episode_id": "test-0156-retrofit",
+      "family_id": "test-0156",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "878932aaad094ad1e54f5746a010bd7819bd4f0c3038706dba7dfd8a7e33e536"
+    },
+    {
+      "episode_id": "test-0162-source",
+      "family_id": "test-0162",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "8844fc7a8c78091449a27e9fa1d124f7ed108d345d4384fad7f6ac147c668fb4"
+    },
+    {
+      "episode_id": "test-0162-retrofit",
+      "family_id": "test-0162",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "523bbc6d7e78b520d3771fa2ed83311391b2b7e83783e3c92437812b05e1220e"
+    },
+    {
+      "episode_id": "test-0168-source",
+      "family_id": "test-0168",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "0881a28c69298af01ad5eab3e1194131c0ed109d45311fcbd91b08ba489b8c02"
+    },
+    {
+      "episode_id": "test-0168-retrofit",
+      "family_id": "test-0168",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "d9d7342ec9a0fe324079c93c5f176b05f9f05613d44ef6a35734694682a59dd5"
+    },
+    {
+      "episode_id": "test-0174-source",
+      "family_id": "test-0174",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "6886cbbf4e60bf34690b0959484e8bdb2a0ea0bb3ff558fbc9346049a5416999"
+    },
+    {
+      "episode_id": "test-0174-retrofit",
+      "family_id": "test-0174",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "088e574213ebeb6cab121d665b54e25a6334670ef5f43d62678173196220799d"
+    },
+    {
+      "episode_id": "test-0180-source",
+      "family_id": "test-0180",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "9bcf7e8bca63f39202bed92536c55f027ab0bcb3687e71aa74adbd5c495d8319"
+    },
+    {
+      "episode_id": "test-0180-retrofit",
+      "family_id": "test-0180",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "2505bf5d8637a5bbfae9e031c147e4237943fc2aa8751c28d833de278df0b17a"
+    },
+    {
+      "episode_id": "test-0186-source",
+      "family_id": "test-0186",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "1cd38263349afedfc4f30a99a8b9ec6f82133c3d5722b5bc919b8b9b2046fdc8"
+    },
+    {
+      "episode_id": "test-0186-retrofit",
+      "family_id": "test-0186",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "3d51bf108d3de54b1e8163b5bcf5b4894b066707cdd796a186973806709bdfaf"
+    },
+    {
+      "episode_id": "test-0192-source",
+      "family_id": "test-0192",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "c2474ebad3eb2f4e0e8f5fbfe49d4f24e651614860a9056bf955ecb7fbbc632b"
+    },
+    {
+      "episode_id": "test-0192-retrofit",
+      "family_id": "test-0192",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "4772ee087593b8d31a1acb8ba41a7cafc63c6948957ce72c5cb66741a6988056"
+    },
+    {
+      "episode_id": "test-0198-source",
+      "family_id": "test-0198",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "c06b1f46eaa25e044243eda783728db3c0d2b573924ca06533af8bff9c8b4ed4"
+    },
+    {
+      "episode_id": "test-0198-retrofit",
+      "family_id": "test-0198",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "f2310e9ad11b07c2929be302aaee26d3e9d52adfccb9f3174ae0bb0278a37eda"
+    },
+    {
+      "episode_id": "test-0204-source",
+      "family_id": "test-0204",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "01675b5617da445acaa7f576bf3966dd328464249b8d3f9ad3b3ac942c45e953"
+    },
+    {
+      "episode_id": "test-0204-retrofit",
+      "family_id": "test-0204",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "744352e136fcfe40e6fbf8cb6670031335845077b680fd6d8428ea185924194a"
+    },
+    {
+      "episode_id": "test-0210-source",
+      "family_id": "test-0210",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "8685fec3135b54bb62ee338d84619604e041fe94f35088756dd70172e6d88546"
+    },
+    {
+      "episode_id": "test-0210-retrofit",
+      "family_id": "test-0210",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "59dfaf1c585c6df1dddd293b818961d208b20cfb30a609f57b7f1deff8d2c574"
+    },
+    {
+      "episode_id": "test-0216-source",
+      "family_id": "test-0216",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "c12a6039988d957368f78a912399e82692cd74783b3b6daef83f4facdb110648"
+    },
+    {
+      "episode_id": "test-0216-retrofit",
+      "family_id": "test-0216",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "3422ea052049cccbfb11eebc811e44db0f7e1bf23199e1b8003dd130ee93b707"
+    },
+    {
+      "episode_id": "test-0222-source",
+      "family_id": "test-0222",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "742e5ea6a9f5639703116e6e64539ec6c085a302e906adf2eb98a1b5e588d7bf"
+    },
+    {
+      "episode_id": "test-0222-retrofit",
+      "family_id": "test-0222",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "7e030be250a7c979d935ea2ca5fb9d0dbf16eaa61426e96942d2f9732eca6675"
+    },
+    {
+      "episode_id": "test-0228-source",
+      "family_id": "test-0228",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "61a05a45a2a699545c8dc72f89ecf19d96f61d85c61dfda2a19be25f45fdc18d"
+    },
+    {
+      "episode_id": "test-0228-retrofit",
+      "family_id": "test-0228",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "ddf18a2a0447688eff46f031b24fa7072a6b9aaffaae7d6ae510386d7bd059b9"
+    },
+    {
+      "episode_id": "test-0234-source",
+      "family_id": "test-0234",
+      "variant": "source",
+      "reference": "normal",
+      "prompt_sha256": "9478565e017561276efe99c9bd1c047a2e956f72f691f34b2693d17a78deaf13"
+    },
+    {
+      "episode_id": "test-0234-retrofit",
+      "family_id": "test-0234",
+      "variant": "retrofit",
+      "reference": "normal",
+      "prompt_sha256": "1ec367c59f0553ece0f2d7a2e2e2eb982975d42fb3a00b7534f3f3eeed4e3c32"
+    },
+    {
+      "episode_id": "test-0001-source",
+      "family_id": "test-0001",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "bbc02650e856ab3a1a55afd00ab4aa9d8be7a0afa75e19dc0598c2df63ccd609"
+    },
+    {
+      "episode_id": "test-0001-retrofit",
+      "family_id": "test-0001",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "06e71faf929ea54f6f672924fc70f20bf2346c78e41a3e577ddb7274da2f9be0"
+    },
+    {
+      "episode_id": "test-0007-source",
+      "family_id": "test-0007",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "6a276916497c82a1ffa04d94cebadbce0a8091f4e09cab0ade26c5ae6ebc962f"
+    },
+    {
+      "episode_id": "test-0007-retrofit",
+      "family_id": "test-0007",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "246c212817db58789465bc247a6cf92d12c6e302ca0646de2f50fdb7f6c22468"
+    },
+    {
+      "episode_id": "test-0013-source",
+      "family_id": "test-0013",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "b30c461a7807a93fbb90b3234510e2872beccf057766ab704ecb53a86f76760c"
+    },
+    {
+      "episode_id": "test-0013-retrofit",
+      "family_id": "test-0013",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "ab04988e3756439bc5175f3f6e9b241ec0a16b1aaccc67cec7647d6513742e10"
+    },
+    {
+      "episode_id": "test-0019-source",
+      "family_id": "test-0019",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "a562cf495e47aa8a80f0772ce5b312232f5ac9015691caf5bc40a43cf171c954"
+    },
+    {
+      "episode_id": "test-0019-retrofit",
+      "family_id": "test-0019",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "7da490b5fcdf9909df02708f6bcab0172b59469c8992739b69c6c2a54a92fb73"
+    },
+    {
+      "episode_id": "test-0025-source",
+      "family_id": "test-0025",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "e3b383cd1de4f102312af8e87045b3060773f19bef366c2171a2122f1ed3a6f2"
+    },
+    {
+      "episode_id": "test-0025-retrofit",
+      "family_id": "test-0025",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "3101505657076cd64e4e0460a06c715bbd8a19ba1db9c0146a5eb270ad85ce37"
+    },
+    {
+      "episode_id": "test-0031-source",
+      "family_id": "test-0031",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "ecc193e71ef5c4ec34bf1f07f94cdf1a786751653ee90b042032570a46488d6a"
+    },
+    {
+      "episode_id": "test-0031-retrofit",
+      "family_id": "test-0031",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "787df6a12b6f7b6d6e5d0895cf42a51d63dc3204c87b30152bc5901d2ce2d8b8"
+    },
+    {
+      "episode_id": "test-0037-source",
+      "family_id": "test-0037",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "3fec242a0666c6773ccc2d266d284e822d5555c08d5ea512987d57acc63d0964"
+    },
+    {
+      "episode_id": "test-0037-retrofit",
+      "family_id": "test-0037",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "248eecf96b3a172eed5dc28cbd7890d86eb1b9b1cd21c2fce57734dbe2c5edf9"
+    },
+    {
+      "episode_id": "test-0043-source",
+      "family_id": "test-0043",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "eb1d58e1bef2f5957a2671869aa26f749c5086d98f25c9cd02ee9841f53d757f"
+    },
+    {
+      "episode_id": "test-0043-retrofit",
+      "family_id": "test-0043",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "35d8d8e3b07117b324d473263fb562ff187aad294a69a45b454e08ab5019e0aa"
+    },
+    {
+      "episode_id": "test-0049-source",
+      "family_id": "test-0049",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "cedefae57b8d3314cc7e9db4c002cf3ed16f25b14969504c8b12e548f420efd8"
+    },
+    {
+      "episode_id": "test-0049-retrofit",
+      "family_id": "test-0049",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "17ef778dcb130e01cb6697a602890f4cd868e7784fb96447ad48bdaeb00e4961"
+    },
+    {
+      "episode_id": "test-0055-source",
+      "family_id": "test-0055",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "8b359497d03582f48285a4d6353bbefe85ceb739d68324bb8b888fdcac6bba4d"
+    },
+    {
+      "episode_id": "test-0055-retrofit",
+      "family_id": "test-0055",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "6748f478dadb592b9b2eba1e8ed4110aeb1ca3a0cb8f3b33c5b80b59294380f9"
+    },
+    {
+      "episode_id": "test-0061-source",
+      "family_id": "test-0061",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "c5b89fa84e10a4801c0a03408d31da265706e3d0980474626ea93487613ae619"
+    },
+    {
+      "episode_id": "test-0061-retrofit",
+      "family_id": "test-0061",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "96ef6957834564f6fee0499b71018871b9244ca9139d2c44e2165849c3af0a1a"
+    },
+    {
+      "episode_id": "test-0067-source",
+      "family_id": "test-0067",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "b656b8b20b2eb75f35b0ed84e6ec533988da709a5995a601c5995368909dd4d2"
+    },
+    {
+      "episode_id": "test-0067-retrofit",
+      "family_id": "test-0067",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "8b5deb1258c8cd079f9bc495723a831c364ea4dc5739186439d7916a2234707f"
+    },
+    {
+      "episode_id": "test-0073-source",
+      "family_id": "test-0073",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "dfa5ca937941491ef04c30cc0f887c12a266397140d661a4782b99c8a4ab9663"
+    },
+    {
+      "episode_id": "test-0073-retrofit",
+      "family_id": "test-0073",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "4038498e9afe1529ba0d662283e563839f2a5537cc14c84c1fe2d4e670e60afc"
+    },
+    {
+      "episode_id": "test-0079-source",
+      "family_id": "test-0079",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "267d51ca2de2bbf51a689e7d26c85ca5c3f28f40adceb4230ca23211a20cd2d1"
+    },
+    {
+      "episode_id": "test-0079-retrofit",
+      "family_id": "test-0079",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "ead0cda77e19b40cc2f2be7a3b0ac6997d24cc51d611caff4bfe479271b0091d"
+    },
+    {
+      "episode_id": "test-0085-source",
+      "family_id": "test-0085",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "6d8ce72a75993dae10fc3d7c76147884a55c83f29d485155ad934ab37f4eb509"
+    },
+    {
+      "episode_id": "test-0085-retrofit",
+      "family_id": "test-0085",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "c766f0e2bc8561a89d3d13285495e29e988dc009671e683d5096a952b0e1aa08"
+    },
+    {
+      "episode_id": "test-0091-source",
+      "family_id": "test-0091",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "276f99effc399e3cc109abe0f50b0d03afe4bab973a92de666e6140f90d6a4a1"
+    },
+    {
+      "episode_id": "test-0091-retrofit",
+      "family_id": "test-0091",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "c12abe2bbb29a856aec176cdb395f455a2590c92a7ba652768167257511d49f8"
+    },
+    {
+      "episode_id": "test-0097-source",
+      "family_id": "test-0097",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "772e036d4a5cc8b2e728ae29826b6b47e3f7c5330a1099aa4afb4bba54b3c07c"
+    },
+    {
+      "episode_id": "test-0097-retrofit",
+      "family_id": "test-0097",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "867c6da37e16ec28c9fb09999c135d1c81dffaf0ed7a677a63a19df3784d36d9"
+    },
+    {
+      "episode_id": "test-0103-source",
+      "family_id": "test-0103",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "fd1e1104934a1e80b2dacf75f73ea8439d2df17e5ba2df4952b13d21d3fa101b"
+    },
+    {
+      "episode_id": "test-0103-retrofit",
+      "family_id": "test-0103",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "b819799f9938b71dc4c662a9a4d06ba164d253e15be899a0f5abaf4deb5dd642"
+    },
+    {
+      "episode_id": "test-0109-source",
+      "family_id": "test-0109",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "79825e4a2f6ca6d4edf20c1977a2db9d024e2594ede2c16d15128358f41b2671"
+    },
+    {
+      "episode_id": "test-0109-retrofit",
+      "family_id": "test-0109",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "b176f7acfa2b3391ae6cd9cbc90de9ac930c88e83ccbc254ca0c0c4029c5d326"
+    },
+    {
+      "episode_id": "test-0115-source",
+      "family_id": "test-0115",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "523db61c09b7358fb38dba42f035d578ef797186807360bce8b273c7da71ac9f"
+    },
+    {
+      "episode_id": "test-0115-retrofit",
+      "family_id": "test-0115",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "a0742ab0a5b1d891d2da4fa44fb137547861d9fb71bb59ac7c016b763c02ae0d"
+    },
+    {
+      "episode_id": "test-0121-source",
+      "family_id": "test-0121",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "f71b2a4d117e1267b502b095da71cd2b094c0a074d6cfc5e65b0a52ce8e5ff83"
+    },
+    {
+      "episode_id": "test-0121-retrofit",
+      "family_id": "test-0121",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "27772398ff7dc0f48ec1abe109f438a72659820c14f4e1c5083b5c564fe24346"
+    },
+    {
+      "episode_id": "test-0127-source",
+      "family_id": "test-0127",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "ffbf1e7de04492a40da9f972f5101379debc59d7450d25caeca14196609a6061"
+    },
+    {
+      "episode_id": "test-0127-retrofit",
+      "family_id": "test-0127",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "31b261e7934bb35048d3a11bed1afb91ddc2a4d9b229770bbc01663c247a9212"
+    },
+    {
+      "episode_id": "test-0133-source",
+      "family_id": "test-0133",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "ac5000e48df55e46b9cec802ad2c8d6b675995dbad86ea125e2715999920ad75"
+    },
+    {
+      "episode_id": "test-0133-retrofit",
+      "family_id": "test-0133",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "fffb20560e35a207c148aa2d3d3a31ab425574461e3bc1cac19a2f13b630b5c6"
+    },
+    {
+      "episode_id": "test-0139-source",
+      "family_id": "test-0139",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "3dce49d9fb827b158b93b90450f39586827274a91dca3d1cc01d88888c79981a"
+    },
+    {
+      "episode_id": "test-0139-retrofit",
+      "family_id": "test-0139",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "98e3061f99115d363239e2d3586a9f03f3ba76407eeb29bacad0f9948d7a7807"
+    },
+    {
+      "episode_id": "test-0145-source",
+      "family_id": "test-0145",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "7c4fa703ae2f42519f64ccf29041afaf6f8c3c103e6ada342f36bd081b67b238"
+    },
+    {
+      "episode_id": "test-0145-retrofit",
+      "family_id": "test-0145",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "5a1b607a18f7ccd6fc24bd8b939047124d872586f171654a8ac28ecb856bf630"
+    },
+    {
+      "episode_id": "test-0151-source",
+      "family_id": "test-0151",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "534a1628bf7b14bf15c2dc3a9d55e1604c3c3db7b17136c682aa57b881b638ac"
+    },
+    {
+      "episode_id": "test-0151-retrofit",
+      "family_id": "test-0151",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "3ae356c47e6a0326772b0d9377993f7ac0c95e527689b239de3e4be5f665edb3"
+    },
+    {
+      "episode_id": "test-0157-source",
+      "family_id": "test-0157",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "51ebe37bbcfda45d0c959d463415fee587f4c9993741024e3d7a1985f245b60a"
+    },
+    {
+      "episode_id": "test-0157-retrofit",
+      "family_id": "test-0157",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "9cc2c7b4f43a347d1457c3c4beaf0cbfe3c69eccd81dcfb5fa2705d1869dc096"
+    },
+    {
+      "episode_id": "test-0163-source",
+      "family_id": "test-0163",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "530673547074fb9cbea9e42f8514b518265ef691495d9da005ab7ac5f55d5725"
+    },
+    {
+      "episode_id": "test-0163-retrofit",
+      "family_id": "test-0163",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "6bb20175522a23728f57d8c45ca8c6cae6f49d3559682e08d22d430ccacaadf4"
+    },
+    {
+      "episode_id": "test-0169-source",
+      "family_id": "test-0169",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "eec3bd2c3638b7394ad3e4905ddeb33ef21f092c8a49cdb948c0ab638dfe1b1e"
+    },
+    {
+      "episode_id": "test-0169-retrofit",
+      "family_id": "test-0169",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "ff82a0c3e38875038e4ddd4947af8105ec1aa0556a3b48d988bea3f55ded393e"
+    },
+    {
+      "episode_id": "test-0175-source",
+      "family_id": "test-0175",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "8984411ec6aeb316d2a94c8e8947ccd025833b58beb03aae3b66d89e6c77c154"
+    },
+    {
+      "episode_id": "test-0175-retrofit",
+      "family_id": "test-0175",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "3a6f70698133be5c62d8a6921fa20a804a8c0560b1d2442bd778a68abb8ad03d"
+    },
+    {
+      "episode_id": "test-0181-source",
+      "family_id": "test-0181",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "a27d2de63d8c1fa3f23aa21840018eee3a469e7624f6ca0ec1637d36860e5b06"
+    },
+    {
+      "episode_id": "test-0181-retrofit",
+      "family_id": "test-0181",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "604796f85d47605ea2c6a84241f1f9698cb985c7d16960e4e325da41781c82b4"
+    },
+    {
+      "episode_id": "test-0187-source",
+      "family_id": "test-0187",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "dc28f66f894cf29d945f871cd5e9ea3c10618b5a9489cb847eb4b7da5d4102de"
+    },
+    {
+      "episode_id": "test-0187-retrofit",
+      "family_id": "test-0187",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "654ad736abde0c4d260b084c79dcec0636435f9ed3e0e26f9a2ee0e91d88d0b9"
+    },
+    {
+      "episode_id": "test-0193-source",
+      "family_id": "test-0193",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "3ce0ee42322518fac707b71169eac2ee97ffc046b56b5f3aa2fc05b5422a5f9d"
+    },
+    {
+      "episode_id": "test-0193-retrofit",
+      "family_id": "test-0193",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "209f4b742742e78f3fa97fc0c29f60f73bb87a4128da5baf545a8a22ed642126"
+    },
+    {
+      "episode_id": "test-0199-source",
+      "family_id": "test-0199",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "f1f19edd8c83b0ed81f7df8a91dd0b8e3787ac5a887c6e488c456734646a6710"
+    },
+    {
+      "episode_id": "test-0199-retrofit",
+      "family_id": "test-0199",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "03e005a56de1527f07d30db4469f1246bd69e2053915b887c2203b1e365d10b1"
+    },
+    {
+      "episode_id": "test-0205-source",
+      "family_id": "test-0205",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "deccaa9e70aba8bce0281f944e63d7169a6bbf11644261d413993c296691493c"
+    },
+    {
+      "episode_id": "test-0205-retrofit",
+      "family_id": "test-0205",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "f977d8c69ca019eca6fb1cfb3cb8f024e9379c78ec13370e1a2737baa1c37033"
+    },
+    {
+      "episode_id": "test-0211-source",
+      "family_id": "test-0211",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "13d421895b8af12c5bcc471bc4f10f7b4005b5ab174bd102b0cdcd66dc5da1fc"
+    },
+    {
+      "episode_id": "test-0211-retrofit",
+      "family_id": "test-0211",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "d72144ecee4163a5e23b5395eb3cf9cb6439950dcc135bb8f5aec030928df5ac"
+    },
+    {
+      "episode_id": "test-0217-source",
+      "family_id": "test-0217",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "46cc311406d1ea7cb3e2d4bdba934b57cb936dc01f67cd5ef0977c3d79aac666"
+    },
+    {
+      "episode_id": "test-0217-retrofit",
+      "family_id": "test-0217",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "be0c6d2002555a729efd4b2e16810f099a144bbe0a3c5731413ee00df1e5e022"
+    },
+    {
+      "episode_id": "test-0223-source",
+      "family_id": "test-0223",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "0ffc725ca2f18017116cb85cef469eed7168d074bb30370b74c9528181e6d461"
+    },
+    {
+      "episode_id": "test-0223-retrofit",
+      "family_id": "test-0223",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "7343ac0ef15c8e8ef1f53d6daa481f57fd89de5866736c77c8e9a4c75ba39335"
+    },
+    {
+      "episode_id": "test-0229-source",
+      "family_id": "test-0229",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "3d28643f11ae211a6ec56bbc86b70aa336ebaa3e0f40033230775201ec9ad535"
+    },
+    {
+      "episode_id": "test-0229-retrofit",
+      "family_id": "test-0229",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "60879192d11ae2e1f384383bb277ae4e02f6f839201ba4e6c6eb9dbd0fc405ec"
+    },
+    {
+      "episode_id": "test-0235-source",
+      "family_id": "test-0235",
+      "variant": "source",
+      "reference": "material_starvation",
+      "prompt_sha256": "25e54a63f7a5c675e723fa97f5f9fbc2ad1acbc14a00cdb7a7092fc0b8e915c8"
+    },
+    {
+      "episode_id": "test-0235-retrofit",
+      "family_id": "test-0235",
+      "variant": "retrofit",
+      "reference": "material_starvation",
+      "prompt_sha256": "3cbc5928b5099f5a2c656cb9913e844f072aeebd2e8edd14a19bf7e1b0547989"
+    },
+    {
+      "episode_id": "test-0002-source",
+      "family_id": "test-0002",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "7bbb87162d6a4d128bb978b58672e66e975a8bc2a00f129534780361c2b5cefa"
+    },
+    {
+      "episode_id": "test-0002-retrofit",
+      "family_id": "test-0002",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "d472037953bac8bd667fb87f3a0cdf82303ac42c040541dfb858e8f44f14af13"
+    },
+    {
+      "episode_id": "test-0008-source",
+      "family_id": "test-0008",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "53472141e52d04512185025d8baadec3ad19927302ddc53052bdf095a78a01b8"
+    },
+    {
+      "episode_id": "test-0008-retrofit",
+      "family_id": "test-0008",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "d45ea23852907fb330237a26f01f18fa70b537dd1e600c2136d4257334a90385"
+    },
+    {
+      "episode_id": "test-0014-source",
+      "family_id": "test-0014",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "e433644f8b0a4aff6263a138477f03e43166663eeeef5e7fff2eae581061d2de"
+    },
+    {
+      "episode_id": "test-0014-retrofit",
+      "family_id": "test-0014",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "d317522d8f8b77b827f0b102dff40d063e0af0b652bf4ab8dee4f68613db93b9"
+    },
+    {
+      "episode_id": "test-0020-source",
+      "family_id": "test-0020",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "9e98c5c292b9658eff8f894919c6dc591cbc7daab24f8374b488341a7dff1499"
+    },
+    {
+      "episode_id": "test-0020-retrofit",
+      "family_id": "test-0020",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "3d67f247f7cf43ad03aa30eb41f1281c7fc5c446ec44c79df9483b69dccf0194"
+    },
+    {
+      "episode_id": "test-0026-source",
+      "family_id": "test-0026",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "1112ca42ae8fa0f326a5b850ff1c41d4e9260ecdd5392202e69d8c6f30935449"
+    },
+    {
+      "episode_id": "test-0026-retrofit",
+      "family_id": "test-0026",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "f8a58c018584892ea00a35fc26605f4e1ff18e2aee1e30bd4eb977f6c7b13ee7"
+    },
+    {
+      "episode_id": "test-0032-source",
+      "family_id": "test-0032",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "c7a8f422525843253ffb8d9604c0046b7e416b2ce1ce3d6f6ca1df6c024afa2e"
+    },
+    {
+      "episode_id": "test-0032-retrofit",
+      "family_id": "test-0032",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "fa7918957d71ac3b4db84f8300b5db8fdcb61be529c232eafa3316de1e22e106"
+    },
+    {
+      "episode_id": "test-0038-source",
+      "family_id": "test-0038",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "62a2e5d3060699b1f36e0eb649a2016d9d57ed5011ed3d668f721d8c81a6e430"
+    },
+    {
+      "episode_id": "test-0038-retrofit",
+      "family_id": "test-0038",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "f4347176a228b8217a322cb039669753e83fbec1779dceea0f86e75976cd7cd9"
+    },
+    {
+      "episode_id": "test-0044-source",
+      "family_id": "test-0044",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "140e85204f2cd2c3f59a709094cc8554fbcaaa3e2db649e57012b1092647763d"
+    },
+    {
+      "episode_id": "test-0044-retrofit",
+      "family_id": "test-0044",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "cc007740e38ce43cb4f7968ccc37322d9da4b58bb7356b752839e4338893298b"
+    },
+    {
+      "episode_id": "test-0050-source",
+      "family_id": "test-0050",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "92b07dd50f1ba1ddae4e12f09d6e70e64321f1a4ce0f7388add6a0dcaeb1aec6"
+    },
+    {
+      "episode_id": "test-0050-retrofit",
+      "family_id": "test-0050",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "91e638fed2fc9360b652aa8834506fa25266d45d9f48887ec525e9816c0c7fbe"
+    },
+    {
+      "episode_id": "test-0056-source",
+      "family_id": "test-0056",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "e83244d23d4c7a93b437b852f653126564ebfcb127e22914e6c63cbad050044e"
+    },
+    {
+      "episode_id": "test-0056-retrofit",
+      "family_id": "test-0056",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "09a5c724f9da6bbdf0d40a94ede2f9770f3fff26bc8f10f7ab547224a1fad4c7"
+    },
+    {
+      "episode_id": "test-0062-source",
+      "family_id": "test-0062",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "95b48187ee741bb20169ba8b63485f64e3c9a9231a738f3e82df03ca0f5d383c"
+    },
+    {
+      "episode_id": "test-0062-retrofit",
+      "family_id": "test-0062",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "cce002b340f03e92f9b3b8db0a4329ae6a29a8b28d31cdf782cdbda1ed9b6076"
+    },
+    {
+      "episode_id": "test-0068-source",
+      "family_id": "test-0068",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "532657df9181d120f5aad1610571b690a86c3845bdc30f7ca509db25ccb1929d"
+    },
+    {
+      "episode_id": "test-0068-retrofit",
+      "family_id": "test-0068",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "241f1b6947a85620542e8cdc6b7377a3883b031fe21712271f03395e3bdb0125"
+    },
+    {
+      "episode_id": "test-0074-source",
+      "family_id": "test-0074",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "d29ef746d2882593b07e5703fd830502a856fc2d8872b3d2a83c2927c99395b3"
+    },
+    {
+      "episode_id": "test-0074-retrofit",
+      "family_id": "test-0074",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "f910c3e6bcf4b1d10b8622b220979c8aa580d47002219ddb50eed2952c166438"
+    },
+    {
+      "episode_id": "test-0080-source",
+      "family_id": "test-0080",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "d7a660be01a18b2d804f7a1d7529d819759b923a4ebf8a3be7b4813577bda1b7"
+    },
+    {
+      "episode_id": "test-0080-retrofit",
+      "family_id": "test-0080",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "6c19ad463a864dabcd090e3d036a256bcde26e28335c3f00fd8006e89ca4a008"
+    },
+    {
+      "episode_id": "test-0086-source",
+      "family_id": "test-0086",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "a59fa8cfca90f649576c81fcd7123c6b37e16a7161cbea57599c4dd5c6bace20"
+    },
+    {
+      "episode_id": "test-0086-retrofit",
+      "family_id": "test-0086",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "618e13b6668336bfd12507c88af83c91afa92d25658ab4b16603478c0fb623db"
+    },
+    {
+      "episode_id": "test-0092-source",
+      "family_id": "test-0092",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "7221d5d8e841bdc4fef704f4a5ba3ebde1c5fc55fd0c3b98b0f2431a73a6e75e"
+    },
+    {
+      "episode_id": "test-0092-retrofit",
+      "family_id": "test-0092",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "943832ec611b1afc7fef18d8e65f6cc9806eadd0430e5d6e39b801802eeb0699"
+    },
+    {
+      "episode_id": "test-0098-source",
+      "family_id": "test-0098",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "6439ee6370ec0f24041504d12fd5be745fd355ac739d721bdb1ffeed08e1778f"
+    },
+    {
+      "episode_id": "test-0098-retrofit",
+      "family_id": "test-0098",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "297f04cb91da1191fbd2e35eedb18dfaf5acc1cc60793b46231cf7a87bcac88f"
+    },
+    {
+      "episode_id": "test-0104-source",
+      "family_id": "test-0104",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "2fc9cf2686a808e1c4f285ca95be007325204c83c423c8e83feb317ecaee6ed0"
+    },
+    {
+      "episode_id": "test-0104-retrofit",
+      "family_id": "test-0104",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "3338f9353d45a2825773022b82b0a9dd28f4e6aa41585ee0d7a3efc5ebabcee4"
+    },
+    {
+      "episode_id": "test-0110-source",
+      "family_id": "test-0110",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "a6e8090aa0325a9a156969e2155137ae5b45df771a031f7a4e22c180c199b2db"
+    },
+    {
+      "episode_id": "test-0110-retrofit",
+      "family_id": "test-0110",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "bd3c86f31f7efa9887656ceed734d53a75dd995c2d51571d8b608274f64fc54b"
+    },
+    {
+      "episode_id": "test-0116-source",
+      "family_id": "test-0116",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "5cef189fca4a570d1dc90fb04818641ccb17d1011f87a212631ef98b606c28cd"
+    },
+    {
+      "episode_id": "test-0116-retrofit",
+      "family_id": "test-0116",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "670e765ec65299219d936692ec75c893a652df2302cdc4157b4b3916ba2fd19c"
+    },
+    {
+      "episode_id": "test-0122-source",
+      "family_id": "test-0122",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "a0f0694603c6ee4b759307b9200e63b7338e1d684d2a91cce5c65ba6c615bdaf"
+    },
+    {
+      "episode_id": "test-0122-retrofit",
+      "family_id": "test-0122",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "eb3e291f952d3a20632408c59a8a37527e293f6ab7d7cf658f34368371d33ae9"
+    },
+    {
+      "episode_id": "test-0128-source",
+      "family_id": "test-0128",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "ad6967cb2fe252d15fc403b6da15c466783ea60dfce5405bb798a5d11e01f4a2"
+    },
+    {
+      "episode_id": "test-0128-retrofit",
+      "family_id": "test-0128",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "bf7d3c8d822b01fcda150a153a675e72625d1480ee96592c44a0019a9899a0be"
+    },
+    {
+      "episode_id": "test-0134-source",
+      "family_id": "test-0134",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "096a5b6def81ea338b08310fe62c7a4142881eda8c5e5b015845a44b1f3d18f6"
+    },
+    {
+      "episode_id": "test-0134-retrofit",
+      "family_id": "test-0134",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "0de54e8690a72469fcc368166b856682d08da01fd2b866bdb19804161171c8aa"
+    },
+    {
+      "episode_id": "test-0140-source",
+      "family_id": "test-0140",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "ecb499994091fbd4328fa9d291f488fa600f7f28ec612b4e89b32d06041e6f2f"
+    },
+    {
+      "episode_id": "test-0140-retrofit",
+      "family_id": "test-0140",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "3b69341165cd50a73e93d1792d3114b2af50e84598f53988f75aa7cceb96ee71"
+    },
+    {
+      "episode_id": "test-0146-source",
+      "family_id": "test-0146",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "09609890dad2bac876d8ce8f99af0ed7d976a98732d9650bb78607d86ee1b50a"
+    },
+    {
+      "episode_id": "test-0146-retrofit",
+      "family_id": "test-0146",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "5e440eb2f0992eb1d71a0526e03b854b8b4405eaf5323f1b6973a901289a7de9"
+    },
+    {
+      "episode_id": "test-0152-source",
+      "family_id": "test-0152",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "ff8800610ea372e6b3854b944aebb7a4c3146c89876f041c6228dbe752da4f7c"
+    },
+    {
+      "episode_id": "test-0152-retrofit",
+      "family_id": "test-0152",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "bc72aede01bd65ffd3630853081ee94f2563396d5e324c2d6cbb5ee7bed82469"
+    },
+    {
+      "episode_id": "test-0158-source",
+      "family_id": "test-0158",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "29d2cee248aee7bcf5e6a173aa8440fd89f6c31bfe80b22326ae64356bb5181b"
+    },
+    {
+      "episode_id": "test-0158-retrofit",
+      "family_id": "test-0158",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "e0fdea08f5a1f128dd60a9d3cce01144850128d9a7170f68c0f220fa40521c3e"
+    },
+    {
+      "episode_id": "test-0164-source",
+      "family_id": "test-0164",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "ff74a71d641bb73745a260a66218fa47daca1da538f7d88fb27497e0daee8eb8"
+    },
+    {
+      "episode_id": "test-0164-retrofit",
+      "family_id": "test-0164",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "22e5e6b3ef26d78ce9e3cfdbbd6a5de34d6d42e373f198b09d4eacfc44aeaefb"
+    },
+    {
+      "episode_id": "test-0170-source",
+      "family_id": "test-0170",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "f61090b2fd6c23c8f76d907ade4ce9898b73f76cd30eb1f0f026104a15a87b64"
+    },
+    {
+      "episode_id": "test-0170-retrofit",
+      "family_id": "test-0170",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "0ae5cbd84c12c4861a7727e60b7adc59a68438c2e72f0dd5754715d5a018b3fd"
+    },
+    {
+      "episode_id": "test-0176-source",
+      "family_id": "test-0176",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "db0c51b1121b82d6fddbe246836d47f280260fa4e443123232b5445efaae6708"
+    },
+    {
+      "episode_id": "test-0176-retrofit",
+      "family_id": "test-0176",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "2d6eb608b6160606704c8eaf708385db241e0a2b9e15d82533fdaa67e60d44e8"
+    },
+    {
+      "episode_id": "test-0182-source",
+      "family_id": "test-0182",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "0d783b3bd56850b29a1ba87c9f1076bc7a05eca9dcb4dac7ef8dc3c79c4ee0eb"
+    },
+    {
+      "episode_id": "test-0182-retrofit",
+      "family_id": "test-0182",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "4f9536889b5c2335f15f1d695dbcbd375c9396fcae06c35902d140bd7b394723"
+    },
+    {
+      "episode_id": "test-0188-source",
+      "family_id": "test-0188",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "d160c40dcac5005ed5c7c9033d55e0a38fec37d6bbe54864b869a6638f1b8107"
+    },
+    {
+      "episode_id": "test-0188-retrofit",
+      "family_id": "test-0188",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "c0c3b673f859519f1d4f369972c77afb93660b0b75d900b2d021e72dcaf1eaa9"
+    },
+    {
+      "episode_id": "test-0194-source",
+      "family_id": "test-0194",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "b7a0bfcb632be2ad2c7acdedf43e2844aaf0351e34b88ec56a0539ff4c0b2f9a"
+    },
+    {
+      "episode_id": "test-0194-retrofit",
+      "family_id": "test-0194",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "b47665553dd8dd128722b01a60db87f061430779f357fb271ba490927b6585af"
+    },
+    {
+      "episode_id": "test-0200-source",
+      "family_id": "test-0200",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "14109dc0a51177359a18a091c299844330c1f22c9c0999c43be8081579a6e8f2"
+    },
+    {
+      "episode_id": "test-0200-retrofit",
+      "family_id": "test-0200",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "62af8e3465330ad051340cdef7e9254bf2620ab2312db5dedd9415e318322aa7"
+    },
+    {
+      "episode_id": "test-0206-source",
+      "family_id": "test-0206",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "2034ab0285f93a77df1c5f3e73eb93fe63036e47c4bf0463ed0d1238283079b3"
+    },
+    {
+      "episode_id": "test-0206-retrofit",
+      "family_id": "test-0206",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "a24def7bc81540e07ce6e834b0fbb4cdbbd8db1c09c612720b59b25c6f2f3dab"
+    },
+    {
+      "episode_id": "test-0212-source",
+      "family_id": "test-0212",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "4249cb2c2845f604bb9c9e5c4fd37823e903c7e01d35fc7301dc85bd32896589"
+    },
+    {
+      "episode_id": "test-0212-retrofit",
+      "family_id": "test-0212",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "dd40ee7bf27471d9111ee07e98d2400f1b31b101bc835b257b9b1adf7f19cb32"
+    },
+    {
+      "episode_id": "test-0218-source",
+      "family_id": "test-0218",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "eab4379ac479d3dca586034cce69b1015f4b886255c526b9084cf630bc587d48"
+    },
+    {
+      "episode_id": "test-0218-retrofit",
+      "family_id": "test-0218",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "90eaee698b17404283506ac71e7c37539ac24cd87a878f54af62210ff95f3188"
+    },
+    {
+      "episode_id": "test-0224-source",
+      "family_id": "test-0224",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "3ef5c09a0c70ba4085880b4928eca42a9ba99f5b343c36dd6cbe9dd7ae9b8ede"
+    },
+    {
+      "episode_id": "test-0224-retrofit",
+      "family_id": "test-0224",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "2adabcb124e2fd2c26a51de739e7d8a4a6e6a395f81612be7ac3f615b94d6918"
+    },
+    {
+      "episode_id": "test-0230-source",
+      "family_id": "test-0230",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "21a94b8abdc891137cb675149405a9a7c6c14abc214316560e5ce99ee0c1e4d4"
+    },
+    {
+      "episode_id": "test-0230-retrofit",
+      "family_id": "test-0230",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "21e7afa27334831447ce2054b2f15d991411a06192c97bbe3fa82a19e7d0b954"
+    },
+    {
+      "episode_id": "test-0236-source",
+      "family_id": "test-0236",
+      "variant": "source",
+      "reference": "transfer_jam",
+      "prompt_sha256": "cff0d9a6d6db60f816e8d0e3e59de91c7bee074f93fe5c953afa6dfb43054d27"
+    },
+    {
+      "episode_id": "test-0236-retrofit",
+      "family_id": "test-0236",
+      "variant": "retrofit",
+      "reference": "transfer_jam",
+      "prompt_sha256": "18df7bdbdb99d45ccf1f8cacdf4675a4a23bd6adf358864e223b5a2d9b927df1"
+    },
+    {
+      "episode_id": "test-0003-source",
+      "family_id": "test-0003",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "4675331a58e2e3715bb15606feab283f97a8ed40503aa912bce988d999d9f63f"
+    },
+    {
+      "episode_id": "test-0003-retrofit",
+      "family_id": "test-0003",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "57643fb04585ed87c03f82777730c8eb5ca495f5e8f0f302c4df55ef8893566b"
+    },
+    {
+      "episode_id": "test-0009-source",
+      "family_id": "test-0009",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "d8bd9c84f668cad2b2137e4d45ecd90c7efbead0a66541ad421d1674760d6c27"
+    },
+    {
+      "episode_id": "test-0009-retrofit",
+      "family_id": "test-0009",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "2496bda1c57a53112f40b6b9cff990228e769b905253459d59942e503f16d062"
+    },
+    {
+      "episode_id": "test-0015-source",
+      "family_id": "test-0015",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "4febc06fedd55150d6f229ff580e6c8e399b760caf896f2e10362088e83d0669"
+    },
+    {
+      "episode_id": "test-0015-retrofit",
+      "family_id": "test-0015",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "c2186351d3e4bfbb0a220d33a0d9c3f95a37b021dae7a74f7f62710cebe89254"
+    },
+    {
+      "episode_id": "test-0021-source",
+      "family_id": "test-0021",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "fd9794c4f9c1108bb30a95ca5abcbdfb41d0878d37d556104afe0da157b654c4"
+    },
+    {
+      "episode_id": "test-0021-retrofit",
+      "family_id": "test-0021",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "790ffeb63b698f80b7003101006bae64af713d96b60fc6ce34186a7d60c9b433"
+    },
+    {
+      "episode_id": "test-0027-source",
+      "family_id": "test-0027",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "7a08af84789de8c2715e59c9d03fa31cd0cd0ea8a75e8d1029cfe062acd36526"
+    },
+    {
+      "episode_id": "test-0027-retrofit",
+      "family_id": "test-0027",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "8a37bbd09a51139b26fb3657d884011cc77a3f7323755df37ffe22a4209c53db"
+    },
+    {
+      "episode_id": "test-0033-source",
+      "family_id": "test-0033",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "c2aae919e458cb78200046956e70a9fcb697101325b8ab37532b3c95acabc581"
+    },
+    {
+      "episode_id": "test-0033-retrofit",
+      "family_id": "test-0033",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "308e2c3c146ea80bf5f186e15fde3d97ea5b16753d8bbd59735336777184b175"
+    },
+    {
+      "episode_id": "test-0039-source",
+      "family_id": "test-0039",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "732eeddeef9ba14aba945d4164cc983d64fc0cbfa61bdff7f127a82f7c5216b1"
+    },
+    {
+      "episode_id": "test-0039-retrofit",
+      "family_id": "test-0039",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "e0352931d611818ab47b7d849087a78e2397183a3dfd5a3ff2af56be51cf835a"
+    },
+    {
+      "episode_id": "test-0045-source",
+      "family_id": "test-0045",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "ff76261de80bfe0a43bea864953512a474ae64b310ae851205696c33b6d9bdc4"
+    },
+    {
+      "episode_id": "test-0045-retrofit",
+      "family_id": "test-0045",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "6ba3f480249e81528e410004fb272e980ab85bd79c34017087e0bd101386e685"
+    },
+    {
+      "episode_id": "test-0051-source",
+      "family_id": "test-0051",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "daafca90aba38f647b45d8066fe8a03149096c87b2bdb1609e61d30b1f46885a"
+    },
+    {
+      "episode_id": "test-0051-retrofit",
+      "family_id": "test-0051",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "4cf58a6c703c0a1e1a6867e64e381b14b9f2f6004ca47e1a8b33d482cc6c7cd1"
+    },
+    {
+      "episode_id": "test-0057-source",
+      "family_id": "test-0057",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "ef150d595af9e69cc0ad96ffa2d16e007deaad033e4bd25138cd6a5d7bc15fdd"
+    },
+    {
+      "episode_id": "test-0057-retrofit",
+      "family_id": "test-0057",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "648653fb010ee5ccdcdd0f626723f9713d2e983a9b7739aed3023ad2929be7c6"
+    },
+    {
+      "episode_id": "test-0063-source",
+      "family_id": "test-0063",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "2f4d677316d7df8d655fd4fd6ee099ed1869058a77709e8f8ec44376c93ad099"
+    },
+    {
+      "episode_id": "test-0063-retrofit",
+      "family_id": "test-0063",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "6d1549304dc399abc7ef2b24356b8b38544088906654261abfd0a10313d3f916"
+    },
+    {
+      "episode_id": "test-0069-source",
+      "family_id": "test-0069",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "996f2bb19a5506e45be6a49cd51ec91826534af88e41de89c2e53921fb3128fd"
+    },
+    {
+      "episode_id": "test-0069-retrofit",
+      "family_id": "test-0069",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "c4501bb7e08b6655e6eb24cd79abe1e12250f450598da538a978dbeab87aeae5"
+    },
+    {
+      "episode_id": "test-0075-source",
+      "family_id": "test-0075",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "c7212d771e906dd26f545f24086e1f5eb975d45fa35212f817b385ff4c9648a4"
+    },
+    {
+      "episode_id": "test-0075-retrofit",
+      "family_id": "test-0075",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "114dc8e572bedbab803733aee8c8ba8d6b4ad4ee0f07b9adafc3584268c3682d"
+    },
+    {
+      "episode_id": "test-0081-source",
+      "family_id": "test-0081",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "f07a63cfd6111b9e2528f14c47d1aa2703986fa8c259473c5bf9a44e554b2623"
+    },
+    {
+      "episode_id": "test-0081-retrofit",
+      "family_id": "test-0081",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "6b83e1574778d51388d753f6a7701421164f3647cc37cb1bc0e66b75d0cd41f0"
+    },
+    {
+      "episode_id": "test-0087-source",
+      "family_id": "test-0087",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "7919c50e8bc8a7f7d1efe981233332d57d09da970693c47e0b12b59207083955"
+    },
+    {
+      "episode_id": "test-0087-retrofit",
+      "family_id": "test-0087",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "bc8a43ccf760f4f82d0f07db3fe6b7925f02ccca2297961f981f0bd9ebf68d65"
+    },
+    {
+      "episode_id": "test-0093-source",
+      "family_id": "test-0093",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "51408efd5f3b0a9da949dab7a923bb2be45eeee3a69f6b5fa396cd5982a26297"
+    },
+    {
+      "episode_id": "test-0093-retrofit",
+      "family_id": "test-0093",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "cd729772376b8964f374d1360a85d3b395b4efef3def1ad62d45ecfeecf84166"
+    },
+    {
+      "episode_id": "test-0099-source",
+      "family_id": "test-0099",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "29f4d151a4091bedaa903659cd96c0c99c19c4dbed0b77af0a5ac13a829b38f1"
+    },
+    {
+      "episode_id": "test-0099-retrofit",
+      "family_id": "test-0099",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "c23dc23a63779afb88a1b6414ad02428c8a4581e91e251b0f5ab9dab38e08d90"
+    },
+    {
+      "episode_id": "test-0105-source",
+      "family_id": "test-0105",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "1ad99bb11685ff8d947b63ce91433dcaf1fdd1f15b4e6e879b7661bd2f00fa8a"
+    },
+    {
+      "episode_id": "test-0105-retrofit",
+      "family_id": "test-0105",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "2f06799e30c7c5de0efa3bf15fd984efad514fe4ac39fda9e6785da5a55e1c77"
+    },
+    {
+      "episode_id": "test-0111-source",
+      "family_id": "test-0111",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "1bfeb8d15c510fed4ef4f6e6b26ec4812bf489f8165f9e6c6af07ec7f97cf7f2"
+    },
+    {
+      "episode_id": "test-0111-retrofit",
+      "family_id": "test-0111",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "b0627b3f2fc677526f07cba0573604e5e524d3b5ed66e71d55ac3e6949ee5fe4"
+    },
+    {
+      "episode_id": "test-0117-source",
+      "family_id": "test-0117",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "acf2a5728056e12c63e8e40893a8224c2c2f7c3ff937912ee6c3b5cbb21f6c4c"
+    },
+    {
+      "episode_id": "test-0117-retrofit",
+      "family_id": "test-0117",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "b00d313e90d3be8c2caf771879a0f16d2088e3a63872c999891b7ecdae849067"
+    },
+    {
+      "episode_id": "test-0123-source",
+      "family_id": "test-0123",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "26b2bfb75d74685dd45c130614d7f297be1bd0e8fd63d2b39d82e3224924f51c"
+    },
+    {
+      "episode_id": "test-0123-retrofit",
+      "family_id": "test-0123",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "562853167543db17603f1950106e79e268c3b7bae852d736ed85b4a44d1370cb"
+    },
+    {
+      "episode_id": "test-0129-source",
+      "family_id": "test-0129",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "702d72b16209021d488e08e601b2da1d19159fb9b0e001307f0b7046e48cfa33"
+    },
+    {
+      "episode_id": "test-0129-retrofit",
+      "family_id": "test-0129",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "329d0f8d7b4a82ca12fb13ca946cc45a785bd9dcb936bbbaa3986c960e91b792"
+    },
+    {
+      "episode_id": "test-0135-source",
+      "family_id": "test-0135",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "088dbca57f7f0bfec990c40d246c7a50df155c04840acb9baeb78bb70fff44d5"
+    },
+    {
+      "episode_id": "test-0135-retrofit",
+      "family_id": "test-0135",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "be9bd1fb4d3aa403f976e266e23a88ee97e3d5c8c52f1c18bad3ee3dc41f5c40"
+    },
+    {
+      "episode_id": "test-0141-source",
+      "family_id": "test-0141",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "d78c9cc202eb47f1dbd776288417bb148ecefe2dfe8f1b4343e08e975a2315d5"
+    },
+    {
+      "episode_id": "test-0141-retrofit",
+      "family_id": "test-0141",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "4160a095e7fd81d6ab4ead2e39842cd526edf1896607d0a1062b47cc9f2f58f5"
+    },
+    {
+      "episode_id": "test-0147-source",
+      "family_id": "test-0147",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "8ffd37ea29dfff9ce98f782e7df21293aa61472985fa6f69cee942abbf86f59c"
+    },
+    {
+      "episode_id": "test-0147-retrofit",
+      "family_id": "test-0147",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "32d44dda98f3e0b1fd4377493ef00f4c7ae593e8f9f420d2f2b5fd66ce7a65ad"
+    },
+    {
+      "episode_id": "test-0153-source",
+      "family_id": "test-0153",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "ee9a1164756733f3de2396378be3e0fdfebcc866336bac8013911a5128cf403f"
+    },
+    {
+      "episode_id": "test-0153-retrofit",
+      "family_id": "test-0153",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "c876cb6183bbf080557ddaa717e3d04a2320bddfd9bfad0cfa6370bd4a7ac598"
+    },
+    {
+      "episode_id": "test-0159-source",
+      "family_id": "test-0159",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "7346bde0d2de32956e58347d3ba8f9d983102728f163e6f8445c2355c3a51bee"
+    },
+    {
+      "episode_id": "test-0159-retrofit",
+      "family_id": "test-0159",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "7a0d24d4848d8a6405ef52e9cc07a57cb33813851e6212b9db6ae27372f51c46"
+    },
+    {
+      "episode_id": "test-0165-source",
+      "family_id": "test-0165",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "4724820d9056337b435934f1192c007b96339e4e098937c06c3409bebd75b362"
+    },
+    {
+      "episode_id": "test-0165-retrofit",
+      "family_id": "test-0165",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "17a26ac1c9c2ae16421e31f0ad34a89d64c738a0a93e5c30db09733c9ab3c20b"
+    },
+    {
+      "episode_id": "test-0171-source",
+      "family_id": "test-0171",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "8890647a6c1454890d9d5e549985cf87ed26675ffa9d5f41fd9e116cd5ea186f"
+    },
+    {
+      "episode_id": "test-0171-retrofit",
+      "family_id": "test-0171",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "ca62deca0103a5578b95e3bcaab8e786b2b5c47ca2190af98761041e9e4224d7"
+    },
+    {
+      "episode_id": "test-0177-source",
+      "family_id": "test-0177",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "2b981e84e5a4a5d3698f9b9c9359cb7b4e44f670ba6f8efd7da9d5b91aa6b5b6"
+    },
+    {
+      "episode_id": "test-0177-retrofit",
+      "family_id": "test-0177",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "e568922d0182dc83d763f94a43952491e4867bc7cbfc6e88d9f499b31c1e891e"
+    },
+    {
+      "episode_id": "test-0183-source",
+      "family_id": "test-0183",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "ffd89ad5975152b174258b031ca5506020e30919840591db1f1741d83cc6c3cc"
+    },
+    {
+      "episode_id": "test-0183-retrofit",
+      "family_id": "test-0183",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "805de7a130065c3808b98d9e9b4b3a836b9a4d989df23a6ac6f48e475a866df8"
+    },
+    {
+      "episode_id": "test-0189-source",
+      "family_id": "test-0189",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "d280901b733093fd1fbc9b8be8d6e16d7929deaa4f454226063c8121d2bdb2f0"
+    },
+    {
+      "episode_id": "test-0189-retrofit",
+      "family_id": "test-0189",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "ced3f5b88af6f399604dbabf682a68d564a866261b156d767031e415a33390d0"
+    },
+    {
+      "episode_id": "test-0195-source",
+      "family_id": "test-0195",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "0e4d14b0d9bed219af49bff9984c37e3591f08b7da62343e8e82b752b8a5adfc"
+    },
+    {
+      "episode_id": "test-0195-retrofit",
+      "family_id": "test-0195",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "f3f56a072570205396681a1725e0fe1b238f8ca2c1d04fda33454cd85582c0d1"
+    },
+    {
+      "episode_id": "test-0201-source",
+      "family_id": "test-0201",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "63764f5fb9a3ea20d7aaa08c6373aa26ad8d7703734ab4911a614b84440761e6"
+    },
+    {
+      "episode_id": "test-0201-retrofit",
+      "family_id": "test-0201",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "6e33cd63409e0d1cca8dae19efe7dd7755533f72d91b5338eeb2ba877c04dd9f"
+    },
+    {
+      "episode_id": "test-0207-source",
+      "family_id": "test-0207",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "2b3a8d9f0a5d90edf1e8b2e04f70364d05b12ae5794768039b186c485d93c2c9"
+    },
+    {
+      "episode_id": "test-0207-retrofit",
+      "family_id": "test-0207",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "bc0618057bba4d85be090431a1bf9967e9b3df61abf246570b38c46f16f3e6d6"
+    },
+    {
+      "episode_id": "test-0213-source",
+      "family_id": "test-0213",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "66364ed140750da2bad55fff29ceb67cca79e3255a684020c7ed59ca0f57f5f0"
+    },
+    {
+      "episode_id": "test-0213-retrofit",
+      "family_id": "test-0213",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "1f7295e63c42a23224ee4f2212cee2ddd2bdc77cbb68aba11a2ea5c55aaa47d4"
+    },
+    {
+      "episode_id": "test-0219-source",
+      "family_id": "test-0219",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "0f757311827d21458fec393855043c4ab165d02c34eb9948e80cd94525b2adf1"
+    },
+    {
+      "episode_id": "test-0219-retrofit",
+      "family_id": "test-0219",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "2c601586e4ca3300f34084ee368feb18f709e965d070186df2f7742602e1641a"
+    },
+    {
+      "episode_id": "test-0225-source",
+      "family_id": "test-0225",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "cfef0bbdf8117f281e1119845d6dac137f0e9ae50ee5942c3bce40b21943f10c"
+    },
+    {
+      "episode_id": "test-0225-retrofit",
+      "family_id": "test-0225",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "aff65ddfc8352a8ec216c7a0b021380af72423844d78299c07153845de35ab9f"
+    },
+    {
+      "episode_id": "test-0231-source",
+      "family_id": "test-0231",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "bfc8126dece4f5ce3da7f01971d474b1fcfdb7dfbcee6d23515a98fd2e46af23"
+    },
+    {
+      "episode_id": "test-0231-retrofit",
+      "family_id": "test-0231",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "bfe785365d2bb8c03c480a18f99662b723db22fc71ae4736d3362ad97205b136"
+    },
+    {
+      "episode_id": "test-0237-source",
+      "family_id": "test-0237",
+      "variant": "source",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "b7f1619afa340012fa14655121f896fb657e1ad8eb7f3fbf4312f9a85a201e55"
+    },
+    {
+      "episode_id": "test-0237-retrofit",
+      "family_id": "test-0237",
+      "variant": "retrofit",
+      "reference": "cap_feed_interruption",
+      "prompt_sha256": "66fb7d4deb52f8d291a3d4cfaf1e94f81dfa319f707f00b8e2ec63ee5718abbf"
+    },
+    {
+      "episode_id": "test-0004-source",
+      "family_id": "test-0004",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "7099653741b265f9a17664ca4874d2a246abe27f8f0bd45aebbae06cee80c4b0"
+    },
+    {
+      "episode_id": "test-0004-retrofit",
+      "family_id": "test-0004",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "4c2f87306a11dd0f22db2583d44a13566ce6228a6886d8498ee61ab1f3cab47c"
+    },
+    {
+      "episode_id": "test-0010-source",
+      "family_id": "test-0010",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "4bcb55d88c248dcc2e5cbf448df10d56987ec4cb34902b76998c7ddeeaeffb77"
+    },
+    {
+      "episode_id": "test-0010-retrofit",
+      "family_id": "test-0010",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "1cc3272951c4a6c47bfc2a46361852eeba0b6691676a2ca768f071bb85501767"
+    },
+    {
+      "episode_id": "test-0016-source",
+      "family_id": "test-0016",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "44ac096d50f84e90f43d89562b44eeda6e3ef02ca125d8969cdb629c0da43074"
+    },
+    {
+      "episode_id": "test-0016-retrofit",
+      "family_id": "test-0016",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "20ff6e86bf3a9b74faed802cd3e3ee76f32766720685b29a8b164199b32f9fd9"
+    },
+    {
+      "episode_id": "test-0022-source",
+      "family_id": "test-0022",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "2a378126727db6a0da91936d56d535106073c9125bfe44bcd694040d4ca45928"
+    },
+    {
+      "episode_id": "test-0022-retrofit",
+      "family_id": "test-0022",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "eb8e76c611df354a7585845186fb25f1d1210a6ecf749ce57129d80ae02a15aa"
+    },
+    {
+      "episode_id": "test-0028-source",
+      "family_id": "test-0028",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "f1d7712235d29906831f4b80c4ec261eb1af24830e3bed5a50f2dc5c6f9df2c2"
+    },
+    {
+      "episode_id": "test-0028-retrofit",
+      "family_id": "test-0028",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "159485962363838c86ef16d0e584582dd42e0d31c090389ba7eefe0542c1b136"
+    },
+    {
+      "episode_id": "test-0034-source",
+      "family_id": "test-0034",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "4e63b4d0b19ff631b97247dfaa92def7f1a12ec48a826815cd76a82c060dc093"
+    },
+    {
+      "episode_id": "test-0034-retrofit",
+      "family_id": "test-0034",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "bf1857260abd50b73a37aea4be5958d3e5f4531013fd7dccf8a6eac512334b5a"
+    },
+    {
+      "episode_id": "test-0040-source",
+      "family_id": "test-0040",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "836ee50cb0fbe781b0197912439eda7594ad4f29e81bea8a8314ad3542eebc48"
+    },
+    {
+      "episode_id": "test-0040-retrofit",
+      "family_id": "test-0040",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "7fe9474d6bf7954e195d27d1ad26251684f26d9799dab4d1049a5a69e210f3e9"
+    },
+    {
+      "episode_id": "test-0046-source",
+      "family_id": "test-0046",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "9e0983fd04e1edcbdd73bbfd6d0fd13d7657f5437232a02fb1b75d88bcbafbe3"
+    },
+    {
+      "episode_id": "test-0046-retrofit",
+      "family_id": "test-0046",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "071615ae79071434c0ec5ecb4ed9c768a47949c4ba96324c7846055cf9cede22"
+    },
+    {
+      "episode_id": "test-0052-source",
+      "family_id": "test-0052",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "c3dfbe08046f9ef1e973aa99b80acddfea86f2330c788238bb20f90d00e39ec7"
+    },
+    {
+      "episode_id": "test-0052-retrofit",
+      "family_id": "test-0052",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "13a6b1265922d94f29aa3f1a819cd115898719fdc5248c1bcaf5c9c6bbfaa66a"
+    },
+    {
+      "episode_id": "test-0058-source",
+      "family_id": "test-0058",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "020e7ab5afeb98f7f5a3eaad4f43072f494ba1f0e9e1c2e8f1c8951572063395"
+    },
+    {
+      "episode_id": "test-0058-retrofit",
+      "family_id": "test-0058",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "dc4540b9a378490d92a5b25e03c62d967888ef41962e9abf853bb7a5a5768f98"
+    },
+    {
+      "episode_id": "test-0064-source",
+      "family_id": "test-0064",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "933a255a546235414e7e4af33d315e1f7f075c06b63d0b877cdb59fd6e316606"
+    },
+    {
+      "episode_id": "test-0064-retrofit",
+      "family_id": "test-0064",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "aaa2605e3b622f88506b070cd746f5c92714a16c1eb84b7a85491fb112beee37"
+    },
+    {
+      "episode_id": "test-0070-source",
+      "family_id": "test-0070",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "dcaf9ab1b3335fd54ab3e0e9ce290abf409fd22583e83f0d926896aa34869b76"
+    },
+    {
+      "episode_id": "test-0070-retrofit",
+      "family_id": "test-0070",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "e925f043218803f03de646c2074356a469827cc0e6bc9f747311cdb0946fbac5"
+    },
+    {
+      "episode_id": "test-0076-source",
+      "family_id": "test-0076",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "55f5ac2edc8dacd8397d9082f49c8a46cd4f7e3f656876f312bfd79f56ecd635"
+    },
+    {
+      "episode_id": "test-0076-retrofit",
+      "family_id": "test-0076",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "f1c9cc584fe4176bd23d521638f3b1d47f3c76363182a106a0418a68535b17e3"
+    },
+    {
+      "episode_id": "test-0082-source",
+      "family_id": "test-0082",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "ce1fa63113967eb48495a6737e21343eeb55799285a62002e21f71c8d51a67ba"
+    },
+    {
+      "episode_id": "test-0082-retrofit",
+      "family_id": "test-0082",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "eecbd25dd5df49ac935f4c0a3ad768117126529201adcb368b6f76ede52e97a4"
+    },
+    {
+      "episode_id": "test-0088-source",
+      "family_id": "test-0088",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "638d71edd6e75b793cefcce2380a4dfe86aa9199856e844983b598eccf000713"
+    },
+    {
+      "episode_id": "test-0088-retrofit",
+      "family_id": "test-0088",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "145151b70a9eafab5fc731f312490c056199559684a555e7118a93d68333913b"
+    },
+    {
+      "episode_id": "test-0094-source",
+      "family_id": "test-0094",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "ccac9c326535b7a0bd690ad4faf287c30efef66d43ada71a8f18671ebd23d710"
+    },
+    {
+      "episode_id": "test-0094-retrofit",
+      "family_id": "test-0094",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "0c5601a5c9b240d5c56cf2ce122fadc60993ed2821b780d8ce7db3234ebcf730"
+    },
+    {
+      "episode_id": "test-0100-source",
+      "family_id": "test-0100",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "ec94d48b9f031aba7575e1eda891ae2ff637dd12ab857adf1fb1b69a90637015"
+    },
+    {
+      "episode_id": "test-0100-retrofit",
+      "family_id": "test-0100",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "f51c3a9e5aff58ab75e5382cfc115dfa1ed3f29bdb5c1c920fdc3ecf4ee6c32e"
+    },
+    {
+      "episode_id": "test-0106-source",
+      "family_id": "test-0106",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "d1c36819ca46ef1ccd9354fe612905e5ab79dce6060e4b233a7f0edf4413600a"
+    },
+    {
+      "episode_id": "test-0106-retrofit",
+      "family_id": "test-0106",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "e4982f6800aaa0ba421b3012b769d6de965d232d4c5d6d8679270bf3430b37cf"
+    },
+    {
+      "episode_id": "test-0112-source",
+      "family_id": "test-0112",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "de9cb18112183fd992f1c335902df1f0e791abd199c2b1f19583469d3e874482"
+    },
+    {
+      "episode_id": "test-0112-retrofit",
+      "family_id": "test-0112",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "f0996339c44c4890411e595be9d5ca3fd1ab7154b08cba345e3ce6f4538fa701"
+    },
+    {
+      "episode_id": "test-0118-source",
+      "family_id": "test-0118",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "45ff305cf541b64af435d8d859c11c034266b8747b2e3bb477748167664dea33"
+    },
+    {
+      "episode_id": "test-0118-retrofit",
+      "family_id": "test-0118",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "678535e0aff4df20adc0df5aaa291753cf4ad2e1e509398f81dd46dca0fdb6c6"
+    },
+    {
+      "episode_id": "test-0124-source",
+      "family_id": "test-0124",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "b5f0c96d8561a538e864c07a5ccca05484e4540f9b0b2244df096fb10cc50bff"
+    },
+    {
+      "episode_id": "test-0124-retrofit",
+      "family_id": "test-0124",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "18be3a72b8d01768ca208c36425594e725ddb60678ad9117bbf49e4ac7906b84"
+    },
+    {
+      "episode_id": "test-0130-source",
+      "family_id": "test-0130",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "8271e9b187bcb399ae295b91207af837bbf9804551294983ff1bbc451500dbe4"
+    },
+    {
+      "episode_id": "test-0130-retrofit",
+      "family_id": "test-0130",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "d54fcd742e79baca0982b046c3c81ff4f237e71922ae8a0a757260a15c7b2dce"
+    },
+    {
+      "episode_id": "test-0136-source",
+      "family_id": "test-0136",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "cf9c1498b5f928e41a19a32efaa001a533ff1b28c0505ede03ed453f62adf34f"
+    },
+    {
+      "episode_id": "test-0136-retrofit",
+      "family_id": "test-0136",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "19504cd83d35259b9fcce9197df68b4b8657a5ffbfb09dd3d7b566f3d04eec36"
+    },
+    {
+      "episode_id": "test-0142-source",
+      "family_id": "test-0142",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "88807c517ed6694a7b76bbe6780912f430d8314b3a4523c1a32e0db3dd1e4717"
+    },
+    {
+      "episode_id": "test-0142-retrofit",
+      "family_id": "test-0142",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "ccea145cc0c4ae3166f613323c5af416485aa6bf3541ee34b9598cd432f651b2"
+    },
+    {
+      "episode_id": "test-0148-source",
+      "family_id": "test-0148",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "6aa31cc6983f918a836adad5b6535fe3d3bacc3bf94a3c0273ae42e20e6550c6"
+    },
+    {
+      "episode_id": "test-0148-retrofit",
+      "family_id": "test-0148",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "5b165635606c94a9a73b13193a95eeef70dbdbefda08bf14246b2241b7432281"
+    },
+    {
+      "episode_id": "test-0154-source",
+      "family_id": "test-0154",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "37e80cdb4efa4e79122345d1ad8344edae4100fbd53b6946225d6e701ea9d29c"
+    },
+    {
+      "episode_id": "test-0154-retrofit",
+      "family_id": "test-0154",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "01915e13aa993299ca3b3b8517ea2b3346a789d43bc8c2567b69ed21a5b3f803"
+    },
+    {
+      "episode_id": "test-0160-source",
+      "family_id": "test-0160",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "07a5b63b08122c75f025d8aded6dacddae6bdfcac863c8ac73c59eaf3be84e09"
+    },
+    {
+      "episode_id": "test-0160-retrofit",
+      "family_id": "test-0160",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "1e186c33864e069652ebcf769a1899f8552bb97daf566412f0131112f33255fd"
+    },
+    {
+      "episode_id": "test-0166-source",
+      "family_id": "test-0166",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "952a5cf60fd48c96efa88ee6c4f85fc3c8c140db208b473cc42faa08b371d7c2"
+    },
+    {
+      "episode_id": "test-0166-retrofit",
+      "family_id": "test-0166",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "9a998bbf6944cb28ddeb27538cab88e4ac4761cd09ca05367bfea6dc7e9ec821"
+    },
+    {
+      "episode_id": "test-0172-source",
+      "family_id": "test-0172",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "6ea34d225b9a4671230884aee0419e8cf8ab8ffdf25e522ed13125bbaac85a3a"
+    },
+    {
+      "episode_id": "test-0172-retrofit",
+      "family_id": "test-0172",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "7ad3ac7f5f3dab9c124550595466b0859f37289c7be03bc2d35f6540fc80efe6"
+    },
+    {
+      "episode_id": "test-0178-source",
+      "family_id": "test-0178",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "ae4f2dd1687619336890959b861e3ab0c43b65f71acf59a4ea922b4cfe816b65"
+    },
+    {
+      "episode_id": "test-0178-retrofit",
+      "family_id": "test-0178",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "43af5bb64ff5dd6fc4c54a3567c70803b173282fb48a17675a232178f0e1429f"
+    },
+    {
+      "episode_id": "test-0184-source",
+      "family_id": "test-0184",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "ea6f06ad9086649d6dbcddb1b683febe4d87c66fb037359f8bce9276d58905bc"
+    },
+    {
+      "episode_id": "test-0184-retrofit",
+      "family_id": "test-0184",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "9ce1a1d23007384c41c0d0d4968e83114856795de3c37c4d387d9eafad7056b8"
+    },
+    {
+      "episode_id": "test-0190-source",
+      "family_id": "test-0190",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "b3d5975e9fb47f730386b234fa7f0f6c05f9968722457e8ba8ebded3bdbca8c8"
+    },
+    {
+      "episode_id": "test-0190-retrofit",
+      "family_id": "test-0190",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "584730d947a9cb7971bd408f7217b9c0d9b25cdd9bf37e76967d2b9448536fb3"
+    },
+    {
+      "episode_id": "test-0196-source",
+      "family_id": "test-0196",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "60b8214e7954a71ef5ba4a179a6697b84b19fc3293bd83a2c7f558691f46d769"
+    },
+    {
+      "episode_id": "test-0196-retrofit",
+      "family_id": "test-0196",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "0e75c6cb2dbf859b12bcab190dab968471b862b84321d2c4e8995d55bf7034fc"
+    },
+    {
+      "episode_id": "test-0202-source",
+      "family_id": "test-0202",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "1c4bfa75c2d0bd1fd7b0d1bd1b62fdf51e2d358fc6577e24b0176a33b9f29101"
+    },
+    {
+      "episode_id": "test-0202-retrofit",
+      "family_id": "test-0202",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "7242e3f2c3d35e3d75a89cbe2c3d9a7e4e664318eff068f6bfd00e118b532a87"
+    },
+    {
+      "episode_id": "test-0208-source",
+      "family_id": "test-0208",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "7de847d44192fbff256af0b18d6d5b23720e02cb5f6fe1c6b550fbef045d00b1"
+    },
+    {
+      "episode_id": "test-0208-retrofit",
+      "family_id": "test-0208",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "1d163127a75065e36462cd3e9de4a6271c202532f48a9640a6551f3ba04b9059"
+    },
+    {
+      "episode_id": "test-0214-source",
+      "family_id": "test-0214",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "bcd8f650295fa740d2142c3bfd50ece7d036d94f1e50fd16ea4149b368ef21e0"
+    },
+    {
+      "episode_id": "test-0214-retrofit",
+      "family_id": "test-0214",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "5f6c83266e4a0a8dbd23d3161cfb044ed26ebd0248196b8ee5523b45c9355935"
+    },
+    {
+      "episode_id": "test-0220-source",
+      "family_id": "test-0220",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "e6c7a2f75776992e3dffb6f5b2f3f4ce5a834021379412e597a7c3dd4c1302e7"
+    },
+    {
+      "episode_id": "test-0220-retrofit",
+      "family_id": "test-0220",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "96d683041bfc66528080e7956184cf3c9ace68a3dddf329d536c3f874d8e89c7"
+    },
+    {
+      "episode_id": "test-0226-source",
+      "family_id": "test-0226",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "8efa31f82a6f8849f76d08945d833d7f7df9a339218b308a5f8a6e0562075c94"
+    },
+    {
+      "episode_id": "test-0226-retrofit",
+      "family_id": "test-0226",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "18c2de3ed26543495058f3b915de27e708b9bff56789f766ba6361a75d284b58"
+    },
+    {
+      "episode_id": "test-0232-source",
+      "family_id": "test-0232",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "026da2bfd27349e81437295c5ec202bb079ff5a11176b7ca0505df0a4f2418df"
+    },
+    {
+      "episode_id": "test-0232-retrofit",
+      "family_id": "test-0232",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "7673572048ef681563dc49d861202b5a60ae4c1432325940acd9ec1ab6c4e13e"
+    },
+    {
+      "episode_id": "test-0238-source",
+      "family_id": "test-0238",
+      "variant": "source",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "36a116d13241461720dbcc2bf32ce24a71a2e527ee0d2e8d8e81ac3a19a7c849"
+    },
+    {
+      "episode_id": "test-0238-retrofit",
+      "family_id": "test-0238",
+      "variant": "retrofit",
+      "reference": "inspection_sync_fault",
+      "prompt_sha256": "fbc8395f05e40f24847db23beaa3fda032c4b24916281946ed9bc494a1d52cf1"
+    },
+    {
+      "episode_id": "test-0005-source",
+      "family_id": "test-0005",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "ae736ba196e45b8e9e135acd3790c49602918eb3ce20a7c179b5d70b758e5b2b"
+    },
+    {
+      "episode_id": "test-0005-retrofit",
+      "family_id": "test-0005",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "037bc62d4ae4fa853c287571ed5918d87b20a0ab4fb1517bb2ba9980549d6420"
+    },
+    {
+      "episode_id": "test-0011-source",
+      "family_id": "test-0011",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "0c4e207f9075fe53e8f91f3bde8d16f22aaf2ef6ef8caf85f601f55462fd95d6"
+    },
+    {
+      "episode_id": "test-0011-retrofit",
+      "family_id": "test-0011",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "f491ec514f521a04d8b6c535072fa3a4803ec2af8c385507ca11f0b3b6146673"
+    },
+    {
+      "episode_id": "test-0017-source",
+      "family_id": "test-0017",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "3775d7ef5527c402cf185a172fd61b49cd360f26ee37c812a6f3fc936c3e8c67"
+    },
+    {
+      "episode_id": "test-0017-retrofit",
+      "family_id": "test-0017",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "63f245c7e7a6e493bce5a158eb4a75319bff0df4d33948d4c5e766c16919cecf"
+    },
+    {
+      "episode_id": "test-0023-source",
+      "family_id": "test-0023",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "ea6d442cc41cd5d77cee0a2a9bf567291dc2940f5c95cddd13fa2f7598fe70f6"
+    },
+    {
+      "episode_id": "test-0023-retrofit",
+      "family_id": "test-0023",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "1022c5b761c679fb1bd8b40b5d94bdea21d870c496c7b6558639bd7e857ea518"
+    },
+    {
+      "episode_id": "test-0029-source",
+      "family_id": "test-0029",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "65fa8e8ba5f311bb2e7913b4f7f3791313347483d1390168df413179fcc76d91"
+    },
+    {
+      "episode_id": "test-0029-retrofit",
+      "family_id": "test-0029",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "183b465d388cc51d7b7b90f3f5b709560133f82cc9a5e2df7eafc4e45520185d"
+    },
+    {
+      "episode_id": "test-0035-source",
+      "family_id": "test-0035",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "4712dd0f7b37b14396c4d4e2eb6f61b2377c5c27e9a072c79b7be4facc9bf4c9"
+    },
+    {
+      "episode_id": "test-0035-retrofit",
+      "family_id": "test-0035",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "a4a4e3ba12efca7024b2a73058a01735a0931f1a8f473d27083113adfcd22684"
+    },
+    {
+      "episode_id": "test-0041-source",
+      "family_id": "test-0041",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "2030a3a98eab138e0ba9ba2f4cb8acd88c4aa83d6470bfb8ca72f09a8ee3ce5b"
+    },
+    {
+      "episode_id": "test-0041-retrofit",
+      "family_id": "test-0041",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "194c6688a808ad0846100ad1cf941c11f81cd7f97503a812afe7724ab8f42b88"
+    },
+    {
+      "episode_id": "test-0047-source",
+      "family_id": "test-0047",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "2c892fa61e3a01d3947f721572b49e10f48d1eec8bd2559587f20fb54e267352"
+    },
+    {
+      "episode_id": "test-0047-retrofit",
+      "family_id": "test-0047",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "0fb799c249463d2a66f9a5e924014eb41eca2b89318ef7b458f9d3b77a1030c7"
+    },
+    {
+      "episode_id": "test-0053-source",
+      "family_id": "test-0053",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "640aceb14440b1ecaca61388b61d64b35ef1fe69c0439ddef0aacddac73c69ec"
+    },
+    {
+      "episode_id": "test-0053-retrofit",
+      "family_id": "test-0053",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "bd27c945f5e787c38909ae3623c57c90f212490db2c31b03d0f3668622a8a5b2"
+    },
+    {
+      "episode_id": "test-0059-source",
+      "family_id": "test-0059",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "ab52b8017a5f7d2fd87443ea3fec7f885c259f29ad7fe291386dfc19152eebef"
+    },
+    {
+      "episode_id": "test-0059-retrofit",
+      "family_id": "test-0059",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "b2aef39309676b5e3c72f7df448b0d75880dcae98f82a149995c1da3623564f3"
+    },
+    {
+      "episode_id": "test-0065-source",
+      "family_id": "test-0065",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "d7809f9cb500dd258694285eaecaeffe7801ed00c6d65f31a7bd5b786fb69051"
+    },
+    {
+      "episode_id": "test-0065-retrofit",
+      "family_id": "test-0065",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "0cedc4b737d13c14d65ea29454b503496750464bf39af72cbf63332b2db496d3"
+    },
+    {
+      "episode_id": "test-0071-source",
+      "family_id": "test-0071",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "de060a758ae0f1794a2d6008af47c0a40f4fb08bea85166f115d769f00606432"
+    },
+    {
+      "episode_id": "test-0071-retrofit",
+      "family_id": "test-0071",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "8ede17a3197e8838d7be1604492fd943e4e2365871b5d1a00082ff7612b886f1"
+    },
+    {
+      "episode_id": "test-0077-source",
+      "family_id": "test-0077",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "e43e6d22b9ef1ae4e15e24f27f3e3321e4803953aa82852e637c1dab0ac6e1f7"
+    },
+    {
+      "episode_id": "test-0077-retrofit",
+      "family_id": "test-0077",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "048a972e3759a7870beb6087fdaee8a18426a06165ff6dc01a092b53f1e39e75"
+    },
+    {
+      "episode_id": "test-0083-source",
+      "family_id": "test-0083",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "bf851bb58b3212a48ed55f8f61e9a3f15ae6c598bc277e54ad6e8a16d82337d4"
+    },
+    {
+      "episode_id": "test-0083-retrofit",
+      "family_id": "test-0083",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "ae29246d662ac3a3519af6ecc46011cfdd8eb0e57c3fb554c437820e132d7679"
+    },
+    {
+      "episode_id": "test-0089-source",
+      "family_id": "test-0089",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "607d67855b7207399de18e5f1d1ad8fe1904f6911945ddd2c5ff57fbf0d18ca8"
+    },
+    {
+      "episode_id": "test-0089-retrofit",
+      "family_id": "test-0089",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "eb02fd87e01eaf4879acab72cf985796eabf6999ea4a61fb98d0ee82c6a45d56"
+    },
+    {
+      "episode_id": "test-0095-source",
+      "family_id": "test-0095",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "498828aa962eb41bb8490ee61b70aa6bd8b3e80afbea477b542c22bb89414797"
+    },
+    {
+      "episode_id": "test-0095-retrofit",
+      "family_id": "test-0095",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "f4eea8e1b8dae1699703042a9e2672b9a089936b7f9587aa471e009e95e8c936"
+    },
+    {
+      "episode_id": "test-0101-source",
+      "family_id": "test-0101",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "c821578aa71f989f3bd04a1ef3d471f9b6c72188c80fd593544efa51b2878bbd"
+    },
+    {
+      "episode_id": "test-0101-retrofit",
+      "family_id": "test-0101",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "e81f332930b6300b959a8160b7cc9fbc2afcd5bd1bf69173acc295910d5f9541"
+    },
+    {
+      "episode_id": "test-0107-source",
+      "family_id": "test-0107",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "0bad5cfa0ca9b822c8c37761a4b9b5be26d83b9ba79b2ed9e0796d44056f516e"
+    },
+    {
+      "episode_id": "test-0107-retrofit",
+      "family_id": "test-0107",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "f5f40f907184f70d777faf825261c6da70f396c71741bdb35b74d0060045869a"
+    },
+    {
+      "episode_id": "test-0113-source",
+      "family_id": "test-0113",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "c4e621ca35c3385f9ace6ae87ccfddfd99afb78fe42d38a292957f0bd44a00f0"
+    },
+    {
+      "episode_id": "test-0113-retrofit",
+      "family_id": "test-0113",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "30e31a152240dc540806327bf5108b219b896c189b1a40771669a78f687b1d16"
+    },
+    {
+      "episode_id": "test-0119-source",
+      "family_id": "test-0119",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "40d257d05ab4a9be3a70bcd0477447f3283d0803a472fc90627ee4619531e766"
+    },
+    {
+      "episode_id": "test-0119-retrofit",
+      "family_id": "test-0119",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "c92c639268afb568c40b7e503dcc6851ce9a99e0affc5e016c69dbc6209a6a2c"
+    },
+    {
+      "episode_id": "test-0125-source",
+      "family_id": "test-0125",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "856bbb84078bb19ebf01d71a1ef73f2d2dc97e487e45541cade0778d889531b1"
+    },
+    {
+      "episode_id": "test-0125-retrofit",
+      "family_id": "test-0125",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "d6d669fb99a6203b47a56beeb4630434594db0c5fe09143940ba0877fbe4806a"
+    },
+    {
+      "episode_id": "test-0131-source",
+      "family_id": "test-0131",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "5c2547e6e60833ba56d0b1112649856bd3f2a79242253425baf746f716cd9898"
+    },
+    {
+      "episode_id": "test-0131-retrofit",
+      "family_id": "test-0131",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "5da856a6777d307d27d6706a6aa437b2d1ce8aaf667c2add406fa962346a768a"
+    },
+    {
+      "episode_id": "test-0137-source",
+      "family_id": "test-0137",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "c8e4bfef9adb79754e4287d80ce67c0a8cf249bc8c01e9301dbb8b84eccbee60"
+    },
+    {
+      "episode_id": "test-0137-retrofit",
+      "family_id": "test-0137",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "0503cc7600ecfb193856786e79914da3938d314e3c4a72f6f62fd66dc1259ab2"
+    },
+    {
+      "episode_id": "test-0143-source",
+      "family_id": "test-0143",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "285e65e595548c0995ad0efeb4427e462c7c1c4a38f6b0d9e94365c0f69b250a"
+    },
+    {
+      "episode_id": "test-0143-retrofit",
+      "family_id": "test-0143",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "ea0731d8df43ebd18a402105b6376c73646aec18d44b030acfb8c1df70ec2687"
+    },
+    {
+      "episode_id": "test-0149-source",
+      "family_id": "test-0149",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "851eeeecc5eacda4fa2f540e35453b8719668ccaf0a22f0a0b9dc8c94dafe768"
+    },
+    {
+      "episode_id": "test-0149-retrofit",
+      "family_id": "test-0149",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "753bf54c76064b81cc9d0b03fbce159846051485bf2e7c7efa630a7599f594d0"
+    },
+    {
+      "episode_id": "test-0155-source",
+      "family_id": "test-0155",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "ab0c14f81f5a3fbf9946bb7381dab0220df1464565306870758bb6ff58460cc6"
+    },
+    {
+      "episode_id": "test-0155-retrofit",
+      "family_id": "test-0155",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "5c6150ef7b41450710688d3a0519f97131a7ea230c3df479eadf973613d58949"
+    },
+    {
+      "episode_id": "test-0161-source",
+      "family_id": "test-0161",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "fd9bcc2fb18065113596b084a4a047058f3729679bd8e4f06d43c2b3b99229b9"
+    },
+    {
+      "episode_id": "test-0161-retrofit",
+      "family_id": "test-0161",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "98356ff440e2581e64262ea9b05a7f89ca6c90b21506437a4170c423fb426f08"
+    },
+    {
+      "episode_id": "test-0167-source",
+      "family_id": "test-0167",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "d072c952316196e9795ce10d571fbd29d9503ec6d7626dcbb4d719477cc3c563"
+    },
+    {
+      "episode_id": "test-0167-retrofit",
+      "family_id": "test-0167",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "79f7f88b95925362df096df6dec5b63728f5a1bb7c6b76ca022bf6277d34f8b2"
+    },
+    {
+      "episode_id": "test-0173-source",
+      "family_id": "test-0173",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "e7dc4d0d600b43aaa9d6b5389b9594df7aa2468283623405d9194ca8474054fc"
+    },
+    {
+      "episode_id": "test-0173-retrofit",
+      "family_id": "test-0173",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "50bc2c7698a22bb9d934f86c586367df2ad882059d11e8e8e73058374630287c"
+    },
+    {
+      "episode_id": "test-0179-source",
+      "family_id": "test-0179",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "be2ae6e4830ae9a6ec8edde175b70946130c7df38836744284e147494c538819"
+    },
+    {
+      "episode_id": "test-0179-retrofit",
+      "family_id": "test-0179",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "bfc51f77c7549c8e92d5546102422c3e416946072e940738baa6cdbc80f5e54c"
+    },
+    {
+      "episode_id": "test-0185-source",
+      "family_id": "test-0185",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "23ce385706a60ad2fa3abfc74e864112b316696e239e99ccbb6f90e9a87268ec"
+    },
+    {
+      "episode_id": "test-0185-retrofit",
+      "family_id": "test-0185",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "da4c6595b5de07a00cc378a0f4b45e3f7d72c7dbfc9d480052bab74b64928222"
+    },
+    {
+      "episode_id": "test-0191-source",
+      "family_id": "test-0191",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "422951f0cbb96d1494e5158626ffbea8fafc6c8a291f940a2274f5060bdd23f7"
+    },
+    {
+      "episode_id": "test-0191-retrofit",
+      "family_id": "test-0191",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "30c7b86e4406d6c1ce8911ffe3bfc5412a55833a99a0f5980cb4caeb34599752"
+    },
+    {
+      "episode_id": "test-0197-source",
+      "family_id": "test-0197",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "e8fef2b79439c65cb4c4561180c0b726be380d18cc81b88350ccb9df014d1e8e"
+    },
+    {
+      "episode_id": "test-0197-retrofit",
+      "family_id": "test-0197",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "68a20baf1cca013ad32a95e95fea0c789bb7380e65ee66a4e9667282ab713d82"
+    },
+    {
+      "episode_id": "test-0203-source",
+      "family_id": "test-0203",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "f974bf88dbb50275017b5b5512c7703f60d829c874c33b4a27455d3b257b1ed7"
+    },
+    {
+      "episode_id": "test-0203-retrofit",
+      "family_id": "test-0203",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "5c9972d29c3c0a18b60f1b1d316ed5097fcc97fe45f9476536c899478380d660"
+    },
+    {
+      "episode_id": "test-0209-source",
+      "family_id": "test-0209",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "cbb30afac2f9830af654cbb0f06401842239a6857e23a6f93defcf8328468967"
+    },
+    {
+      "episode_id": "test-0209-retrofit",
+      "family_id": "test-0209",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "e448223af2ff1f4eb77222318d2b7861637eb782643becc15bcf7dfa09efd194"
+    },
+    {
+      "episode_id": "test-0215-source",
+      "family_id": "test-0215",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "f5092b61d4ac34d0461e22f35776d911e6f89d8adbaf317b1b3b974d4829f307"
+    },
+    {
+      "episode_id": "test-0215-retrofit",
+      "family_id": "test-0215",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "a46568d90143ad001c006f5774014fc5f92a4eaff3d827a508c232187597c4b0"
+    },
+    {
+      "episode_id": "test-0221-source",
+      "family_id": "test-0221",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "0dbc091fa7445ea5bfe4366d7b6ebd8117344ced81fe84f3f0e21fa943eb5c27"
+    },
+    {
+      "episode_id": "test-0221-retrofit",
+      "family_id": "test-0221",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "c9b4e07e610d70097479592ac3d5ac24d87075a488b297a1cea7cf4b202961f0"
+    },
+    {
+      "episode_id": "test-0227-source",
+      "family_id": "test-0227",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "f580c9832fa969818540b1e4aa59d9bbc52789f9d363f2b2420b881106e9fb66"
+    },
+    {
+      "episode_id": "test-0227-retrofit",
+      "family_id": "test-0227",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "dd68c150d8bc1daedede0b7f869dc0a8459011ef37f15cf5150d89c882349045"
+    },
+    {
+      "episode_id": "test-0233-source",
+      "family_id": "test-0233",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "014af95f4203407d4967c745c97fed2eb7879bea847c9ce8521ecdb81ae2cfa5"
+    },
+    {
+      "episode_id": "test-0233-retrofit",
+      "family_id": "test-0233",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "a1edd080de4d3922e88361f62198c4008fc49bccea8a017d21e516d6ef00e0b2"
+    },
+    {
+      "episode_id": "test-0239-source",
+      "family_id": "test-0239",
+      "variant": "source",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "e5e1e14d68a7757fd85387069b0029479aa116414c12039538100a42ac155c9c"
+    },
+    {
+      "episode_id": "test-0239-retrofit",
+      "family_id": "test-0239",
+      "variant": "retrofit",
+      "reference": "insufficient_evidence",
+      "prompt_sha256": "b618d74cf38be67f8735f3a389ab14cd328e426588a18d2b687cd9d98bc7c06c"
+    }
+  ]
+}

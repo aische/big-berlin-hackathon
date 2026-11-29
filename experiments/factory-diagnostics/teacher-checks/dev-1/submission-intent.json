@@ -1,0 +1,7 @@
+{
+  "dataset_id": "2f4db21a-7c54-47f0-b58c-23ca60a0f1b8",
+  "price_usd": 0.6822948000000001,
+  "manifest_sha256": "468f434e27f6362fc0a7b6819d2984dcff2ed85ec37de4a26a4887b16d430a51",
+  "scope": "development only, unchanged prompt and judge",
+  "teacher": "zai.glm-5.3-low-thinking"
+}

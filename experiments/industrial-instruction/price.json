@@ -1,0 +1,20 @@
+{
+  "charges": [
+    {
+      "event": "sft_training_tokens",
+      "pricing_group": "medium",
+      "quantity": 1693480
+    }
+  ],
+  "price_cents": 42.337,
+  "price": {
+    "usd": 0.42337,
+    "label": "$0.43"
+  },
+  "balance_cents": 19957.36505,
+  "balance": {
+    "usd": 199.5736505,
+    "label": "$199.57"
+  },
+  "sufficient_balance": true
+}

@@ -15,9 +15,20 @@ def encode(ffmpeg, name, duration):
     timings = json.loads((ROOT / f'{name}-timings.json').read_text())
     start = max(0, timings[0]['t'] + .15)
     target = ROOT / f'{name}-segment.mp4'
-    call(ffmpeg, ['-ss', str(start), '-i', str(ROOT / f'{name}.webm'), '-t', str(duration),
-                  '-vf', 'scale=1440:900', '-c:v', 'libx264', '-threads', '2', '-preset', 'fast',
-                  '-crf', '20', '-pix_fmt', 'yuv420p', '-an', '-movflags', '+faststart', str(target)])
+    if name == 'tuned' and len(timings) > 1:
+        # Hold the verified measured screenshot; keep the final app shot as recorded motion.
+        score_card = ROOT / 'tuned-score-segment.mp4'
+        call(ffmpeg, ['-loop', '1', '-i', str(ROOT / 'tuned-preview.png'), '-t', '20',
+                      '-vf', 'scale=1440:900', '-c:v', 'libx264', '-threads', '2', '-preset', 'fast',
+                      '-crf', '20', '-r', '25', '-video_track_timescale', '12800',
+                      '-pix_fmt', 'yuv420p', '-an', '-movflags', '+faststart', str(score_card)])
+        last = timings[-1]['t'] + .15
+        inputs = ['-ss', str(last), '-i', str(ROOT / f'{name}.webm'), '-t', '6', '-vf', 'scale=1440:900']
+    else:
+        filters = 'scale=1440:900' + (',tpad=stop_mode=clone:stop_duration=20' if name == 'base' else '')
+        inputs = ['-ss', str(start), '-i', str(ROOT / f'{name}.webm'), '-t', str(duration), '-vf', filters]
+    call(ffmpeg, inputs + ['-c:v', 'libx264', '-threads', '2', '-preset', 'fast',
+                           '-crf', '20', '-r', '25', '-video_track_timescale', '12800', '-pix_fmt', 'yuv420p', '-an', '-movflags', '+faststart', str(target)])
     return target
 
 
@@ -32,7 +43,7 @@ def main():
             encode(args.ffmpeg, name, duration).replace(preview)
     base = encode(args.ffmpeg, 'base', 16)
     tuned = encode(args.ffmpeg, 'tuned', 27)
-    clips = [ROOT / 'factory-preview.mp4', base, ROOT / 'training-preview.mp4', tuned]
+    clips = [ROOT / 'factory-preview.mp4', base, ROOT / 'training-preview.mp4', ROOT / 'tuned-score-segment.mp4', tuned]
     if not all(p.exists() for p in clips):
         raise SystemExit('Missing inspected capture segment')
     manifest = ROOT / 'concat.txt'

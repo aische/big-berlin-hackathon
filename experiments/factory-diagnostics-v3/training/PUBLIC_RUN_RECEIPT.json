@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at": "2026-11-29T12:37:21.274341+00:00",
+  "recorded_at": "2026-11-29T12:54:31.895688+00:00",
   "experiment": "factory-diagnostics-v3",
   "method": "Simulator-generated immutable observations; independent GLM5.3 teacher labels retained only on exact valid agreement with private simulator oracle; accepted rows augment original simulator supervision.",
   "teacher": "zai.glm-5.3-low-thinking",
@@ -392,18 +392,21 @@
     "n_families": 120,
     "evaluation_plan_sha256": "aef7ecb631a411af2158709b4a9a71222ea12cf23badf76929b3af9a2a0588c3",
     "dataset_file_sha256": "62f54098e867bf196799067ad1448844df35d298e2c2a1052430d481a8038984",
-    "scope": "Evaluation only; no training rows/traces; unchanged task prompt; outcome publication pending local final completion."
+    "scope": "Evaluation only; no training rows or traces; unchanged task prompt; exported after the local final publication gate passed.",
+    "platform_status": "JOB_SUCCESS",
+    "export_status": "complete",
+    "exported_rows": 240
   },
   "accounting": {
-    "timestamp": "2026-11-29T12:23:53.202130+00:00",
-    "scope": "Cumulative account movement since initial$200 funding, including industrial pilot, v2 pilot and v3; not solely selected model.",
+    "timestamp": "2026-11-29T12:54:31.895688+00:00",
+    "scope": "Cumulative account movement since initial $200 funding, including industrial, v2, v3, and final teacher evaluation; not solely the selected model.",
     "initial_funding_usd": 200,
     "available_balance_usd": 197.86988785,
     "actual_debit_usd": 2.13011215,
     "quoted_reserved_usd": 25.937138550000004,
     "quote_minus_observed_debit_usd": 23.8070264,
-    "source": "Distil billing balance API saved in balance-after-training.json",
-    "interpretation": "Observed debit equals prior and current SFT quotes. Teacher evaluation/relabel quotes have not appeared in this balance; timing or credits unverified. Keep conservative reservations; do not call these operations free."
+    "source": "Distil billing balance API saved in teacher-final/balance-after.json",
+    "interpretation": "Observed balance movement and conservative quotes are distinct; teacher charge timing/credits may remain unverified."
   },
   "limitations": [
     "Causal simulator, not operational industrial observations.",

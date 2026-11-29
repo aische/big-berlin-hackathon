@@ -1,0 +1,28 @@
+{
+  "status": "complete",
+  "phase": "local_evaluation",
+  "model_name": "Qwen3-4B-Instruct-2507",
+  "estimated_cost_usd": 0.2297565,
+  "spent_usd": 2.0177161000000003,
+  "prior_spent_usd": 0.42337,
+  "budget_usd": 200,
+  "dashboard_url": "https://app.distillabs.ai/slms/185e6649-7c4e-42fe-986e-ce3cc8e4ce3f",
+  "slm_id": "185e6649-7c4e-42fe-986e-ce3cc8e4ce3f",
+  "updated_at": "2026-11-29T11:10:10.792256+00:00",
+  "evaluation_scope": "development only; final test evaluated locally",
+  "platform_status": "JOB_SUCCESS",
+  "dev_metrics": {
+    "base_model_performance": {
+      "rouge": 0.3416666667,
+      "binary": 0.3416666667,
+      "llm-as-a-judge": 0.3416666667,
+      "llm-as-a-judge-reference-free": 0.7333333333
+    },
+    "tuned_model_performance": {
+      "rouge": 0.975,
+      "binary": 0.975,
+      "llm-as-a-judge": 0.975,
+      "llm-as-a-judge-reference-free": 0.9416666667
+    }
+  }
+}

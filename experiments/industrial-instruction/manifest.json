@@ -1,0 +1,71 @@
+{
+  "seed": 20261128,
+  "source": "https://huggingface.co/datasets/Parssky/industrial-instruction-dataset",
+  "config": "pana_qa_v1",
+  "license": "CC-BY-NC-4.0; upstream source-document conditions also apply",
+  "source_sha256": {
+    "train.parquet": "2abf3fa6907ee4f6776b25381b347a76401d142f546dce421c11f9e351234dbe",
+    "test.parquet": "ded85ad6e93fe66470bd75881fb5293fcd28f2baaaf4469090f9445872090e4e"
+  },
+  "sha256": {
+    "dataset-uploads/frozen-v1/config.yaml": "ce5e947642f6c4b71ea03ea00b1d9db8986750bb135d7535cf6c9f2385b7f6b5",
+    "dataset-uploads/frozen-v1/job_description.json": "0825b29b465abf17db3e62eaafd28b1a001ffe0e4662d755c354c098dd91e45a",
+    "dataset-uploads/frozen-v1/train.jsonl": "72479871e8816bde55095d9c1df4f5bfa17e35010379596800880af6e4fde190",
+    "dataset-uploads/frozen-v1/test.jsonl": "9bc650f15aed35e92b75953836dcc2b97049c762a47539b56801267c307dd36f",
+    "split-metadata.json": "622c3fb0bcfcd8ce1e1bb837dfea96472dc0ff4b1de66882becc28a941594c64",
+    "coverage.json": "a9a3002bbda6ecbf26880d4cb12c5afb3ff4f869ab692c8b196a51a2b1577c61",
+    "policy.json": "2a8936bf4fc38f313a5e2d54fff5967ba1f9e405721cf5fe5187ddad91a7290a",
+    "data/dev.jsonl": "57647720abb67fb60d0157d1b488ac74c22c0a07e0c6bab3f10a3bbc29011021"
+  },
+  "exclusions": {
+    "malformed": 1301,
+    "too_long": 3962,
+    "multiple_excerpts": 5508,
+    "duplicate_stem": 1392,
+    "near_duplicate_train": 5
+  },
+  "coverage": {
+    "test": {
+      "rows": 200,
+      "source_groups": 12,
+      "answer_cardinality": {
+        "2": 30,
+        "1": 144,
+        "5": 17,
+        "3": 6,
+        "4": 3
+      },
+      "max_input_characters": 4609
+    },
+    "dev": {
+      "rows": 60,
+      "source_groups": 5,
+      "answer_cardinality": {
+        "1": 45,
+        "2": 10,
+        "3": 3,
+        "5": 2
+      },
+      "max_input_characters": 3765
+    },
+    "train": {
+      "rows": 795,
+      "source_groups": 27,
+      "answer_cardinality": {
+        "1": 486,
+        "3": 66,
+        "2": 218,
+        "5": 21,
+        "4": 4
+      },
+      "max_input_characters": 4568
+    }
+  },
+  "limitations": [
+    "Source header grouping is heuristic; complete document IDs and equipment-family IDs are unavailable.",
+    "Synthetic public labels are not engineering ground truth.",
+    "Single training seed; no training variance estimate.",
+    "Base per-row predictions unavailable from Distil; no paired confidence interval or clean-regression claim.",
+    "This is a new grouped subset, not the paper original split or a reproduction of published scores."
+  ]
+}

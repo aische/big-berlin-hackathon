@@ -1,0 +1,22 @@
+{
+  "budget_usd": 200,
+  "spent_usd": 2.0177161000000003,
+  "charges": [
+    {
+      "kind": "prior",
+      "price_usd": 0.42337
+    },
+    {
+      "kind": "training",
+      "price_usd": 0.2297565
+    },
+    {
+      "kind": "teacher-checks/dev-1",
+      "price_usd": 0.6822948000000001
+    },
+    {
+      "kind": "teacher-checks/dev-2",
+      "price_usd": 0.6822948000000001
+    }
+  ]
+}

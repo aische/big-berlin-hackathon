@@ -1,0 +1,5 @@
+{
+  "task_description": "Answer industrial component questions for a factory technical-support benchmark. Read the provided reference excerpt and question, and select all correct options. There may be one or multiple correct options. Use the option letters shown in this ticket; their order varies. Output only the selected uppercase letters in alphabetical order separated by commas, without spaces, explanation, brackets or punctuation. Example formats: B or A,C. Do not output an explanation.",
+  "llm_as_a_judge_instructions": "Output good if the prediction contains exactly the same set of option letters as the reference, and no other answer; otherwise output bad. This is benchmark-label agreement, not an independent engineering validation.",
+  "synthetic_data_generation_instructions": "No generation is planned. If explicitly enabled in a later experiment, make industrial component questions grounded in supplied excerpts, with five options and sorted comma-separated correct option letters."
+}

@@ -1,0 +1,41 @@
+{
+  "sha256": {
+    "dataset/train.jsonl": "0284eeeb35180372dcf9c813caa362ddbc61a63db5c44dae264eb36ee71e6171",
+    "dataset/test.jsonl": "0d707be8f8dc9087a0d599b271fa610ad9d58dfa1c75e1daf7a2b93a13745b4e",
+    "training/job_description.json": "95536d90379714fee99b64479115a226d8535fd0a533551c7d72369a94afb332",
+    "training/config.yaml": "0087eea768caf18eb3128dc6b797e043e2eae3538ab8244bbea7fdc6ac800355",
+    "data/episodes.json": "99ba994629871d351ecf6aac8091988932b7ce5d59660778334f67dee3b72ea0",
+    "data/manifest.json": "0339e4aa491ecdd9340c34ffe76d55f93786489bb66eac9bcf179c4566535478"
+  },
+  "counts": {
+    "train.jsonl": {
+      "rows": 720,
+      "labels": {
+        "normal": 120,
+        "material_starvation": 120,
+        "transfer_jam": 120,
+        "cap_feed_interruption": 120,
+        "inspection_sync_fault": 120,
+        "insufficient_evidence": 120
+      },
+      "max_input_characters": 2532
+    },
+    "test.jsonl": {
+      "rows": 120,
+      "labels": {
+        "normal": 20,
+        "material_starvation": 20,
+        "transfer_jam": 20,
+        "cap_feed_interruption": 20,
+        "inspection_sync_fault": 20,
+        "insufficient_evidence": 20
+      },
+      "max_input_characters": 2535
+    },
+    "families": {
+      "train": 600,
+      "dev": 60,
+      "test": 240
+    }
+  }
+}
