@@ -4,6 +4,10 @@ A small fine-tuned model that reads the raw logs of a (simulated) bottle filling
 fully offline, whether the machine is healthy, what is failing, which component, what to do,
 and which log lines prove it.
 
+## Demo video
+
+https://www.youtube.com/watch?v=QsdodALvFpA
+
 ## Quick start (macOS or Linux, runs offline after the first download)
 
 ```bash
