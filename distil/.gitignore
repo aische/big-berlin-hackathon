@@ -7,3 +7,5 @@
 # downloaded model weights (re-download with: distil slm download --destination <dir> <slm-id>)
 **/model-training/*/model/model.tar
 **/model-training/*/model/model-adapter/
+**/model-training/*/model-*/model.tar
+**/model-training/*/model-*/model-adapter/

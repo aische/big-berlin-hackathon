@@ -141,10 +141,15 @@ the evidence shares a line with the truth. Stock models run locally via Ollama w
 | **Qwen3.5 2B, fine-tuned** (distil labs, 1,512 synthetic rows) | **0.947** | 0.947 | 15/15 | — |
 | **Qwen3.5 0.8B, fine-tuned** (distil labs, 1,512 synthetic rows) | **0.967** | 0.967 | 15/15 | — |
 | **Qwen3.5 0.8B, fine-tuned, local** (llama-server on an M2 Pro, offline) | **0.960** | 0.960 | 15/15 | 1.4 s |
+| **LFM2.5 350M, fine-tuned, local** (llama-server on an M2 Pro, offline) | **0.907** | 0.907 | 15/15 | 1.05 s |
 
 The fine-tuned 0.8B model matches the cloud teacher on every class, including all traps and sensor faults,
 while the same model untrained gets 3% right. Platform scores (distil's judge, partial credit) agree:
 2B 0.569 → 0.955, 0.8B 0.379 → 0.965, teacher 0.963.
+
+Local speed side by side (same run, one request at a time, both servers loaded): LFM2.5 350M 1.05 s and
+Qwen3.5 0.8B 1.76 s median per window. About half of the 350M's time is reading the 2,700-token prompt, mostly
+the manual. Model files: 0.76 GB (350M) and 1.6 GB (0.8B), F16 base plus LoRA adapter.
 
 Typical stock-model errors: false alarms on run-up, CIP and changeover windows; evidence as quoted log lines
 instead of line numbers; missing keys; paraphrased action texts. The teacher only misses a few early warnings.
