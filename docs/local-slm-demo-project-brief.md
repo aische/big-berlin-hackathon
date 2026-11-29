@@ -14,7 +14,7 @@ The working hypothesis is that fine-tuning can teach domain background and task 
 |---|---|
 | Deployment | A credible reason for inference on-device or on-premises: limited hardware, offline operation, privacy, unreliable connectivity, or frequent local decisions. Training can happen on Distil's platform. |
 | Model | A generative SLM supported by Distil Labs, with a verified path to obtaining and running the trained model locally. Verify model license, export, runtime, and event eligibility before committing to it. |
-| Task | Short operational inputs, such as individual events or bounded log windows, mapped to a defined output such as a condition, event category, or fault classification. Select a task whose labels are supported by those inputs. |
+| Task | Short operational inputs, such as individual events or bounded log windows, mapped to a defined output such as a condition, event category, or fault classification. Labels must be supported by the inputs and require meaningful contextual, temporal, or relational interpretation beyond a direct keyword, regex, or string lookup. |
 | Data | Accessible, usable data and a defensible evaluation target. Prefer real observations and expert or experimentally established labels. Synthetic data are acceptable with explicit provenance and limitations. |
 | Methodology | Prefer a paper with a relevant, reproducible experimental setup. Adapt its useful principles; distinguish the adaptation from reproducing its exact benchmark, model, or training recipe. |
 | Platform | Distil Labs is the chosen training track. Use a supported task interface and student; a generative model can emit compact labels or structured JSON. |
@@ -24,6 +24,29 @@ The working hypothesis is that fine-tuning can teach domain background and task 
 Manufacturing is a possible domain, not a requirement. Neither a particular dataset nor a model size has been selected by this brief. Continuing the motivating paper's exact checkpoint is not required; using a supported base model is acceptable.
 
 Lower latency and smaller hardware requirements motivate the scenario. Hardware benchmarking is outside the required hackathon scope. Do not describe resource advantages as measured results. Local deployment alone does not establish that an SLM is superior to a larger model or a conventional classifier.
+
+## Preferred experiment: realistic shift and adaptation
+
+The preferred narrative is **source competence → realistic deployment shift → measured degradation → adaptation through Distil → held-out recovery**. A paper-backed model and public benchmark are ideal starting points. This is a selection preference, not permission to manufacture the expected result.
+
+1. Establish that the chosen model performs usefully on the original task. A paper's score for another checkpoint is not a measured baseline for our student. If the supported base needs source-domain training first, treat that as a separate, explicit stage and verify that Distil supports the required continuation path before choosing the experiment.
+2. Define a realistic target deployment and a deterministic or otherwise auditable dataset transformation. Possible motivations include a firmware/log-format change, site terminology, a changed service configuration, or a different equipment arrangement. Each transformation must have an operational explanation; arbitrary obfuscation is not enough.
+3. Measure the same model on the original and shifted held-out inputs. The shift must preserve enough observable evidence to solve the task. For label-preserving shifts, validate that the original target remains correct. For changes to physical behavior, topology, or task meaning, derive new targets from a trusted simulator, experiment, or reviewed annotation rather than copying old labels.
+4. Adapt using only shifted training data, with development data for bounded choices. Evaluate on shifted test incidents never used for adaptation. Keep original incidents and all derived versions together when splitting, so source training cannot expose a shifted test incident.
+5. Re-evaluate on original data to show whether specialization causes regressions. Keep the comparison visible even if target performance is the main goal.
+
+The minimum comparison has four cells:
+
+| Model | Original held-out data | Shifted held-out data |
+|---|---|---|
+| Before target adaptation | Source competence | Effect of the deployment shift |
+| After target adaptation | Retained source quality / regressions | Adaptation gain and remaining errors |
+
+Freeze useful-source-quality, meaningful-drop, and target-recovery criteria before final test inspection. Select transformations using operational rationale and training/development evidence, not final test failures. If no drop occurs, the shift hypothesis is not demonstrated; if adaptation does not help, recovery is not demonstrated. Report either outcome honestly. A separate ordinary fine-tuning gain does not establish the full shift-and-recovery narrative.
+
+**Shortcut rejection:** exclude a task whose target is generated directly from an exposed severity word or can be reproduced by a simple string rule. The Janus evaluation-label recipe based on `ERROR`/`FATAL` is rejected on this basis. Assess other datasets on their actual allowed inputs and targets. Context-sensitive tasks may still admit strong state-machine or statistical solutions; we are not claiming that all rule-based methods are impossible or that an SLM is uniquely necessary.
+
+**Illustrative selection test, not a chosen dataset:** can superficially similar event messages lead to different labels because preceding recovery events or relevant component relationships differ? If so, verify that the released labels and permitted input windows actually capture that distinction. Merely removing an obvious keyword does not create valid contextual supervision.
 
 ## Workflow and decision gates
 
@@ -49,7 +72,7 @@ Build the interface using recorded fixtures or clearly marked mock responses. Th
 
 Inspect real records, label definitions, license and access conditions, class coverage, independent incidents, and source provenance. Prefer a relevant paper's split and evaluation principles where they fit the new task. Record which elements are retained, changed, or unavailable.
 
-Check for shortcuts: labels included in the input, filenames encoding the answer, severity keywords used to generate labels, duplicated templates, or incident-level labels incorrectly assigned to every short window. A trivial rule may be an adequate solution; do not hide that finding.
+Check for shortcuts: labels included in the input, filenames encoding the answer, severity keywords used to generate labels, duplicated templates, or incident-level labels incorrectly assigned to every short window. Reject candidates where a trivial rule is an adequate solution to the intended task; do not hide that finding or create artificial difficulty to rescue the candidate.
 
 Freeze train, development, and test partitions before model-based selection. Group by incident, session, machine, template, or time as the available metadata and deployment question justify. Keep near duplicates and all mutations of an original example in the same partition. Do not claim stronger separation than the metadata supports.
 
@@ -61,7 +84,7 @@ Prefer original labels. If generating synthetic examples or mutations, document 
 
 Select a supported generative student based on task fit, local deployment feasibility, and event constraints. Evaluate the untuned base with a reasonable fixed task prompt and, when useful, training-only few-shot examples. Use development data to choose prompts and training settings; preserve the test for final comparison.
 
-Freeze the primary metric, minimum useful quality, minimum worthwhile gain, output-validity requirement, and any critical error limits before inspecting final test results. Use class-aware metrics and raw counts when labels are imbalanced; accuracy alone may be misleading. Include an inexpensive rule or conventional baseline when a clear shortcut warrants it, without making a broad benchmark suite mandatory.
+Freeze the primary metric, minimum useful quality, minimum worthwhile gain, output-validity requirement, and any critical error limits before inspecting final test results. For the preferred shift experiment, also freeze source-quality and degradation criteria. Use class-aware metrics and raw counts when labels are imbalanced; accuracy alone may be misleading. Run an inexpensive relevant keyword/regex check to substantiate the shortcut screen, without making a broad benchmark suite mandatory.
 
 The baseline may already be good. Report that result; do not select test examples or alter labels to force failure. A larger-model comparison and latency/memory benchmarks are optional, not prerequisites.
 
@@ -79,7 +102,7 @@ Verify pricing and remaining authorized budget before submitting jobs. The earli
 
 ### 6. Evaluate and produce an automated verdict
 
-Run baseline and tuned inference on identical frozen test inputs. Validate output format, align predictions with examples, and calculate the agreed metrics. Save per-example predictions, aggregate results, and representative improvements, remaining errors, and regressions. Compare actual paired outputs before claiming that a particular example was fixed.
+Run baseline and tuned inference on identical frozen test inputs. For the preferred shift experiment, evaluate all four original/shifted and before/after combinations above. Validate output format, align predictions with examples, and calculate the agreed metrics. Save per-example predictions, aggregate results, and representative improvements, remaining errors, and regressions. Compare actual paired outputs before claiming that a particular example was fixed.
 
 The automated report must distinguish:
 
