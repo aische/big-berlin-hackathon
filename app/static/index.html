@@ -121,6 +121,11 @@
   .vfoot { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 11px; }
   .agree { margin-left: auto; font-weight: 600; }
   .agree.yes { color: var(--ok); } .agree.no { color: var(--alarm); }
+  .score { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+  .score div { background: var(--panel-2); border-radius: 6px; padding: 6px 8px; }
+  .score b { display: block; font: 700 15px var(--mono); }
+  .score span { color: var(--muted); font-size: 10.5px; }
+  .score .good b { color: var(--ok); } .score .bad b { color: var(--alarm); } .score .mid b { color: var(--warn); }
   .hist { display: flex; gap: 2px; margin-top: 8px; height: 10px; }
   .hist i { flex: 1; max-width: 9px; border-radius: 1px; background: var(--faint); }
   .hist i.normal { background: var(--ok); } .hist i.warning { background: var(--warn); } .hist i.alarm { background: var(--alarm); }
@@ -345,7 +350,8 @@ function verdictBody(v, pred, isTruth) {
   if (!pred) return `<div class="status"><span class="chip invalid">invalid</span></div><div class="err">${esc((v.raw || "").slice(0, 400)) || "empty response"}</div>`;
   const ids = isTruth ? v.evidence_ids : v.evidence_ids;
   const status = ["normal", "warning", "alarm"].includes(pred.status) ? pred.status : "invalid";
-  return `<div class="status"><span class="chip ${status}">${esc(pred.status ?? "?")}</span><span class="fault">${esc(nice(pred.fault))}</span></div>
+  const chipText = status === "invalid" ? (pred.status == null ? "no status" : `invalid: ${pred.status}`) : status;
+  return `<div class="status"><span class="chip ${status}" ${status === "invalid" ? 'title="The answer has no valid status (normal, warning or alarm), so it counts as invalid."' : ""}>${esc(chipText)}</span><span class="fault">${esc(nice(pred.fault))}</span></div>
     <dl class="kv"><dt>component</dt><dd>${esc(pred.component)}</dd><dt>action</dt><dd>${esc(pred.action)}</dd>
     <dt>evidence</dt><dd class="evs">${(ids || []).map((id) => `<a data-jump="${id}">#${id}</a>`).join("") || '<span class="muted">—</span>'}</dd></dl>`;
 }
@@ -367,7 +373,21 @@ function renderVerdict(i) {
     <div class="vfoot"><span>window ${v.start}–${v.end}${lag ? ` · ${lag} lines behind` : ""}</span>
       <span class="agree tonly ${v.agrees ? "yes" : "no"}" ${S.showTruth ? "" : "hidden"}>${v.agrees ? "✓ matches truth" : "✗ differs from truth"}</span></div>
     <div class="vfoot tonly" style="border:0;padding-top:0;margin-top:4px" ${S.showTruth ? "" : "hidden"}><span>agreement with truth</span><span class="agree" style="color:var(--text)">${st.agreed}/${st.analyzed} · ${pct}%</span></div>
+    ${scoreboard(st)}
     <div class="hist">${st.history.map(([s, ok]) => `<i class="${esc(s)} ${S.showTruth && !ok ? "miss" : ""}" title="${esc(s)}${ok ? "" : " (differs from truth)"}"></i>`).join("")}</div>`;
+}
+function scoreboard(st) {
+  // measured against the simulator's truth for every window this model analyzed in this session
+  const rate = (a, b) => (b ? a / b : null);
+  const cls = (r, goodHigh) => (r == null ? "" : (goodHigh ? r : 1 - r) >= 0.9 ? "good" : (goodHigh ? r : 1 - r) >= 0.6 ? "mid" : "bad");
+  const caught = rate(st.caught, st.fault_windows), fa = rate(st.false_alarms, st.normal_windows), inv = rate(st.invalid, st.analyzed);
+  const cell = (r, goodHigh, val, label, tip) =>
+    `<div class="${cls(r, goodHigh)}" title="${tip}"><b>${val}</b><span>${label}</span></div>`;
+  return `<div class="score">
+    ${cell(caught, true, st.fault_windows ? `${st.caught}/${st.fault_windows}` : "–", "faults caught", "Windows where the truth shows a warning or alarm, and the model reported warning/alarm with the right fault")}
+    ${cell(fa, false, st.normal_windows ? `${st.false_alarms}/${st.normal_windows}` : "–", "false alarms", "Windows where the machine is fine, but the model reported a fault or a warning/alarm")}
+    ${cell(inv, false, st.analyzed ? `${Math.round(100 * inv)}%` : "–", "invalid answers", "Answers without valid JSON or without a valid status")}
+  </div>`;
 }
 function renderTruth() {
   const card = $("#truthcard");
@@ -421,11 +441,16 @@ function renderState() {
   document.querySelectorAll(".fbtn").forEach((b) => (b.disabled = !st.can_inject));
   document.querySelectorAll(".obtn[data-op]").forEach((b) => (b.disabled = !st.can_context));
   $("#repair").disabled = !st.can_repair;
+  $("#repair").title = st.can_repair ? "Fix the fault and restart the line"
+    : st.mode === "fault_developing" ? "Unlocks when the fault's first symptom is in the log" : "Nothing to repair";
   document.querySelectorAll("#fwseg button").forEach((b) => { b.classList.toggle("on", b.dataset.fw === st.firmware); b.disabled = !st.can_firmware; });
   document.querySelectorAll("#speedseg button").forEach((b) => b.classList.toggle("on", Math.abs(+b.dataset.s - st.speed) < 1e-6));
   $("#pause").textContent = st.paused ? "Resume" : "Pause";
   const label = { cip: "CIP cleaning running", changeover: "changeover running", repair: "repair & restart running" };
-  $("#busy").textContent = st.busy ? (label[st.busy] || `${nice(st.busy)} developing`) : st.mode === "tripped" ? "line tripped — repair to restart" : st.mode === "sensor_lost" ? "sensor lost — repair it" : "";
+  const developing = st.ticks_to_symptom != null
+    ? `${nice(st.busy)} developing · first symptom in ~${Math.max(1, Math.round(st.ticks_to_symptom * st.speed))} s`
+    : `${nice(st.busy)} · symptoms in the log`;
+  $("#busy").textContent = st.busy ? (label[st.busy] || developing) : st.mode === "tripped" ? "line tripped — repair to restart" : st.mode === "sensor_lost" ? "sensor lost — repair it" : "";
 }
 async function post(path, body = {}) {
   const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -451,7 +476,7 @@ document.addEventListener("click", (e) => { const a = e.target.closest("[data-ju
 
 function activity(a) {
   const what = {
-    inject: () => `Injected <b>${esc(nice(a.fault))}</b>${a.valve ? ` on valve V${a.valve}` : ""}${a.sensor ? ` on sensor ${esc(a.sensor)}` : ""}. Watch the symptoms build up.`,
+    inject: () => `Injected <b>${esc(nice(a.fault))}</b>${a.valve ? ` on valve V${a.valve}` : ""}${a.sensor ? ` on sensor ${esc(a.sensor)}` : ""}. Nothing shows in the log yet: wait for the first symptom (countdown above), then watch the models react. Repair unlocks with the first symptom.`,
     operate: () => a.op === "cip" ? "Started <b>CIP cleaning</b>. W-112 warnings are expected and should stay <b>normal</b>." : "Started a <b>format changeover</b>. A planned stop should stay <b>normal</b>.",
     repair: () => "<b>Repair</b> done, line restarting. Run-up vibration is normal.",
   }[a.action];

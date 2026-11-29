@@ -34,6 +34,7 @@ class LiveMachine:
         self.mode = "running"  # running | tripped | sensor_lost
         self.busy: str | None = None  # segment being played: a fault name, cip, changeover, repair
         self.last_fault: str | None = None
+        self.fault_start = 0  # index of the first line written for the injected fault
         self.lock = threading.RLock()
 
     # ---------- state ----------
@@ -49,18 +50,36 @@ class LiveMachine:
                 return v.get("st", "RUN")
         return "RUN"
 
+    def _symptom_seen(self) -> bool:
+        """Whether a symptom line of the injected fault has reached the log yet."""
+        return any(ln.sign for ln in self.sim.lines[self.fault_start : self.released])
+
+    def _ticks_to_symptom(self) -> int | None:
+        """Log intervals until the injected fault's first symptom line is released (None if already out)."""
+        lines = self.sim.lines
+        now = lines[self.released - 1].tick if self.released else 0
+        for ln in lines[self.released :]:
+            if ln.sign:
+                return max(1, ln.tick - now)
+        return None
+
     def state(self) -> dict:
         with self.lock:
             idle = self.busy is None
+            developing = self.busy in FAULTS
+            seen = developing and self._symptom_seen()
             return {
-                "mode": "fault_developing" if self.busy in FAULTS else self.mode,
+                "mode": "fault_developing" if developing else self.mode,
                 "busy": self.busy,
                 "machine_state": self._released_state(),
                 "firmware": self.sim.scenario.firmware,
                 "can_inject": idle and self.mode == "running",
                 "can_context": idle and self.mode == "running",
-                "can_repair": self.mode != "running" or (self.busy in FAULTS),
+                # repair only once there is something to see: a symptom in the log, or a tripped line
+                "can_repair": seen or (idle and self.mode != "running"),
                 "can_firmware": idle,
+                "symptom_seen": seen,
+                "ticks_to_symptom": self._ticks_to_symptom() if developing and not seen else None,
             }
 
     # ---------- stepping ----------
@@ -123,6 +142,7 @@ class LiveMachine:
                 sc.sensor = sensor
             self.sim.fault_notes_left = 2
             self.sim.last_code_tick.clear()
+            self.fault_start = len(self.sim.lines)
             self.sim.run_fault()
             self.busy = fault
             self.last_fault = fault

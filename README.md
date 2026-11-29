@@ -100,14 +100,17 @@ Python standard library and a single self-contained HTML page, so it runs with W
 
 - **Inject fault**: bearing wear, motor overload, valve clog (pick the valve), conveyor jam, sensor fault (pick the sensor)
 - **Traps**: CIP cleaning and format changeover should stay *normal*
-- **Repair & restart**: works mid-fault (early maintenance) or after a trip. Unacknowledged alarms repeat until repaired
+- **Repair & restart**: unlocks once the fault's first symptom is in the log (a countdown shows when), then works
+  mid-fault (early maintenance) or after a trip. Unacknowledged alarms repeat until repaired
 - Each model analyzes the latest 30-line window in the background. Evidence lines are marked in the log;
   click an evidence chip to jump to it
+- **Scoreboard** per model, against the simulator's truth for every window it analyzed: faults caught,
+  false alarms, invalid answers (no JSON or no valid status)
 - **Truth** toggle (`T`): shows the simulator's label, whether each verdict matches it, and each model's running agreement rate
 - Speed 0.5x to 4x (1x = one 30 s log interval per second), pause, and a switch between controller firmwares fw3 and fw2
 
 Demo flow: start normally, run a CIP cycle (the base model raises false alarms, the fine-tuned one stays normal),
-inject bearing wear (warning before the E-431 trip), repair, inject a sensor fault (the right answer is
+inject bearing wear and wait for the first symptom (~10 s), then the warning and the E-431 trip, repair, inject a sensor fault (the right answer is
 "replace the sensor", not the bearing).
 
 ## Model output

@@ -103,6 +103,27 @@ class Stats:
     agreed: int = 0
     errors: int = 0
     history: list = field(default_factory=list)  # recent (status, agreed) pairs
+    fault_windows: int = 0  # truth says warning or alarm
+    caught: int = 0  # ... and the model said warning/alarm with the right fault
+    normal_windows: int = 0  # truth says normal
+    false_alarms: int = 0  # ... and the model reported a fault or a warning/alarm
+    invalid: int = 0  # no JSON, or no valid status
+
+    def count(self, pred: dict | None, truth: dict) -> None:
+        status = (pred or {}).get("status")
+        if status not in ("normal", "warning", "alarm"):
+            self.invalid += 1
+        if truth["status"] == "normal":
+            self.normal_windows += 1
+            self.false_alarms += status in ("warning", "alarm") or (pred or {}).get("fault", "none") not in ("none", None)
+        else:
+            self.fault_windows += 1
+            self.caught += status in ("warning", "alarm") and (pred or {}).get("fault") == truth["fault"]
+
+    def summary(self) -> dict:
+        return {"analyzed": self.analyzed, "agreed": self.agreed, "errors": self.errors, "history": self.history,
+                "fault_windows": self.fault_windows, "caught": self.caught, "normal_windows": self.normal_windows,
+                "false_alarms": self.false_alarms, "invalid": self.invalid}
 
 
 class ModelWorker(threading.Thread):
@@ -145,6 +166,7 @@ class ModelWorker(threading.Thread):
                 ok = matches(pred, truth)
                 self.stats.analyzed += 1
                 self.stats.agreed += ok
+                self.stats.count(pred, truth)
                 self.stats.history = (self.stats.history + [[(pred or {}).get("status", "invalid"), ok]])[-40:]
             self.last_end = end
             ev = (pred or {}).get("evidence") if isinstance((pred or {}).get("evidence"), list) else []
@@ -160,8 +182,7 @@ class ModelWorker(threading.Thread):
                 "truth": truth,
                 "truth_evidence_ids": [start + n - 1 for n in truth["evidence"]],
                 "agrees": matches(pred, truth) if not error else None,
-                "stats": {"analyzed": self.stats.analyzed, "agreed": self.stats.agreed,
-                          "errors": self.stats.errors, "history": self.stats.history},
+                "stats": self.stats.summary(),
             }
             self.hub.broadcast("verdict", self.last_verdict)
             if pred is not None:
