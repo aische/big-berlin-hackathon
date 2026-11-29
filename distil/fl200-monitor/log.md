@@ -3,12 +3,12 @@
 Entry: B (upload: simulator-labelled rows)   ·   Backend: CLI
 Task type: question-answering (JSON output)   ·   Teacher: zai.glm-5.3-low-thinking   ·   Student(s): Qwen3.5-2B (main), Qwen3.5-0.8B (planned, parallel)
 Metric: llm-as-a-judge (reference-based, graded 5 criteria)   ·   Judge: zai.glm-5.3-low-thinking, rubric in job_description.json
-Budget: $80 (user decision 2026-11-28) and 4–6 iterations   ·   Spent: $3.15 actually charged (balance $196.85); dry-run estimates of submitted jobs sum to $48.43
+Budget: $80 (user decision 2026-11-28) and 4–6 iterations   ·   Spent: $5.57 actually charged (balance $194.43); dry-run estimates of submitted jobs sum to $51.67
 Review thresholds: hackathon mode, blind review of smokes skipped (read smoke rows directly)
 Run sizes: smoke 128 rows, first train set 1,500 rows, top-up 300–700 rows, 3,000 max
 Scope: ../../docs/use-case.md (task, input inventory, costly mistakes, open questions) · Coverage table: -
 
-Phase status: 0 done · 1 done (user confirmed) · 2 done (job description v1 frozen) · 3 done (simulator test set frozen) · 4 done (iteration 1: target reached) · 5 local deployment done (llama-server, base + LoRA)
+Phase status: 0 done · 1 done (user confirmed) · 2 done (job description v1 frozen) · 3 done (simulator test set frozen) · 4 done (iteration 1: target reached) · 5 local deployment done (llama-server, base + LoRA) · size sweep running (4 smaller students on D2)
 Root Dataset: a6ff4aa7-0780-46e6-b350-8bedeab89882 (draft job description v1)
 Test set: in root Dataset (150 rows, simulator ground truth; groups: 5 faults x warning/alarm 12 each, normal 30 of which 15 traps) · meta: raw-inputs/meta/test_meta.jsonl
 Target: 0.963 (teacher mean; test references come from the simulator, not the teacher, so the teacher score is not inflated) · Teacher score: 0.967, 0.960 (llm-as-a-judge; strict local 'all' identical) · Noise: evaluation ±0.007 · Base student: stock Qwen3.5-2B via Ollama, local strict 'all' 0.233
@@ -37,6 +37,10 @@ Best model: 7ae086d8-8a54-4077-8f93-ed48d89dd2e4 (Qwen3.5-0.8B, 0.965; strict 0.
 | M2 | SLM | 3a1c338f-d8b2-44c9-935d-7c124bffdddb | D2 | iteration 1, Qwen3.5-0.8B | 0.81 est., refunded | JOB_FAILURE (platform) |
 | M1r | SLM | be64854f-b4f0-4247-a546-f657b95df116 | D2 | retry of M1, Qwen3.5-2B | 2.03 est. | 0.955 (base 0.569) |
 | M2r | SLM | 7ae086d8-8a54-4077-8f93-ed48d89dd2e4 | D2 | retry of M2, Qwen3.5-0.8B | 0.81 est. | 0.965 (base 0.379) |
+| S-a | SLM | e6f57b25-0d5e-49a8-975c-8fa4cd83bd33 | D2 | size sweep, Qwen3-0.6B | 0.81 est. | running |
+| S-b | SLM | 1fe1f559-637d-45c5-a4d9-e03a0d05ca39 | D2 | size sweep, LFM2.5-350M | 0.81 est. | running |
+| S-c | SLM | 7bf8581a-9c0a-41e8-a700-37cdfee6c7d9 | D2 | size sweep, gemma-3-270m-it | 0.81 est. | running |
+| S-d | SLM | b4b897e4-f443-400f-87e7-5bd2e2cceffe | D2 | size sweep, SmolLM2-135M-Instruct | 0.81 est. | running |
 
 ## Ledger
 
@@ -70,3 +74,9 @@ Target 0.963 · Noise: evaluation ±0.007, training not measured · Base: 0.569 
 - 2026-11-29: M1r and M2r succeeded overnight. llm-as-a-judge: 2B 0.569 -> 0.955, 0.8B 0.379 -> 0.965 (target 0.963, noise ±0.007). Local strict 'all': 0.8B 0.967, 2B 0.947 (teacher 0.967/0.960). Stop: target reached in iteration 1. Best model: Qwen3.5-0.8B M2r. Balance $196.85 (both trainings charged).
 - 2026-11-29: the pilot GGUF build hung on the Qwen3.5-2B base download (stalled at 3.4 GB, .incomplete blob since 21:10); killed. Deploying the 0.8B best model instead.
 - 2026-11-29: local deployment of M2r (Qwen3.5-0.8B). Merged-model route failed: merge in memory is correct (96 LoRA layers, weights change) but the merged GGUF (bf16 Q8_0 and fp32 F16 alike) answers like the stock model: 0.193 strict on 150 rows, 0.167 on 30. Runtime LoRA works: base GGUF F16 + adapter GGUF F16 (convert_lora_to_gguf.py) in llama-server: 0.960 strict on all 150 rows (platform 0.967), median 1.40 s per window on the M2 Pro, offline. deploy/build_gguf.sh now builds base + adapter; merge script removed.
+- 2026-11-29: user asked for a size sweep (smallest student that still works, for on-device use). Same D2 data and settings as M2r, only base.student_model_name changed (model-training/sweep-small/input/). Dry runs $0.81 each (8,085,798 SFT tokens, low tier). Submitted 10:36 CET: Qwen3-0.6B e6f57b25, LFM2.5-350M 1fe1f559, gemma-3-270m-it 7bf8581a, SmolLM2-135M-Instruct b4b897e4. Balance before: $196.85, right after: $193.62 (all four charged at submission).
+- 2026-11-29: SmolLM2-135M done 10:54 (18 min): judge 0.017 -> 0.392, strict 'all' 0.187 (eval/preds/finetuned_smollm2-135m_sweep.jsonl, converted with preds_to_eval.py). Too small for this task: misses every trap, confuses faults; still beats stock Qwen3.5-0.8B (0.033).
+- 2026-11-29: LFM2.5-350M done 11:03 (27 min): judge 0.112 -> 0.913, strict 'all' 0.900; traps 15/15, sensor faults 24/24, all alarms right; misses are early warnings (motor_overload 7/12, bearing_wear 8/12). Less than half the size of Qwen3.5-0.8B (0.967).
+- 2026-11-29: Qwen3-0.6B done 11:04 (28 min): judge 0.179 -> 0.935, strict 'all' 0.927; traps 15/15, sensor 24/24, all alarms right; misses early warnings (bearing_wear and motor_overload 8/12 each).
+- 2026-11-29: gemma-3-270m-it JOB_FAILURE 11:08: training ran, but the platform's evaluation could not load the adapter (vLLM: "base_model.model.lm_head.weight is unsupported LoRA weight"; log in sweep-small/output-gemma-3-270m/job.log). Platform-side, not retried (would fail the same way). Refunded: balance $194.43. Actual spend now $5.57.
+- 2026-11-29: sent distil feedback (agent, negative, train-model) about the gemma-3-270m-it eval failure (lm_head LoRA rejected by vLLM), with the SLM id.

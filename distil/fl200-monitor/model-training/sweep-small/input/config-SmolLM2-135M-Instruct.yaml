@@ -1,0 +1,107 @@
+base:
+  llm_num_parallel_requests: 32
+  student_model_name: SmolLM2-135M-Instruct
+  task: question-answering
+  teacher_model_name: zai.glm-5.3-low-thinking
+evaluation:
+  llm_as_a_judge_model_name: zai.glm-5.3-low-thinking
+synthgen:
+  mutators:
+  - description: the machine condition the window shows and the answer it leads to
+    name: situation
+    target_distribution:
+    - 0.06521739130434782
+    - 0.043478260869565216
+    - 0.06521739130434782
+    - 0.043478260869565216
+    - 0.043478260869565216
+    - 0.043478260869565216
+    - 0.08695652173913043
+    - 0.043478260869565216
+    - 0.043478260869565216
+    - 0.06521739130434782
+    - 0.043478260869565216
+    - 0.043478260869565216
+    - 0.06521739130434782
+    - 0.043478260869565216
+    - 0.043478260869565216
+    - 0.06521739130434782
+    - 0.043478260869565216
+    - 0.043478260869565216
+    - 0.06521739130434782
+    values:
+    - a normal window in steady production, all values inside the normal ranges, maybe
+      an unrelated operator note; answer normal
+    - 'a normal window with a run-up right after an I-010 START line inside the window:
+      vibration up to 4.5 mm/s, speed ramping up and possibly one W-207 within 2 minutes
+      after START, all of it normal; answer normal'
+    - 'a normal window with a CIP cleaning cycle: I-030 CIP start inside the window,
+      st=CIP readings with speed 0, one to three W-112 warnings during the cycle,
+      possibly I-031 CIP end; answer normal'
+    - 'a normal window with a planned stop or format changeover: I-011 stop and/or
+      I-020 changeover inside the window, st=STOP readings with speed 0, maybe a changeover
+      note; answer normal'
+    - 'a window with bearing_wear at an early stage: vibration rising above 2.8 mm/s,
+      bearing temperature starting to follow, maybe an operator symptom note, but
+      no W- or E- code yet; answer warning, bearing_wear'
+    - 'a window with bearing_wear at the warning stage: W-207 vibration warnings plus
+      the symptoms, no E- code; answer warning, bearing_wear'
+    - 'a window with bearing_wear reaching its alarm: the symptoms, earlier warnings
+      and the E-431 drive bearing overtemperature trip inside the window; answer alarm,
+      bearing_wear'
+    - 'a window with motor_overload at an early stage: motor current above 14 A and
+      winding temperature above 75 C rising together while vibration stays normal,
+      maybe an operator symptom note, but no W- or E- code yet; answer warning, motor_overload'
+    - 'a window with motor_overload at the warning stage: W-221 motor current warnings
+      plus the symptoms, no E- code; answer warning, motor_overload'
+    - 'a window with motor_overload reaching its alarm: the symptoms, earlier warnings
+      and the E-502 motor overload trip inside the window; answer alarm, motor_overload'
+    - 'a window with valve_clog at an early stage: reject rate rising above 1.0 %
+      and QC checks of one valve showing low fill below 495 ml, maybe an operator
+      symptom note, but no W- or E- code yet; answer warning, valve_clog'
+    - 'a window with valve_clog at the warning stage: W-112 fill deviation warnings
+      for that valve plus the symptoms, no E- code; answer warning, valve_clog'
+    - 'a window with valve_clog reaching its alarm: the symptoms, earlier warnings
+      and the E-118 reject limit stop inside the window; answer alarm, valve_clog'
+    - 'a window with conveyor_jam at an early stage: line speed falling below 11500
+      bottles/h with current spikes, maybe an operator symptom note, but no W- or
+      E- code yet; answer warning, conveyor_jam'
+    - 'a window with conveyor_jam at the warning stage: W-305 infeed backlog warnings
+      plus the symptoms, no E- code; answer warning, conveyor_jam'
+    - 'a window with conveyor_jam reaching its alarm: the symptoms, earlier warnings
+      and the E-340 infeed conveyor jam stop inside the window; answer alarm, conveyor_jam'
+    - 'a window with sensor_fault at an early stage: one sensor (bearing temperature,
+      winding temperature or vibration) intermittently showing impossible values (-40.0,
+      0.0, 99.9 or 999.9, NaN) while the others stay normal, maybe an operator symptom
+      note, but no W- or E- code yet; answer warning, sensor_fault'
+    - 'a window with sensor_fault at the warning stage: W-901 plausibility warnings
+      for that sensor plus the symptoms, no E- code; answer warning, sensor_fault'
+    - 'a window with sensor_fault reaching its alarm: the symptoms, earlier warnings
+      and the E-902 sensor signal lost, the sensor then reads --- inside the window;
+      answer alarm, sensor_fault'
+  - description: the controller firmware format of the window
+    name: firmware
+    values:
+    - fw3 key=value controller lines
+    - fw2 positional pipe-separated controller lines with numeric codes
+  output_is_json: true
+  train_generation_target: 1500
+  validation_instructions: Work out the correct answer from the 30 log lines and the
+    task's rules yourself before reading the answer. Reject the example if the window
+    does not have exactly 30 numbered lines; if the lines break the task's log formats;
+    if values leave the normal ranges or codes appear without a fault or operating
+    context that explains them; if an operator note or any line names a fault label,
+    a component key or the answer; if the answer's status, fault, component or action
+    differs from yours or the action is not the manual's exact text; if an evidence
+    line number does not point to a symptom line; if a sensor fault is on a sensor
+    other than brg, tmp or vib; or if the answer contains anything besides the JSON
+    object.
+trace_processing:
+  teacher_model_name: zai.glm-5.3-low-thinking
+tuning:
+  gradient_accumulation_steps: 4
+  learning_rate: 0.0002
+  num_train_epochs: 2
+  per_device_train_batch_size: 4
+  rlvr_llm_as_a_judge_model_name: zai.glm-5.3-low-thinking
+  rlvr_reward_metric: llm-judge-reference-free
