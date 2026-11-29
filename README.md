@@ -123,6 +123,9 @@ Python standard library and a single self-contained HTML page, so it runs with W
   false alarms, invalid answers (no JSON or no valid status)
 - **Truth** toggle (`T`): shows the simulator's label for each model's own window (models trail the newest
   window by a few lines), whether each verdict matches it, and each model's running agreement rate
+- **Same windows** toggle (or `--same-windows`): every model analyzes the same windows, and the next window
+  starts once all have answered, so the cards stay comparable. Off, each model takes the newest window
+  whenever it is free, and slower models skip more windows
 - **Not scored** windows: ambiguous situations that training and test never contained are left out of all
   scores: a run-up or CIP whose START / CIP-start line has scrolled out, and symptoms of a fault that a
   maintenance note later in the window says was repaired

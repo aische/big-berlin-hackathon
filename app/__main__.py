@@ -35,10 +35,14 @@ def _num(v):
 
 
 class Hub:
-    def __init__(self, machine: LiveMachine, speed: float):
+    def __init__(self, machine: LiveMachine, speed: float, same_windows: bool = False):
         self.machine = machine
         self.speed = speed
         self.paused = False
+        # same-windows mode: every model analyzes the same window; the next round starts when all have answered
+        self.same_windows = same_windows
+        self.round_end = -1  # window end handed to all models in the current round
+        self.round_done: set[int] = set()  # models that answered the current round
         self.clients: set[queue.Queue] = set()
         self.lock = threading.Lock()
         self.cond = threading.Condition()
@@ -120,14 +124,41 @@ class Hub:
             self.broadcast("alert", a)
 
     def full_state(self) -> dict:
-        return {**self.machine.state(), "speed": self.speed, "paused": self.paused}
+        return {**self.machine.state(), "speed": self.speed, "paused": self.paused, "same_windows": self.same_windows}
 
     # ---------- windows for workers ----------
     def wait_for_window(self, last_end: int) -> int:
+        """The window end a model should analyze next: the newest window, or the current round's in same-windows mode."""
         with self.cond:
-            while self.latest_end <= last_end:
+            while True:
+                target = self.round_end if self.same_windows else self.latest_end
+                if target > last_end:
+                    return target
                 self.cond.wait()
-            return self.latest_end
+
+    def finished(self, model: int, end: int) -> None:
+        """A model answered the window ending at `end`."""
+        with self.cond:
+            if end == self.round_end:
+                self.round_done.add(model)
+            self._next_round()
+
+    def _next_round(self) -> None:
+        """Start a new round once every model answered the current one and a newer window exists (cond held)."""
+        everyone_done = self.round_end < 0 or self.round_done >= {w.idx for w in self.workers}  # < 0: no round yet
+        if self.same_windows and everyone_done and self.latest_end > self.round_end:
+            self.round_end = self.latest_end
+            self.round_done = set()
+            self.cond.notify_all()
+
+    def set_same_windows(self, on: bool) -> None:
+        with self.cond:
+            self.same_windows = on
+            if on:  # start with the newest window; models that already answered it count as done
+                self.round_end = self.latest_end
+                self.round_done = {w.idx for w in self.workers if w.last_end >= self.round_end}
+                self._next_round()
+            self.cond.notify_all()
 
     # ---------- the clock ----------
     def loop(self) -> None:
@@ -164,6 +195,7 @@ class Hub:
         if got:
             with self.cond:
                 self.latest_end = self.truth["end"]
+                self._next_round()
                 self.cond.notify_all()
 
     # ---------- commands ----------
@@ -182,6 +214,8 @@ class Hub:
             self.speed = min(5.0, max(0.1, float(body.get("seconds", 1.0))))
         elif path == "/api/pause":
             self.paused = bool(body.get("paused", not self.paused))
+        elif path == "/api/same_windows":
+            self.set_same_windows(bool(body.get("on", not self.same_windows)))
         else:
             raise KeyError(path)
         st = self.full_state()
@@ -260,6 +294,8 @@ def main() -> None:
     ap.add_argument("--firmware", choices=["fw3", "fw2"], default="fw3")
     ap.add_argument("--model", action="append", nargs="+", default=[], metavar="ARG",
                     help="LABEL URL MODEL [API_KEY_ENV] — an OpenAI-compatible endpoint; repeat to compare models")
+    ap.add_argument("--same-windows", action="store_true",
+                    help="all models analyze the same windows (the next one starts when all have answered); toggle in the page")
     ap.add_argument("--allow-think", action="store_true",
                     help="let thinking models reason before answering (slow; off by default)")
     ap.add_argument("--no-json-mode", action="store_true",
@@ -271,7 +307,7 @@ def main() -> None:
     prompt_path = Path(a.system_prompt)
     prompt = prompt_path.read_text().strip() if prompt_path.exists() else system_prompt(load_spec())
 
-    hub = Hub(LiveMachine(seed=a.seed, firmware=a.firmware), a.speed)
+    hub = Hub(LiveMachine(seed=a.seed, firmware=a.firmware), a.speed, same_windows=a.same_windows)
     hub.models = [ModelSpec.parse_arg(m) for m in a.model]
     hub.workers = [ModelWorker(i, m, hub, prompt, no_think=not a.allow_think, json_mode=not a.no_json_mode) for i, m in enumerate(hub.models)]
     for w in hub.workers:

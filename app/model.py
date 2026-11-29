@@ -148,6 +148,7 @@ class ModelWorker(threading.Thread):
             got = self.hub.machine.window(end)
             if got is None:
                 self.last_end = end
+                self.hub.finished(self.idx, end)
                 continue
             start, win = got
             truth = self.hub.machine.truth(win)
@@ -193,6 +194,7 @@ class ModelWorker(threading.Thread):
             self.hub.broadcast("verdict", self.last_verdict)
             if pred is not None:
                 self.hub.record_alert(self.idx, pred, start, end, self.last_verdict["evidence_ids"], self.last_verdict["agrees"])
+            self.hub.finished(self.idx, end)  # before any pause, so a same-windows round isn't held up
             if error:
                 time.sleep(3)  # don't hammer a dead endpoint
             elif latency < self.min_interval:

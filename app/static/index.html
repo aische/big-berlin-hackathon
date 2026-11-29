@@ -175,6 +175,7 @@
       <div class="seg" id="speedseg"><button data-s="2">0.5×</button><button data-s="1">1×</button><button data-s="0.5">2×</button><button data-s="0.25">4×</button></div>
     </div>
     <button class="iconbtn" id="pause">Pause</button>
+    <label class="switch" title="All models analyze the same windows: the next window starts when every model has answered"><input type="checkbox" id="sametoggle"> same windows</label>
     <label class="switch" title="Show the simulator's ground truth (T)"><input type="checkbox" id="truthtoggle"> truth</label>
   </header>
 
@@ -461,6 +462,7 @@ function renderState() {
   document.querySelectorAll("#fwseg button").forEach((b) => { b.classList.toggle("on", b.dataset.fw === st.firmware); b.disabled = !st.can_firmware; });
   document.querySelectorAll("#speedseg button").forEach((b) => b.classList.toggle("on", Math.abs(+b.dataset.s - st.speed) < 1e-6));
   $("#pause").textContent = st.paused ? "Resume" : "Pause";
+  $("#sametoggle").checked = !!st.same_windows;
   const label = { cip: "CIP cleaning running", changeover: "changeover running", repair: "repair & restart running" };
   const developing = st.ticks_to_symptom != null
     ? `${nice(st.busy)} developing · first symptom in ~${Math.max(1, Math.round(st.ticks_to_symptom * st.speed))} s`
@@ -484,6 +486,7 @@ $("#repair").addEventListener("click", () => post("/api/repair"));
 document.querySelectorAll("#fwseg button").forEach((b) => b.addEventListener("click", () => post("/api/firmware", { firmware: b.dataset.fw })));
 document.querySelectorAll("#speedseg button").forEach((b) => b.addEventListener("click", () => post("/api/speed", { seconds: +b.dataset.s })));
 $("#pause").addEventListener("click", () => post("/api/pause", { paused: !S.state?.paused }));
+$("#sametoggle").addEventListener("change", (e) => post("/api/same_windows", { on: e.target.checked }));
 function setTruth(on) { S.showTruth = on; $("#truthtoggle").checked = on; renderTruth(); paintMarks(); S.models.forEach((_, i) => renderVerdict(i)); rerenderAlerts(); }
 $("#truthtoggle").addEventListener("change", (e) => setTruth(e.target.checked));
 document.addEventListener("keydown", (e) => { if (e.key === "t" && !e.metaKey && !e.ctrlKey && e.target.tagName !== "INPUT") setTruth(!S.showTruth); });
