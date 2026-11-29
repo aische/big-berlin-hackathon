@@ -77,12 +77,27 @@ python3 -m app --model Fine-tuned http://127.0.0.1:8080/v1 fl200 \
                --model Base http://localhost:11434/v1 qwen3.5:0.8b
 ```
 
+With the fine-tuned 350M model as a third card (the dashboard shows up to three models):
+
+```bash
+# fine-tuned LFM2.5-350M in a second llama-server on port 8082 (built like the 0.8B, see below)
+llama-server -m deploy/models/lfm2.5-350m-base-F16.gguf --lora deploy/models/fl200-350m-lora-F16.gguf \
+  --jinja --host 127.0.0.1 --port 8082 --ctx-size 8192 --alias fl200-350m \
+  --chat-template-kwargs '{"enable_thinking": false}'
+
+# dashboard with all three models
+python3 -m app --model Fine-tuned-0.8B http://127.0.0.1:8080/v1 fl200 \
+               --model Fine-tuned-350M http://127.0.0.1:8082/v1 fl200-350m \
+               --model Base http://localhost:11434/v1 qwen3.5:0.8b
+```
+
 Building the GGUF files (once): download the trained model from distil labs and convert the base model and
 the LoRA adapter.
 
 ```bash
 distil slm download --destination model <slm-id> && tar -xf model/model.tar -C model
 deploy/build_gguf.sh model fl200-0.8b          # writes deploy/models/*.gguf, prints the llama-server command
+# the 350M: SLM 1fe1f559-637d-45c5-a4d9-e03a0d05ca39, then: deploy/build_gguf.sh <dir> fl200-350m
 ```
 
 Other ways to run it:
