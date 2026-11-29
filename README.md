@@ -68,10 +68,11 @@ python3 -m app
 # base model via Ollama (works now; Ollama listens on 11434)
 python3 -m app --model Base http://localhost:11434/v1 phi4-mini:3.8b
 
-# after training: serve the fine-tuned GGUF with llama-server on 8080, then compare side by side
-llama-server -m fl200.gguf --jinja --port 8080 --chat-template-kwargs '{"enable_thinking": false}'
-python3 -m app --model Fine-tuned http://localhost:8080/v1 fl200 \
-               --model Base http://localhost:11434/v1 phi4-mini:3.8b
+# fine-tuned model: download it from distil, convert base + LoRA adapter to GGUF, serve with llama-server
+distil slm download --destination model <slm-id> && tar -xf model/model.tar -C model
+deploy/build_gguf.sh model fl200-0.8b          # prints the llama-server command; run it (port 8080)
+python3 -m app --model Fine-tuned http://127.0.0.1:8080/v1 fl200 \
+               --model Base http://localhost:11434/v1 qwen3.5:0.8b
 ```
 
 Each `--model` needs a running OpenAI-compatible server at its URL. The app checks them at startup and
@@ -117,7 +118,13 @@ the evidence shares a line with the truth. Stock models run locally via Ollama w
 | phi4-mini 3.8B, stock | 0.440 | 0.453 | 1/15 | 3.5 s |
 | Qwen3.5 4B, stock | 0.473 | 0.873 | 6/15 | 4.9 s |
 | GLM-5.3 (distil teacher, cloud), 2 runs | 0.967 / 0.960 | 0.967 / 0.960 | 15/15 | — |
-| fine-tuned student (distil labs) | | | | |
+| **Qwen3.5 2B, fine-tuned** (distil labs, 1,512 synthetic rows) | **0.947** | 0.947 | 15/15 | — |
+| **Qwen3.5 0.8B, fine-tuned** (distil labs, 1,512 synthetic rows) | **0.967** | 0.967 | 15/15 | — |
+| **Qwen3.5 0.8B, fine-tuned, local** (llama-server on an M2 Pro, offline) | **0.960** | 0.960 | 15/15 | 1.4 s |
+
+The fine-tuned 0.8B model matches the cloud teacher on every class, including all traps and sensor faults,
+while the same model untrained gets 3% right. Platform scores (distil's judge, partial credit) agree:
+2B 0.569 → 0.955, 0.8B 0.379 → 0.965, teacher 0.963.
 
 Typical stock-model errors: false alarms on run-up, CIP and changeover windows; evidence as quoted log lines
 instead of line numbers; missing keys; paraphrased action texts. The teacher only misses a few early warnings.

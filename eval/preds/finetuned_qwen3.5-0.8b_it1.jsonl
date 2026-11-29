@@ -1,0 +1,150 @@
+{"id": 0, "raw": "{\"status\": \"alarm\", \"fault\": \"valve_clog\", \"component\": \"filler_valve_V3\", \"action\": \"stop line, disassemble and clean the affected filling valve, recalibrate\", \"evidence\": [3, 10, 13, 14, 27]}"}
+{"id": 1, "raw": "{\"status\": \"alarm\", \"fault\": \"motor_overload\", \"component\": \"main_motor\", \"action\": \"lock out main motor, inspect motor and drive for blockage before restart\", \"evidence\": [9, 10, 20, 29, 30]}"}
+{"id": 2, "raw": "{\"status\": \"warning\", \"fault\": \"sensor_fault\", \"component\": \"sensor_brg\", \"action\": \"check wiring and connector of the affected sensor\", \"evidence\": [3, 12, 13, 28, 29]}"}
+{"id": 3, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 4, "raw": "{\"status\": \"alarm\", \"fault\": \"valve_clog\", \"component\": \"filler_valve_V6\", \"action\": \"stop line, disassemble and clean the affected filling valve, recalibrate\", \"evidence\": [10, 20, 22, 29, 30]}"}
+{"id": 5, "raw": "{\"status\": \"alarm\", \"fault\": \"motor_overload\", \"component\": \"main_motor\", \"action\": \"lock out main motor, inspect motor and drive for blockage before restart\", \"evidence\": [7, 17, 26, 27, 28]}"}
+{"id": 6, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 7, "raw": "{\"status\": \"warning\", \"fault\": \"valve_clog\", \"component\": \"filler_valve_V4\", \"action\": \"clean and recalibrate the affected filling valve at next stop\", \"evidence\": [10, 28, 30]}"}
+{"id": 8, "raw": "{\"status\": \"warning\", \"fault\": \"bearing_wear\", \"component\": \"drive_bearing\", \"action\": \"plan drive bearing replacement within 24h and monitor vibration\", \"evidence\": [2, 10, 14, 24, 27]}"}
+{"id": 9, "raw": "{\"status\": \"alarm\", \"fault\": \"bearing_wear\", \"component\": \"drive_bearing\", \"action\": \"stop line, replace drive bearing, check lubrication\", \"evidence\": [9, 20, 29, 30]}"}
+{"id": 10, "raw": "{\"status\": \"warning\", \"fault\": \"valve_clog\", \"component\": \"filler_valve_V5\", \"action\": \"clean and recalibrate the affected filling valve at next stop\", \"evidence\": [13, 24, 29, 30]}"}
+{"id": 11, "raw": "{\"status\": \"alarm\", \"fault\": \"sensor_fault\", \"component\": \"sensor_tmp\", \"action\": \"replace the affected sensor, machine itself is not damaged\", \"evidence\": [7, 14, 16, 19, 30]}"}
+{"id": 12, "raw": "{\"status\": \"alarm\", \"fault\": \"valve_clog\", \"component\": \"filler_valve_V2\", \"action\": \"stop line, disassemble and clean the affected filling valve, recalibrate\", \"evidence\": [4, 14, 16, 24, 29]}"}
+{"id": 13, "raw": "{\"status\": \"alarm\", \"fault\": \"bearing_wear\", \"component\": \"drive_bearing\", \"action\": \"stop line, replace drive bearing, check lubrication\", \"evidence\": [5, 16, 26, 29, 30]}"}
+{"id": 14, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 15, "raw": "{\"status\": \"alarm\", \"fault\": \"valve_clog\", \"component\": \"filler_valve_V3\", \"action\": \"stop line, disassemble and clean the affected filling valve, recalibrate\", \"evidence\": [6, 12, 21, 27, 30]}"}
+{"id": 16, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 17, "raw": "{\"status\": \"warning\", \"fault\": \"conveyor_jam\", \"component\": \"infeed_conveyor\", \"action\": \"check infeed conveyor for fallen or stuck bottles\", \"evidence\": [19, 21, 22, 25, 26]}"}
+{"id": 18, "raw": "{\"status\": \"warning\", \"fault\": \"bearing_wear\", \"component\": \"drive_bearing\", \"action\": \"plan drive bearing replacement within 24h and monitor vibration\", \"evidence\": [8, 14, 15, 21, 26]}"}
+{"id": 19, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 20, "raw": "{\"status\": \"alarm\", \"fault\": \"valve_clog\", \"component\": \"filler_valve_V3\", \"action\": \"stop line, disassemble and clean the affected filling valve, recalibrate\", \"evidence\": [8, 19, 28, 29, 30]}"}
+{"id": 21, "raw": "{\"status\": \"warning\", \"fault\": \"motor_overload\", \"component\": \"main_motor\", \"action\": \"reduce line speed and check motor load and cooling fan\", \"evidence\": [18, 20, 24, 26, 30]}"}
+{"id": 22, "raw": "{\"status\": \"warning\", \"fault\": \"bearing_wear\", \"component\": \"drive_bearing\", \"action\": \"plan drive bearing replacement within 24h and monitor vibration\", \"evidence\": [6, 10, 17, 28, 30]}"}
+{"id": 23, "raw": "{\"status\": \"warning\", \"fault\": \"conveyor_jam\", \"component\": \"infeed_conveyor\", \"action\": \"check infeed conveyor for fallen or stuck bottles\", \"evidence\": [23, 24, 25, 30]}"}
+{"id": 24, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 25, "raw": "{\"status\": \"warning\", \"fault\": \"motor_overload\", \"component\": \"main_motor\", \"action\": \"reduce line speed and check motor load and cooling fan\", \"evidence\": [11, 21, 25, 30]}"}
+{"id": 26, "raw": "{\"status\": \"alarm\", \"fault\": \"sensor_fault\", \"component\": \"sensor_brg\", \"action\": \"replace the affected sensor, machine itself is not damaged\", \"evidence\": [3, 5, 13, 23, 29]}"}
+{"id": 27, "raw": "{\"status\": \"warning\", \"fault\": \"bearing_wear\", \"component\": \"drive_bearing\", \"action\": \"plan drive bearing replacement within 24h and monitor vibration\", \"evidence\": [19, 20, 21, 30]}"}
+{"id": 28, "raw": "{\"status\": \"alarm\", \"fault\": \"conveyor_jam\", \"component\": \"infeed_conveyor\", \"action\": \"clear infeed conveyor jam and check guide rails before restart\", \"evidence\": [9, 10, 18, 21, 29]}"}
+{"id": 29, "raw": "{\"status\": \"warning\", \"fault\": \"motor_overload\", \"component\": \"main_motor\", \"action\": \"reduce line speed and check motor load and cooling fan\", \"evidence\": [10, 23, 24, 28]}"}
+{"id": 30, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 31, "raw": "{\"status\": \"warning\", \"fault\": \"motor_overload\", \"component\": \"main_motor\", \"action\": \"reduce line speed and check motor load and cooling fan\", \"evidence\": [18, 27, 28, 30]}"}
+{"id": 32, "raw": "{\"status\": \"alarm\", \"fault\": \"motor_overload\", \"component\": \"main_motor\", \"action\": \"lock out main motor, inspect motor and drive for blockage before restart\", \"evidence\": [5, 15, 25, 28, 29]}"}
+{"id": 33, "raw": "{\"status\": \"warning\", \"fault\": \"bearing_wear\", \"component\": \"drive_bearing\", \"action\": \"plan drive bearing replacement within 24h and monitor vibration\", \"evidence\": [10, 20, 29, 30]}"}
+{"id": 34, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 35, "raw": "{\"status\": \"warning\", \"fault\": \"sensor_fault\", \"component\": \"sensor_tmp\", \"action\": \"check wiring and connector of the affected sensor\", \"evidence\": [2, 7, 8, 16, 19]}"}
+{"id": 36, "raw": "{\"status\": \"alarm\", \"fault\": \"motor_overload\", \"component\": \"main_motor\", \"action\": \"lock out main motor, inspect motor and drive for blockage before restart\", \"evidence\": [3, 13, 19, 24, 27]}"}
+{"id": 37, "raw": "{\"status\": \"alarm\", \"fault\": \"conveyor_jam\", \"component\": \"infeed_conveyor\", \"action\": \"clear infeed conveyor jam and check guide rails before restart\", \"evidence\": [12, 14, 23, 29, 30]}"}
+{"id": 38, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 39, "raw": "{\"status\": \"warning\", \"fault\": \"conveyor_jam\", \"component\": \"infeed_conveyor\", \"action\": \"check infeed conveyor for fallen or stuck bottles\", \"evidence\": [17, 19, 24, 27, 28]}"}
+{"id": 40, "raw": "{\"status\": \"warning\", \"fault\": \"motor_overload\", \"component\": \"main_motor\", \"action\": \"reduce line speed and check motor load and cooling fan\", \"evidence\": [13, 16, 19, 20, 29]}"}
+{"id": 41, "raw": "{\"status\": \"alarm\", \"fault\": \"valve_clog\", \"component\": \"filler_valve_V3\", \"action\": \"stop line, disassemble and clean the affected filling valve, recalibrate\", \"evidence\": [4, 12, 16, 22, 30]}"}
+{"id": 42, "raw": "{\"status\": \"alarm\", \"fault\": \"motor_overload\", \"component\": \"main_motor\", \"action\": \"lock out main motor, inspect motor and drive for blockage before restart\", \"evidence\": [6, 17, 27, 28, 29]}"}
+{"id": 43, "raw": "{\"status\": \"alarm\", \"fault\": \"conveyor_jam\", \"component\": \"infeed_conveyor\", \"action\": \"clear infeed conveyor jam and check guide rails before restart\", \"evidence\": [16, 17, 26, 29, 30]}"}
+{"id": 44, "raw": "{\"status\": \"alarm\", \"fault\": \"bearing_wear\", \"component\": \"drive_bearing\", \"action\": \"stop line, replace drive bearing, check lubrication\", \"evidence\": [8, 18, 28, 29, 30]}"}
+{"id": 45, "raw": "{\"status\": \"warning\", \"fault\": \"sensor_fault\", \"component\": \"sensor_vib\", \"action\": \"check wiring and connector of the affected sensor\", \"evidence\": [1, 2, 3, 9, 19]}"}
+{"id": 46, "raw": "{\"status\": \"warning\", \"fault\": \"motor_overload\", \"component\": \"main_motor\", \"action\": \"reduce line speed and check motor load and cooling fan\", \"evidence\": [4, 5, 11, 21, 26]}"}
+{"id": 47, "raw": "{\"status\": \"warning\", \"fault\": \"conveyor_jam\", \"component\": \"infeed_conveyor\", \"action\": \"check infeed conveyor for fallen or stuck bottles\", \"evidence\": [25, 26, 27, 29]}"}
+{"id": 48, "raw": "{\"status\": \"warning\", \"fault\": \"sensor_fault\", \"component\": \"sensor_vib\", \"action\": \"check wiring and connector of the affected sensor\", \"evidence\": [3, 7, 11, 19, 30]}"}
+{"id": 49, "raw": "{\"status\": \"warning\", \"fault\": \"conveyor_jam\", \"component\": \"infeed_conveyor\", \"action\": \"check infeed conveyor for fallen or stuck bottles\", \"evidence\": [23, 24, 25, 27, 28]}"}
+{"id": 50, "raw": "{\"status\": \"alarm\", \"fault\": \"motor_overload\", \"component\": \"main_motor\", \"action\": \"lock out main motor, inspect motor and drive for blockage before restart\", \"evidence\": [10, 17, 21, 27]}"}
+{"id": 51, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 52, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 53, "raw": "{\"status\": \"warning\", \"fault\": \"sensor_fault\", \"component\": \"sensor_tmp\", \"action\": \"check wiring and connector of the affected sensor\", \"evidence\": [5, 6, 15, 16, 26]}"}
+{"id": 54, "raw": "{\"status\": \"warning\", \"fault\": \"motor_overload\", \"component\": \"main_motor\", \"action\": \"reduce line speed and check motor load and cooling fan\", \"evidence\": [4, 7, 9, 13, 27]}"}
+{"id": 55, "raw": "{\"status\": \"alarm\", \"fault\": \"bearing_wear\", \"component\": \"drive_bearing\", \"action\": \"stop line, replace drive bearing, check lubrication\", \"evidence\": [10, 12, 20, 27, 28]}"}
+{"id": 56, "raw": "{\"status\": \"warning\", \"fault\": \"valve_clog\", \"component\": \"filler_valve_V6\", \"action\": \"clean and recalibrate the affected filling valve at next stop\", \"evidence\": [8, 16, 18, 27, 28]}"}
+{"id": 57, "raw": "{\"status\": \"warning\", \"fault\": \"sensor_fault\", \"component\": \"sensor_vib\", \"action\": \"check wiring and connector of the affected sensor\", \"evidence\": [4, 8, 20, 21]}"}
+{"id": 58, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 59, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 60, "raw": "{\"status\": \"alarm\", \"fault\": \"conveyor_jam\", \"component\": \"infeed_conveyor\", \"action\": \"clear infeed conveyor jam and check guide rails before restart\", \"evidence\": [9, 19, 28, 29]}"}
+{"id": 61, "raw": "{\"status\": \"alarm\", \"fault\": \"sensor_fault\", \"component\": \"sensor_vib\", \"action\": \"replace the affected sensor, machine itself is not damaged\", \"evidence\": [3, 13, 25, 28, 29]}"}
+{"id": 62, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 63, "raw": "{\"status\": \"alarm\", \"fault\": \"conveyor_jam\", \"component\": \"infeed_conveyor\", \"action\": \"clear infeed conveyor jam and check guide rails before restart\", \"evidence\": [13, 23, 29, 30]}"}
+{"id": 64, "raw": "{\"status\": \"warning\", \"fault\": \"bearing_wear\", \"component\": \"drive_bearing\", \"action\": \"plan drive bearing replacement within 24h and monitor vibration\", \"evidence\": [22, 23, 26, 27, 30]}"}
+{"id": 65, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 66, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 67, "raw": "{\"status\": \"alarm\", \"fault\": \"valve_clog\", \"component\": \"filler_valve_V3\", \"action\": \"stop line, disassemble and clean the affected filling valve, recalibrate\", \"evidence\": [11, 17, 22, 29, 30]}"}
+{"id": 68, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 69, "raw": "{\"status\": \"warning\", \"fault\": \"valve_clog\", \"component\": \"filler_valve_V4\", \"action\": \"clean and recalibrate the affected filling valve at next stop\", \"evidence\": [7, 19, 25, 27, 30]}"}
+{"id": 70, "raw": "{\"status\": \"alarm\", \"fault\": \"sensor_fault\", \"component\": \"sensor_vib\", \"action\": \"replace the affected sensor, machine itself is not damaged\", \"evidence\": [9, 10, 21, 28]}"}
+{"id": 71, "raw": "{\"status\": \"warning\", \"fault\": \"conveyor_jam\", \"component\": \"infeed_conveyor\", \"action\": \"check infeed conveyor for fallen or stuck bottles\", \"evidence\": [14, 15, 25]}"}
+{"id": 72, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 73, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 74, "raw": "{\"status\": \"alarm\", \"fault\": \"valve_clog\", \"component\": \"filler_valve_V3\", \"action\": \"stop line, disassemble and clean the affected filling valve, recalibrate\", \"evidence\": [7, 17, 19, 28, 30]}"}
+{"id": 75, "raw": "{\"status\": \"alarm\", \"fault\": \"motor_overload\", \"component\": \"main_motor\", \"action\": \"lock out main motor, inspect motor and drive for blockage before restart\", \"evidence\": [2, 12, 22, 29, 30]}"}
+{"id": 76, "raw": "{\"status\": \"warning\", \"fault\": \"valve_clog\", \"component\": \"filler_valve_V5\", \"action\": \"clean and recalibrate the affected filling valve at next stop\", \"evidence\": [7, 11, 18, 22, 28]}"}
+{"id": 77, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 78, "raw": "{\"status\": \"alarm\", \"fault\": \"bearing_wear\", \"component\": \"drive_bearing\", \"action\": \"stop line, replace drive bearing, check lubrication\", \"evidence\": [6, 16, 26, 29, 30]}"}
+{"id": 79, "raw": "{\"status\": \"warning\", \"fault\": \"valve_clog\", \"component\": \"filler_valve_V2\", \"action\": \"clean and recalibrate the affected filling valve at next stop\", \"evidence\": [3, 8, 14, 24, 28]}"}
+{"id": 80, "raw": "{\"status\": \"alarm\", \"fault\": \"bearing_wear\", \"component\": \"drive_bearing\", \"action\": \"stop line, replace drive bearing, check lubrication\", \"evidence\": [2, 12, 29, 30]}"}
+{"id": 81, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 82, "raw": "{\"status\": \"warning\", \"fault\": \"sensor_fault\", \"component\": \"sensor_vib\", \"action\": \"check wiring and connector of the affected sensor\", \"evidence\": [5, 6, 11, 17, 27]}"}
+{"id": 83, "raw": "{\"status\": \"warning\", \"fault\": \"conveyor_jam\", \"component\": \"infeed_conveyor\", \"action\": \"check infeed conveyor for fallen or stuck bottles\", \"evidence\": [13, 14, 20, 25, 28]}"}
+{"id": 84, "raw": "{\"status\": \"alarm\", \"fault\": \"conveyor_jam\", \"component\": \"infeed_conveyor\", \"action\": \"clear infeed conveyor jam and check guide rails before restart\", \"evidence\": [10, 11, 21, 24, 28]}"}
+{"id": 85, "raw": "{\"status\": \"warning\", \"fault\": \"bearing_wear\", \"component\": \"drive_bearing\", \"action\": \"plan drive bearing replacement within 24h and monitor vibration\", \"evidence\": [4, 11, 13, 14, 28]}"}
+{"id": 86, "raw": "{\"status\": \"alarm\", \"fault\": \"sensor_fault\", \"component\": \"sensor_brg\", \"action\": \"replace the affected sensor, machine itself is not damaged\", \"evidence\": [1, 11, 16, 21, 30]}"}
+{"id": 87, "raw": "{\"status\": \"warning\", \"fault\": \"conveyor_jam\", \"component\": \"infeed_conveyor\", \"action\": \"check infeed conveyor for fallen or stuck bottles\", \"evidence\": [16, 17, 24, 25, 28]}"}
+{"id": 88, "raw": "{\"status\": \"alarm\", \"fault\": \"sensor_fault\", \"component\": \"sensor_tmp\", \"action\": \"replace the affected sensor, machine itself is not damaged\", \"evidence\": [3, 6, 16, 26, 28]}"}
+{"id": 89, "raw": "{\"status\": \"warning\", \"fault\": \"conveyor_jam\", \"component\": \"infeed_conveyor\", \"action\": \"check infeed conveyor for fallen or stuck bottles\", \"evidence\": [13, 16, 26, 27, 30]}"}
+{"id": 90, "raw": "{\"status\": \"alarm\", \"fault\": \"motor_overload\", \"component\": \"main_motor\", \"action\": \"lock out main motor, inspect motor and drive for blockage before restart\", \"evidence\": [2, 12, 15, 27, 28]}"}
+{"id": 91, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 92, "raw": "{\"status\": \"warning\", \"fault\": \"motor_overload\", \"component\": \"main_motor\", \"action\": \"reduce line speed and check motor load and cooling fan\", \"evidence\": [19, 23, 26, 29, 30]}"}
+{"id": 93, "raw": "{\"status\": \"warning\", \"fault\": \"motor_overload\", \"component\": \"main_motor\", \"action\": \"reduce line speed and check motor load and cooling fan\", \"evidence\": [4, 20, 23, 26, 30]}"}
+{"id": 94, "raw": "{\"status\": \"warning\", \"fault\": \"conveyor_jam\", \"component\": \"infeed_conveyor\", \"action\": \"check infeed conveyor for fallen or stuck bottles\", \"evidence\": [16, 18, 21, 26, 29]}"}
+{"id": 95, "raw": "{\"status\": \"warning\", \"fault\": \"sensor_fault\", \"component\": \"sensor_brg\", \"action\": \"check wiring and connector of the affected sensor\", \"evidence\": [2, 3, 7, 8, 25]}"}
+{"id": 96, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 97, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 98, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 99, "raw": "{\"status\": \"warning\", \"fault\": \"bearing_wear\", \"component\": \"drive_bearing\", \"action\": \"plan drive bearing replacement within 24h and monitor vibration\", \"evidence\": [18, 19, 25, 28, 29]}"}
+{"id": 100, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 101, "raw": "{\"status\": \"alarm\", \"fault\": \"sensor_fault\", \"component\": \"sensor_tmp\", \"action\": \"replace the affected sensor, machine itself is not damaged\", \"evidence\": [10, 20, 27, 28]}"}
+{"id": 102, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 103, "raw": "{\"status\": \"alarm\", \"fault\": \"valve_clog\", \"component\": \"filler_valve_V4\", \"action\": \"stop line, disassemble and clean the affected filling valve, recalibrate\", \"evidence\": [4, 14, 21, 24, 28]}"}
+{"id": 104, "raw": "{\"status\": \"alarm\", \"fault\": \"conveyor_jam\", \"component\": \"infeed_conveyor\", \"action\": \"clear infeed conveyor jam and check guide rails before restart\", \"evidence\": [10, 17, 21, 28]}"}
+{"id": 105, "raw": "{\"status\": \"alarm\", \"fault\": \"valve_clog\", \"component\": \"filler_valve_V4\", \"action\": \"stop line, disassemble and clean the affected filling valve, recalibrate\", \"evidence\": [8, 11, 22, 29, 30]}"}
+{"id": 106, "raw": "{\"status\": \"alarm\", \"fault\": \"conveyor_jam\", \"component\": \"infeed_conveyor\", \"action\": \"clear infeed conveyor jam and check guide rails before restart\", \"evidence\": [11, 21, 24, 27, 28]}"}
+{"id": 107, "raw": "{\"status\": \"alarm\", \"fault\": \"sensor_fault\", \"component\": \"sensor_brg\", \"action\": \"replace the affected sensor, machine itself is not damaged\", \"evidence\": [4, 10, 15, 26, 29]}"}
+{"id": 108, "raw": "{\"status\": \"alarm\", \"fault\": \"bearing_wear\", \"component\": \"drive_bearing\", \"action\": \"stop line, replace drive bearing, check lubrication\", \"evidence\": [2, 12, 22, 29, 30]}"}
+{"id": 109, "raw": "{\"status\": \"warning\", \"fault\": \"sensor_fault\", \"component\": \"sensor_tmp\", \"action\": \"check wiring and connector of the affected sensor\", \"evidence\": [11, 12, 21, 22, 28]}"}
+{"id": 110, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 111, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 112, "raw": "{\"status\": \"alarm\", \"fault\": \"bearing_wear\", \"component\": \"drive_bearing\", \"action\": \"stop line, replace drive bearing, check lubrication\", \"evidence\": [10, 20, 28, 29]}"}
+{"id": 113, "raw": "{\"status\": \"alarm\", \"fault\": \"motor_overload\", \"component\": \"main_motor\", \"action\": \"lock out main motor, inspect motor and drive for blockage before restart\", \"evidence\": [7, 17, 27, 28, 29]}"}
+{"id": 114, "raw": "{\"status\": \"alarm\", \"fault\": \"bearing_wear\", \"component\": \"drive_bearing\", \"action\": \"stop line, replace drive bearing, check lubrication\", \"evidence\": [9, 20, 26, 27]}"}
+{"id": 115, "raw": "{\"status\": \"warning\", \"fault\": \"bearing_wear\", \"component\": \"drive_bearing\", \"action\": \"plan drive bearing replacement within 24h and monitor vibration\", \"evidence\": [11, 16, 21, 24, 30]}"}
+{"id": 116, "raw": "{\"status\": \"alarm\", \"fault\": \"conveyor_jam\", \"component\": \"infeed_conveyor\", \"action\": \"clear infeed conveyor jam and check guide rails before restart\", \"evidence\": [14, 17, 24, 29, 30]}"}
+{"id": 117, "raw": "{\"status\": \"alarm\", \"fault\": \"conveyor_jam\", \"component\": \"infeed_conveyor\", \"action\": \"clear infeed conveyor jam and check guide rails before restart\", \"evidence\": [7, 9, 19, 28, 29]}"}
+{"id": 118, "raw": "{\"status\": \"warning\", \"fault\": \"motor_overload\", \"component\": \"main_motor\", \"action\": \"reduce line speed and check motor load and cooling fan\", \"evidence\": [11, 21, 26, 28, 29]}"}
+{"id": 119, "raw": "{\"status\": \"alarm\", \"fault\": \"motor_overload\", \"component\": \"main_motor\", \"action\": \"lock out main motor, inspect motor and drive for blockage before restart\", \"evidence\": [5, 10, 15, 26, 30]}"}
+{"id": 120, "raw": "{\"status\": \"warning\", \"fault\": \"valve_clog\", \"component\": \"filler_valve_V4\", \"action\": \"clean and recalibrate the affected filling valve at next stop\", \"evidence\": [2, 3, 11, 13, 25]}"}
+{"id": 121, "raw": "{\"status\": \"alarm\", \"fault\": \"motor_overload\", \"component\": \"main_motor\", \"action\": \"lock out main motor, inspect motor and drive for blockage before restart\", \"evidence\": [8, 18, 27, 28, 30]}"}
+{"id": 122, "raw": "{\"status\": \"alarm\", \"fault\": \"sensor_fault\", \"component\": \"sensor_vib\", \"action\": \"replace the affected sensor, machine itself is not damaged\", \"evidence\": [4, 13, 14, 28, 29]}"}
+{"id": 123, "raw": "{\"status\": \"alarm\", \"fault\": \"motor_overload\", \"component\": \"main_motor\", \"action\": \"lock out main motor, inspect motor and drive for blockage before restart\", \"evidence\": [10, 20, 26, 27]}"}
+{"id": 124, "raw": "{\"status\": \"alarm\", \"fault\": \"conveyor_jam\", \"component\": \"infeed_conveyor\", \"action\": \"clear infeed conveyor jam and check guide rails before restart\", \"evidence\": [15, 25, 29, 30]}"}
+{"id": 125, "raw": "{\"status\": \"warning\", \"fault\": \"sensor_fault\", \"component\": \"sensor_vib\", \"action\": \"check wiring and connector of the affected sensor\", \"evidence\": [22, 23, 26]}"}
+{"id": 126, "raw": "{\"status\": \"warning\", \"fault\": \"motor_overload\", \"component\": \"main_motor\", \"action\": \"reduce line speed and check motor load and cooling fan\", \"evidence\": [5, 15, 18, 26]}"}
+{"id": 127, "raw": "{\"status\": \"warning\", \"fault\": \"valve_clog\", \"component\": \"filler_valve_V2\", \"action\": \"clean and recalibrate the affected filling valve at next stop\", \"evidence\": [12, 27, 29, 30]}"}
+{"id": 128, "raw": "{\"status\": \"warning\", \"fault\": \"valve_clog\", \"component\": \"filler_valve_V6\", \"action\": \"clean and recalibrate the affected filling valve at next stop\", \"evidence\": [2, 5, 7, 13, 25]}"}
+{"id": 129, "raw": "{\"status\": \"alarm\", \"fault\": \"sensor_fault\", \"component\": \"sensor_vib\", \"action\": \"replace the affected sensor, machine itself is not damaged\", \"evidence\": [9, 10, 14, 21, 29]}"}
+{"id": 130, "raw": "{\"status\": \"warning\", \"fault\": \"valve_clog\", \"component\": \"filler_valve_V5\", \"action\": \"clean and recalibrate the affected filling valve at next stop\", \"evidence\": [8, 15, 18, 27, 30]}"}
+{"id": 131, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 132, "raw": "{\"status\": \"alarm\", \"fault\": \"sensor_fault\", \"component\": \"sensor_tmp\", \"action\": \"replace the affected sensor, machine itself is not damaged\", \"evidence\": [4, 5, 9, 16, 30]}"}
+{"id": 133, "raw": "{\"status\": \"alarm\", \"fault\": \"valve_clog\", \"component\": \"filler_valve_V1\", \"action\": \"stop line, disassemble and clean the affected filling valve, recalibrate\", \"evidence\": [6, 12, 18, 28, 30]}"}
+{"id": 134, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 135, "raw": "{\"status\": \"alarm\", \"fault\": \"bearing_wear\", \"component\": \"drive_bearing\", \"action\": \"stop line, replace drive bearing, check lubrication\", \"evidence\": [5, 16, 26, 28, 29]}"}
+{"id": 136, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 137, "raw": "{\"status\": \"warning\", \"fault\": \"bearing_wear\", \"component\": \"drive_bearing\", \"action\": \"plan drive bearing replacement within 24h and monitor vibration\", \"evidence\": [17, 27, 30]}"}
+{"id": 138, "raw": "{\"status\": \"alarm\", \"fault\": \"bearing_wear\", \"component\": \"drive_bearing\", \"action\": \"stop line, replace drive bearing, check lubrication\", \"evidence\": [6, 16, 27, 28, 29]}"}
+{"id": 139, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 140, "raw": "{\"status\": \"alarm\", \"fault\": \"bearing_wear\", \"component\": \"drive_bearing\", \"action\": \"stop line, replace drive bearing, check lubrication\", \"evidence\": [5, 15, 25, 28, 29]}"}
+{"id": 141, "raw": "{\"status\": \"warning\", \"fault\": \"sensor_fault\", \"component\": \"sensor_vib\", \"action\": \"check wiring and connector of the affected sensor\", \"evidence\": [4, 5, 8, 16, 26]}"}
+{"id": 142, "raw": "{\"status\": \"warning\", \"fault\": \"valve_clog\", \"component\": \"filler_valve_V3\", \"action\": \"clean and recalibrate the affected filling valve at next stop\", \"evidence\": [14, 15, 19, 24, 30]}"}
+{"id": 143, "raw": "{\"status\": \"alarm\", \"fault\": \"sensor_fault\", \"component\": \"sensor_vib\", \"action\": \"replace the affected sensor, machine itself is not damaged\", \"evidence\": [8, 9, 19, 28, 29]}"}
+{"id": 144, "raw": "{\"status\": \"alarm\", \"fault\": \"conveyor_jam\", \"component\": \"infeed_conveyor\", \"action\": \"clear infeed conveyor jam and check guide rails before restart\", \"evidence\": [7, 17, 18, 28, 29]}"}
+{"id": 145, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 146, "raw": "{\"status\": \"warning\", \"fault\": \"sensor_fault\", \"component\": \"sensor_vib\", \"action\": \"check wiring and connector of the affected sensor\", \"evidence\": [2, 9, 15, 25, 26]}"}
+{"id": 147, "raw": "{\"status\": \"normal\", \"fault\": \"none\", \"component\": \"none\", \"action\": \"none\", \"evidence\": []}"}
+{"id": 148, "raw": "{\"status\": \"warning\", \"fault\": \"conveyor_jam\", \"component\": \"infeed_conveyor\", \"action\": \"check infeed conveyor for fallen or stuck bottles\", \"evidence\": [17, 21, 28, 29, 30]}"}
+{"id": 149, "raw": "{\"status\": \"alarm\", \"fault\": \"valve_clog\", \"component\": \"filler_valve_V3\", \"action\": \"stop line, disassemble and clean the affected filling valve, recalibrate\", \"evidence\": [5, 9, 15, 19, 30]}"}
