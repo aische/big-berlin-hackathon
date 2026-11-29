@@ -2,7 +2,7 @@
 
 Usage: python3 evaluate.py --split dev --models base --limit 4
        python3 evaluate.py --split test --models base,tuned
-Final evaluation always uses all 480 views for each requested model. Interrupted
+Final evaluation uses every view in the frozen selection plan (480 without a plan). Interrupted
 runs resume only under identical data, prompt, policy and model-file fingerprints.
 """
 import argparse
@@ -312,7 +312,7 @@ def main(argv=None):
     parser.add_argument("--adapter-path", type=Path, default=ROOT / "deployment/factory-diagnostics-lora-f16.gguf")
     args = parser.parse_args(argv)
     if args.split == "test" and args.limit is not None:
-        parser.error("Final test must use every frozen view; --limit is development-only")
+        parser.error("Final test must use every planned frozen view; --limit is development-only")
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")
     models = args.models.split(",")
@@ -334,11 +334,16 @@ def main(argv=None):
     all_predictions, errors = [], []
     try:
         selection = verify_selection(args.base_path, args.adapter_path) if args.split == 'test' else None
+        if selection:
+            try:
+                selected = server.planned_final_episodes(all_episodes, selection)
+            except (ValueError, KeyError, TypeError) as error:
+                raise IntegrityError(str(error)) from error
         for model in models:
             directory = output / model
             try:
                 binding = binding_for(args.split, model, args.base_path, args.adapter_path)
-                cached = load_journal(directory, binding, all_episodes)
+                cached = load_journal(directory, binding, selected if args.split == 'test' else all_episodes)
                 seen = {r["episode_id"] for r in cached}
                 runtime_identity = verify_runtime(model, args.base_path, args.adapter_path) if any(e["id"] not in seen for e in selected) else None
                 for ep in selected:
@@ -372,12 +377,14 @@ def main(argv=None):
                     all_predictions.extend(r for r in cached if r["model"] == model and r["episode_id"] in selected_ids)
                 append_jsonl(output / "errors.jsonl", errors[-1])
         metrics = metric_cells(selected, all_predictions)
-        complete = args.split == "test" and len(all_episodes) == 480 and all(metrics.get(k, {}).get("n") == 240 for k in CELLS)
+        expected_n, expected_views = server.evaluation_counts(selection or {})
+        complete = args.split == "test" and len(selected) == expected_views and all(metrics.get(k, {}).get("n") == expected_n for k in CELLS)
         bootstrap = paired_bootstrap(selected, all_predictions, policy["bootstrap_repetitions"], policy["bootstrap_seed"])
         decision, gates, shift = verdict(metrics, bootstrap, policy, complete)
         result = dict(status="complete" if complete else "pending", verdict=decision, split=args.split,
                       selection_sha256=digest(selection) if selection else None,
-                      scope="confirmatory final" if args.split == "test" else "development smoke / development only",
+                      scope=("time-limited balanced final subset" if selection and selection.get("evaluation_plan") else "confirmatory full final") if args.split == "test" else "development smoke / development only",
+                      evaluation_plan_sha256=selection.get("evaluation_plan_sha256") if selection else None,
                       metrics=metrics, predictions=all_predictions, gates=gates, shift_claim=shift,
                       paired_target_gain=bootstrap, simple_baselines=baseline_results(selected),
                       coverage=dict(selected_episodes=len(selected), frozen_episodes=len(all_episodes), prediction_rows=len(all_predictions)),

@@ -53,6 +53,21 @@ def json_digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
 
+def evaluation_counts(selection):
+    from evaluation_plan import validate_selection_plan
+    plan = validate_selection_plan(selection)
+    return plan['n_per_variant'], plan['n_views']
+
+
+def planned_final_episodes(rows, selection):
+    from evaluation_plan import validate_selection_plan
+    plan = validate_selection_plan(selection, rows)
+    if plan.get('episode_ids') is None:
+        return rows
+    by_id = {e['id']: e for e in rows}
+    return [by_id[key] for key in plan['episode_ids']]
+
+
 def publication_allowed(result):
     selection = read(ROOT / 'selection.json', {})
     if result.get('status') != 'complete' or not selection.get('frozen'):
@@ -64,8 +79,12 @@ def publication_allowed(result):
     manifest = ROOT / 'data/manifest.json'
     if not manifest.exists() or selection.get('dataset_manifest_sha256') != hashlib.sha256(manifest.read_bytes()).hexdigest():
         return False
+    try:
+        n, _ = evaluation_counts(selection)
+    except (ValueError, KeyError, TypeError, OSError):
+        return False
     metrics = result.get('metrics', {})
-    return all(metrics.get(cell, {}).get('n') == 240 for cell in (
+    return all(metrics.get(cell, {}).get('n') == n for cell in (
         'base_source', 'base_retrofit', 'tuned_source', 'tuned_retrofit'))
 
 
@@ -77,10 +96,14 @@ def evaluation():
     progress = read(ROOT / 'evaluation/progress.json', {})
     counts = {key: value for key, value in progress.get('completed', {}).items()
               if key in ('base', 'tuned') and isinstance(value, int)}
+    try:
+        target = evaluation_counts(read(ROOT / 'selection.json', {}))[1]
+    except (ValueError, KeyError, TypeError, OSError):
+        target = 480
     return {
         'status': 'pending', 'verdict': 'PENDING', 'metrics': {},
         'predictions': [], 'gates': [],
-        'progress': {'completed': counts, 'target_per_model': 480},
+        'progress': {'completed': counts, 'target_per_model': target},
         'limitations': ['Final scores stay sealed until development-only model selection and the complete paired evaluation.'],
     }
 
@@ -140,7 +163,7 @@ def state():
     # Keep untouched final inputs out of the interactive development screen.
     shown = [e for e in all_episodes if e['split'] == 'dev']
     if ev.get('status') == 'complete':
-        shown += [e for e in all_episodes if e['split'] == 'test']
+        shown += planned_final_episodes([e for e in all_episodes if e['split'] == 'test'], read(ROOT / 'selection.json', {}))
     counts = {s: len({e['family_id'] for e in all_episodes if e['split'] == s}) for s in ('train', 'dev', 'test')}
     return {'episodes': shown, 'labels': LABELS, 'dataset': {
         'version': 'factory-v3', 'synthetic': True, 'splits': counts,
@@ -183,7 +206,12 @@ class Handler(BaseHTTPRequestHandler):
             file = choices.get(split)
             if file is None or not file.exists():
                 return self.send({'error': 'Dataset export is not ready.'}, 404)
-            data = file.read_bytes()
+            if split == 'test':
+                rows = [json.loads(line) for line in file.read_text().splitlines() if line.strip()]
+                rows = planned_final_episodes(rows, read(ROOT / 'selection.json', {}))
+                data = ''.join(json.dumps(row) + '\n' for row in rows).encode()
+            else:
+                data = file.read_bytes()
             self.send_response(200)
             self.send_header('Content-Type', 'application/x-ndjson' if file.suffix == '.jsonl' else 'application/json')
             self.send_header('Content-Disposition', 'attachment; filename="factory-' + split + file.suffix + '"')
@@ -224,6 +252,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send({'error': 'Unknown episode.'}, 404)
             if ep['split'] == 'test' and evaluation().get('status') != 'complete':
                 return self.send({'error': 'Final test is sealed until the confirmatory evaluation.'}, 409)
+            if ep['split'] == 'test':
+                allowed = read(ROOT / 'selection.json', {}).get('evaluation_plan', {}).get('episode_ids')
+                if allowed is not None and ep['id'] not in allowed:
+                    return self.send({'error': 'Episode is outside the frozen final evaluation plan.'}, 409)
             result = predict(ep, model)
             with LOCK:
                 path = ROOT / 'evaluation/demo-predictions.jsonl'

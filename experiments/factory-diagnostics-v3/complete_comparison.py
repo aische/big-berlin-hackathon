@@ -9,7 +9,7 @@ Examples (run only after final completion):
 
 Teacher input contract: status='complete', split='test', normalization='strip_only',
 model_name, dataset_sha256 (SHA256 of data/test.jsonl), and predictions containing
-all 480 {episode_id, input_sha256, prediction, label} rows. input_sha256 uses
+all planned {episode_id, input_sha256, prediction, label} rows (480 without a plan). input_sha256 uses
  evaluate.digest(input), matching the local evaluator. Supplied aggregate scores
 are ignored; invalid output strings count as errors after edge whitespace trim.
 """
@@ -51,6 +51,7 @@ def final_episodes(root):
         families.setdefault(e['family_id'], []).append(e['variant'])
     if len(families) != 240 or any(sorted(v) != ['retrofit', 'source'] for v in families.values()):
         raise IntegrityError('Final dataset must contain paired independent families')
+    episodes = server.planned_final_episodes(episodes, server.read(root / "selection.json", {}))
     return episodes, expected
 
 
@@ -102,8 +103,8 @@ def teacher_benchmark(payload, episodes, dataset_hash):
     if not isinstance(payload.get('model_name'), str) or not payload['model_name'].strip():
         raise IntegrityError('Teacher model identity is required')
     rows = payload.get('predictions')
-    if not isinstance(rows, list) or len(rows) != 480:
-        raise IntegrityError('Teacher benchmark must contain all 480 predictions')
+    if not isinstance(rows, list) or len(rows) != len(episodes):
+        raise IntegrityError('Teacher benchmark must contain every planned prediction')
     by_id = {e['id']: e for e in episodes}
     predictions = {}
     for row in rows:

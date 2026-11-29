@@ -1,0 +1,9 @@
+raw/
+*.webm
+*-preview.mp4
+*-preview.png
+*-timings.json
+*-source.json
+*-segment.mp4
+concat.txt
+segments/

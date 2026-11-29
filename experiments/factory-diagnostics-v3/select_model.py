@@ -6,6 +6,7 @@ import time
 
 import evaluate
 import server
+from evaluation_plan import validate_selection_plan
 
 ROOT = Path(__file__).resolve().parent
 CANDIDATES = {'qwen06b': ('Qwen3-0.6B', .6), 'qwen4b': ('Qwen3-4B-Instruct-2507', 4)}
@@ -82,6 +83,11 @@ def main():
                'development_result_sha256': sources,
                'decoding': {'temperature': 0, 'seed': 29112026, 'max_tokens': 64, 'enable_thinking': False},
                'reason': 'Qualified development performance; smaller model preferred within predeclared tolerance.'}
+    plan = server.read(ROOT / 'evaluation-plan.json')
+    if plan is not None:
+        receipt['evaluation_plan'] = plan
+        receipt['evaluation_plan_sha256'] = evaluate.digest(plan)
+        validate_selection_plan(receipt)
     # Exclusive create prevents an accidental second candidate selection.
     with (ROOT / 'selection.json').open('x') as f:
         f.write(json.dumps(receipt, indent=2) + '\n')

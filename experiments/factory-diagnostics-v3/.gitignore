@@ -13,9 +13,14 @@
 !/training/config.yaml
 !/training/job_description.json
 !/training/SELECTION_PROTOCOL.md
+!/training/TRAINING_LINEAGE.md
+!/training/PUBLIC_RUN_RECEIPT.json
 /teacher-checks/*
 !/teacher-checks/run.py
-/teacher-final/
+/teacher-final/*
+!/teacher-final/run.py
+!/teacher-final/test_runner.py
+!/teacher-final/README.md
 /deployment/*
 !/deployment/.gitignore
 !/deployment/base-0.6b-provenance.json

@@ -62,7 +62,9 @@ The current adapter converter reuses the pinned tool environment in `experiments
 
 ## Benchmark boundary
 
-The frozen benchmark has 900 physical families: 600 training, 60 development and 240 final, each with source and retrofit text views. The original training upload has 720 rows; its 120-row platform test file is **development only**. The 480 final views stay local.
+The frozen benchmark has 900 physical families: 600 training, 60 development and 240 final, each with source and retrofit text views. The original training upload has 720 rows; its 120-row platform test file is **development only**. The full final pool contains 480 views.
+
+Before final inference, the submission deadline prompted a declared balanced subset: **120 physical families, 20 per class, with both equipment views retained: 240 observations per model**. Selection uses a fixed SHA256 ordering within each class, not model outcomes. The [evaluation plan](evaluation-plan.json) binds the full benchmark manifest and is embedded in the frozen model-selection receipt. Results must be described as this subset, not the full final pool. The remaining final families are unevaluated.
 
 V3 is an audit-driven rendering correction of the same physical holdout, **not a new independent physical test set**. An audit found that seed parity selected synonymous retrofit phrases associated with label groups. V3 uses an independent, stratified rendering assignment, with both phrases equally frequent in every class and split. A phrase-only predictor is exactly at the six-class chance rate. The previous local run stopped with 319 durable base predictions; it remains an incomplete, sealed pilot. No final aggregate outcomes informed this correction.
 
@@ -84,11 +86,11 @@ Development inference uses explicit artifact paths and the desired runtime URL:
 
 ```bash
 FACTORY_MODEL_URL=http://127.0.0.1:8082 python3 evaluate.py \
-  --split dev --models base --limit 4 \
+  --split dev --candidate qwen06b --models base --limit 4 \
   --base-path deployment/Qwen3-0.6B-Q8_0.gguf
 ```
 
-Final evaluation is permitted only after `selection.json` freezes the development-selected artifacts, dataset, prompt and policy. It uses all 480 views for both model arms, the same input/prompt and decoding settings, and the same quantized base. Do not choose prompts or models from final results. Resumption rejects mismatched fingerprints; partial final metrics and predictions stay sealed.
+Final evaluation is permitted only after `selection.json` freezes the development-selected artifacts, dataset, prompt, policy and evaluation plan. Both model arms use the same 240 planned observations, input/prompt and decoding settings, and the same quantized base. Do not choose prompts or models from final results. Resumption rejects mismatched fingerprints; partial final metrics and predictions stay sealed.
 
 Reported measures include accuracy, macro F1, output validity, per-class fault recall, normal false alarms, paired family bootstrap uncertainty, and fixed keyword / training-only naive Bayes baselines. Adaptation and the source-to-retrofit shift claim are separate gates. Label-only model outputs do not provide grounded rationales; displayed evidence belongs to the simulator/input.
 

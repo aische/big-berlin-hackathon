@@ -31,6 +31,8 @@ Open [the local factory](http://127.0.0.1:8787). This preview supports playback,
 
 Split by physical run before training: 600 training, 60 development and 240 final families, each with original and retrofit text views. A separate 1,500-family training pool is labeled by a teacher and checked against simulator truth. Teacher disagreements are rejected. Final evaluation is locked behind development-only model selection and artifact fingerprints.
 
+The submission run uses a **predeclared balanced final subset: 120 physical families, both views, 240 observations per model**. This deadline amendment was frozen before final inference and is recorded in the [evaluation plan](experiments/factory-diagnostics-v3/evaluation-plan.json). It is not the full 480-view final pool.
+
 The experiment tests adaptation within an invented simulation. It does not establish industrial reliability, superiority over a tailored rules engine, or a measured hardware/latency advantage. The earlier v2 pilot is excluded after a wording shortcut was found and corrected; v3 uses the same uninspected physical holdout with corrected wording.
 
 ## Checks

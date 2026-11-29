@@ -38,3 +38,13 @@ export function trainingCounts(training:Record<string,unknown>={}){
   const count=(v:unknown)=>typeof v==='number'&&Number.isInteger(v)&&v>=0?v:undefined;
   return {rows:count(training.training_rows),accepted:count(training.teacher_accepted_rows)};
 }
+
+export function publishedComparisons(evaluation:{status:string;shift_claim?:{verdict:string};simple_baselines?:Record<string,Record<string,{macro_f1:number;n:number}>>}|undefined){
+  if(evaluation?.status!=='complete')return {shift:undefined,baseline:undefined};
+  return {shift:evaluation.shift_claim,baseline:evaluation.simple_baselines?.matched_training_unigram_nb};
+}
+export function costPresentation(training:Record<string,unknown>={}){
+  const dollars=(v:unknown)=>typeof v==='number'&&Number.isFinite(v)&&v>=0?'$'+v.toFixed(3):undefined;
+  const scope=statusText(training.accounting_scope)||statusText(training.actual_debit_scope);
+  return {reserved:dollars(training.spent_usd),actual:dollars(training.actual_debit_usd),scope};
+}
