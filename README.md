@@ -235,3 +235,9 @@ the task. A gemma-3 270M run trained, but distil's evaluation could not load its
 - The system prompt is built from the spec (`python3 -m sim prompt`). Changing the spec changes
   the prompt, so freeze the spec once training starts.
 - The simulator is the only source of test labels. Never take test labels from the teacher.
+
+## Additional interactive UI and fine-tuning methodology
+
+[Factory Observatory](alternatives/factory-observatory/README.md) is a supplementary interactive Three.js factory UI with its own setup and documented fine-tuning evaluation. All additional code, research, results and its separate walkthrough are contained in [`alternatives/factory-observatory/`](alternatives/factory-observatory/). The submitted FL-200 project and official competition video above remain unchanged.
+
+![Factory Observatory: animated bottling line and its live evidence stream](alternatives/factory-observatory/preview.png)

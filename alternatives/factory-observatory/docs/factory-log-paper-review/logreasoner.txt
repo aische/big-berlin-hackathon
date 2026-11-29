@@ -1,0 +1,3110 @@
+SOURCE: https://arxiv.org/html/2509.20798v1
+HTML full-text extraction; mathematical markup may be duplicated. Figure-only text is in the accompanying PDF.
+
+LogReasoner:
+Empowering LLMs with Expert-like Coarse-to-Fine Reasoning for Log Analysis Tasks
+DOI:
+XXXXXXX.XXXXXXX
+CCS:
+Software and its engineering Software maintenance tools
+CCS:
+Computing methodologies Artificial intelligence
+Lipeng Ma
+email:
+lpma21@m.fudan.edu.cn
+Affiliation:
+Shanghai Key Laboratory of Data Science, School of Computer Science, Fudan University
+,
+Shanghai
+,
+China
+,
+Yixuan Li
+Affiliation:
+Shanghai Key Laboratory of Data Science, School of Computer Science, Fudan University
+,
+Shanghai
+,
+China
+email:
+yxli24@m.fudan.edu.cn
+,
+Weidong Yang
+Affiliation:
+Shanghai Key Laboratory of Data Science, School of Computer Science, Fudan University
+,
+Shanghai
+,
+China
+email:
+wdyang@fudan.edu.cn
+,
+Mingjie Zhou
+Affiliation:
+Shanghai Key Laboratory of Data Science, School of Computer Science, Fudan University
+,
+Shanghai
+,
+China
+,
+200433
+email:
+mjzhou19@fudan.edu.cn
+,
+Xinyi Liu
+Affiliation:
+Shanghai Key Laboratory of Data Science, School of Computer Science, Fudan University
+,
+Shanghai
+,
+China
+,
+200433
+email:
+liuxiny24@m.fudan.edu.cn
+,
+Ben Fei
+Affiliation:
+Shanghai Key Laboratory of Data Science, School of Computer Science, Fudan University
+,
+Shanghai
+,
+China
+,
+200433
+email:
+bfei21@m.fudan.edu.cn
+,
+Shuhao Li
+Affiliation:
+Shanghai Key Laboratory of Data Science, School of Computer Science, Fudan University
+,
+Shanghai
+,
+China
+,
+200433
+email:
+shli23@m.fudan.edu.cn
+,
+Xiaoyan Sun
+Affiliation:
+School of Artificial Intelligence and Computer Science, Jiangnan University
+,
+Shanghai
+,
+China
+,
+200433
+email:
+shli23@m.fudan.edu.cn
+,
+Sihang Jiang
+Affiliation:
+Shanghai Key Laboratory of Data Science, School of Computer Science, Fudan University
+,
+Shanghai
+,
+China
+,
+200433
+email:
+jiangsihang@fudan.edu.cn
+and
+Yanghua Xiao
+Affiliation:
+Shanghai Key Laboratory of Data Science, School of Computer Science, Fudan University
+,
+Shanghai
+,
+China
+,
+200433
+email:
+shawyh@fudan.edu.cn
+2018
+Abstract.
+Log analysis is crucial for monitoring system health and diagnosing failures in complex systems. Recent advances in large language models (LLMs) offer new opportunities for automated log analysis, leveraging their reasoning capabilities to perform tasks such as anomaly detection and failure prediction.
+However, general-purpose LLMs struggle to formulate structured reasoning workflows that align with expert cognition and deliver precise details of reasoning steps.
+To address these challenges, we propose LogReasoner, a coarse-to-fine reasoning enhancement framework designed to enable LLMs to reason log analysis tasks like experts.
+LogReasoner consists of two stages: (1) coarse-grained enhancement of expert thinking, where high-level expert thoughts are constructed from collected troubleshooting flowcharts and existing tasks to enable LLMs to formulate structured reasoning workflows and (2) fine-grained enhancement of specific steps, where we first fine-tune the LLM with task-specific stepwise solutions to enhance the LLM for instantiated reasoning, then employ the preference learning to calibrate the LLM’s reasoning details from its mistakes, further strengthen the LLM’s analytical granularity and correctness.
+We evaluate LogReasoner on four distinct log analysis tasks using open-source LLMs such as Qwen-2.5 and Llama-3. Experimental results show that LogReasoner significantly outperforms existing LLMs, achieving state-of-the-art performance and demonstrating its effectiveness in enhancing the reasoning capabilities of LLMs for log analysis.
+Our source code and detailed experimental data are available at
+https://github.com/LeaperOvO/LogReasoner
+.
+Keywords:
+Large Language Model, Automated Log Analysis, Reasoning Enhancement
+1.
+Introduction
+Figure 1.
+Examples of different LLMs reasoning on anomaly detection, where Llama3 and GPT-4o lack the expert thinking to formulate a reasoning workflow and provide precise evidence within the reasoning steps. In contrast, LogReasoner explicitly decomposes the task by first outlining a high-level reasoning framework, then filling it with precise details, and ultimately generating a reliable answer.
+Logs are indispensable for recording the runtime status of complex systems, providing crucial information for monitoring system health and diagnosing failures
+(
+He et al., 2021
+;
+Zhang et al., 2024b
+;
+Cui et al., 2024
+)
+. Traditionally, log analysis has relied heavily on experienced specialists manually inspecting massive volumes of log data, a process that is both labor-intensive and inefficient
+(
+Zhang et al., 2021
+)
+.
+To address these inefficiencies, automated log analysis has emerged as a promising solution, leveraging machine learning or deep learning models to identify critical information from log data
+(
+Du et al., 2017
+;
+Zhang et al., 2019
+;
+Li et al., 2020
+;
+Le and Zhang, 2021
+;
+Liu et al., 2022
+;
+Almodovar et al., 2024
+;
+Le and Zhang, 2022
+;
+Yu et al., 2024
+;
+Zhang et al., 2024a
+)
+.
+Recently, driven by the rapid advances in large language models (LLMs) and their enhanced reasoning abilities
+(
+Chen et al., 2025
+)
+, LLMs have evolved beyond simple answer generation to simulate human-like, step-by-step reasoning processes
+(
+Wei et al., 2022
+;
+Chen et al., 2025
+)
+. This has led to remarkable success in solving complex problems, such as code generation
+(
+Du et al., 2024
+;
+Jiang et al., 2024a
+)
+and mathematical reasoning
+(
+Huang et al., 2025a
+;
+Xia et al., 2025
+)
+.
+Inspired by this, LLM-based approaches for automated log analysis have attracted widespread attention
+(
+Le and Zhang, 2023
+;
+Jiang et al., 2024b
+;
+Xu et al., 2024b
+;
+Ma et al., 2024c
+;
+Zhong et al., 2024
+;
+Ma et al., 2024b
+;
+Liu et al., 2024a
+;
+Wang et al., 2024
+;
+Ma et al., 2025
+;
+Xu et al., 2025
+;
+Astekin et al., 2024
+;
+Le et al., 2025
+)
+.
+Unlike traditional methods, which typically require extensive labeled data and domain-specific training, LLMs can analyze logs via prompting techniques, offering parameter-free solutions and achieving significant progress in tasks such as anomaly detection and failure prediction.
+Despite these advancements, general-purpose LLMs still face significant gaps when applied to real-world log analysis tasks that require intricate reasoning and domain-specific expertise.
+First, general-purpose LLMs struggle to formulate structured reasoning workflows that align with expert cognition.
+Real-world log analysis typically requires multi-step reasoning, where engineers decompose problems into a sequence of logical steps to guide the analysis process.
+For instance, experienced engineers begin by sketching a diagnostic workflow based on observed symptoms and then follow it systematically to identify root causes. This structured progression ensures consistency and logical coherence throughout troubleshooting.
+Unfortunately, general-purpose LLMs frequently produce fragmented or unfocused reasoning processes. This limitation arises due to their pre-training on open-domain data, such as encyclopedias and programming code, with limited exposure to domain-specific corpora, such as system logs, operational reports, or diagnostic flowcharts.
+Consequently, LLMs often fail to summarize systematic analytical workflows that focus on how to reason on log analysis tasks. For example, as shown in Figure
+1
+, when analyzing a failed SSH login, Llama3 and GPT-4o generate unrelated steps lacking clear logical progression, failing to establish a coherent diagnostic flow.
+Second, LLMs are prone to errors in handling the detailed information embedded within logs.
+Unlike natural language, logs typically contain dynamic variables (e.g., timestamps, ports, IP addresses) and diverse symbolic formats
+(
+Ma et al., 2024c
+)
+. LLMs frequently make mistakes in processing these unfamiliar details or overlook critical information during reasoning. Log analysis is highly detail-sensitive, and such oversights can lead to significant reasoning gaps in practical applications.
+For example, as shown in Figure
+1
+, when determining whether a failed SSH login is abnormal, GPT-4o disproportionately focuses on superficial indicators like anonymized fields or unusual port numbers, treating these isolated details as abnormal without synthesizing critical contextual evidence. This lack of precision compromises the accuracy and reliability of the conclusions, undermining trust in LLM-generated results.
+Critically, these two limitations exhibit a strong interdependence, where the structured workflow provides the essential context and logical sequencing necessary to interpret specific log details accurately. Conversely, the accuracy of details affects the progression of the subsequent reasoning steps.
+Consequently, this paper focuses not only on the expert thinking but also on the reasoning details.
+To address these challenges, we propose LogReasoner, a reasoning enhancement framework from coarse-grained to fine-grained enables LLMs to reason log analysis tasks like experts.
+Specifically, LogReasoner first enhances the reasoning workflows of LLMs with high-level expert thoughts from the coarse-grained. These high-level thoughts abstract structured logic steps from collected troubleshooting flowcharts and existing tasks by prompting an advanced LLM, forming actionable guidelines for similar problems.
+Then, LogReasoner enhances the details within the reasoning steps from the fine-grained by Imitation Learning and Steps of Calibration.
+Imitation Learning collects correct solutions and leverages them for Supervised Fine-Tuning (SFT), enhancing the LLM to follow the structured workflows to instantiate reasoning. And the Steps of Calibration further calibrate the LLM’s reasoning details from its mistakes with Direct Preference Optimization (DPO).
+To validate the effectiveness of LogReasoner, we conduct extensive experiments across four distinct log analysis tasks using multiple open-source LLMs, including Qwen-2.5 and Llama-3. The results demonstrate that LogReasoner achieves state-of-the-art performance compared to existing LLMs. For instance, in the anomaly detection task, the enhanced Llama3-8B achieves an average F1-score improvement of 18.93% over the original Llama3-8B. Additionally, it outperforms ChatGPT and GPT-4o by 17.78% and 14.65%, respectively. These results highlight the effectiveness of LogReasoner in significantly improving the reasoning capabilities of LLMs for log analysis tasks.
+Our main contributions can be summarized as follows:
+(1)
+To our best knowledge, we are the first to introduce the reasoning enhancement framework specifically designed for LLM-based log analysis, dubbed LogReasoner, which guides LLMs through a hierarchical process and significantly improves the reasoning ability of LLMs to analyze logs with expert-like coherence and accuracy.
+(2)
+We propose to enhance log reasoning from coarse-grained to fine-grained. First, at the coarse-grained level, we enhance the reasoning workflow by abstracting high-level expert thoughts from diagnostic flowcharts to provide a structured, logical sequence. Second, at the fine-grained level, we enhance the details of each reasoning step through Imitation Learning, followed by Steps of Calibration to correct errors and refine precision.
+(3)
+LogReasoner achieves state-of-the-art results on four different log analysis tasks compared to existing LLMs, notably enabling the enhanced Llama3-8B to surpass powerful counterparts like ChatGPT and GPT-4o by a significant margin. This conclusively validates the practical effectiveness of our approach in bridging the reasoning gap for real-world log analysis.
+2.
+Related Works
+2.1.
+Large Language Models for Log Analysis
+The rapid advancements in LLMs have unlocked significant potential for automated log analysis, tackling a range of tasks from foundational log parsing to more complex analytical tasks.
+Early research has shown that LLMs are capable of performing foundational log parsing with remarkable accuracy.
+For example, LLMParser
+(
+Ma et al., 2024a
+)
+demonstrates that the in-context learning abilities of LLMs allow them to surpass traditional log parsers, even in the absence of extensive domain adaptation. Other solutions, such as LogPrompt
+(
+Liu et al., 2024b
+)
+, DivLog
+(
+Xu et al., 2024b
+)
+, LILAC
+(
+Jiang et al., 2024b
+)
+, SelfLog
+(
+Pei et al., 2024
+)
+, LogBatcher
+(
+Xiao et al., 2024
+)
+, and AdaParser
+(
+Wu et al., 2025
+)
+have further established that LLMs can efficiently process both structured and semi-structured log data, reducing reliance on manual feature engineering.
+Beyond parsing, LLMs are increasingly being leveraged for complex analytical tasks within log analysis. Recent frameworks, including UniLog
+(
+Xu et al., 2024a
+)
+, LogLLM
+(
+Guan et al., 2024
+)
+, LogExpert
+(
+Wang et al., 2024
+)
+, AdaptiveLog
+(
+Ma et al., 2025
+)
+, ScalaLog
+(
+Zhang et al., 2025
+)
+, LogInsight
+(
+Sun et al., 2025
+)
+, and OpenRCA
+(
+Xu et al., 2025
+)
+, have applied LLMs to complex scenarios such as anomaly detection, failure prediction, and root cause analysis.
+These studies indicate that LLMs excel at extracting and understanding log information
+(
+Ma et al., 2024b
+;
+Jiang et al., 2024c
+)
+and achieve near-perfect results on public benchmarks for log parsing
+(
+Zhu et al., 2023
+)
+.
+However, despite these advances, LLMs still exhibit notable limitations in tasks that require deep, multi-step reasoning. Their reasoning processes often lack the structure and consistency characteristic of human experts, limiting practical applicability.
+To bridge this gap, this work introduces a coarse-to-fine reasoning enhancement framework designed to bolster the reasoning skills of LLM for log analysis systematically.
+2.2.
+Reasoning Enhancement in LLMs
+LLMs have demonstrated remarkable reasoning capabilities
+(
+Achiam et al., 2023
+;
+Guo et al., 2025
+)
+, primarily attributed to their adequate corpus and autoregressive nature.
+Prior research has explored enhancing reasoning capabilities by generating intermediate processes, like the Chain-of-Thought (CoT) framework
+(
+Wei et al., 2022
+;
+Chen et al., 2025
+)
+. By encouraging models to think intermediate reasoning steps before arriving at a final answer, these reasoning-based methods have achieved significant improvements in tasks such as mathematical problem-solving
+(
+Huang et al., 2025a
+;
+Xia et al., 2025
+)
+and code generation
+(
+Du et al., 2024
+;
+Jiang et al., 2024a
+)
+.
+However, these models remain struggling with reasoning-intensive tasks, particularly when faced with complex problems, often generating logically inconsistent or unsupported conclusions
+(
+Tyen et al., 2024
+)
+.
+More recent advancements have focused on leveraging reinforcement learning (RL) techniques
+(
+Ouyang et al., 2022
+;
+Guo et al., 2025
+)
+to optimize reasoning in LLMs, enabling LLMs to solve complex problems effectively. RL-based approaches are computationally expensive and require significant engineering effort, limiting their scalability and practicality. To reduce this complexity, Direct Preference Optimization (DPO)
+(
+Rafailov et al., 2023
+)
+has been proposed as an alternative, using pairwise preference data for optimization without the significant overhead.
+Despite these general advances, existing reasoning enhancement methods have not been adequately tailored to the unique demands of log analysis. Even recent reasoning-optimized models like DeepSeek-R1
+(
+Guo et al., 2025
+)
+lack integration with expert troubleshooting knowledge essential for reliable log analysis. Our work fills this gap by introducing LogReasoner, a novel framework that injects expert-inspired reasoning structure and detailed calibration into LLMs for robust and accurate log analysis.
+3.
+Methods
+3.1.
+Overview
+Figure 2.
+Framework of LogReasoner, which comprises two stages: reasoning workflow enhancement and details enhancement.
+Fig.
+2
+illustrates the overall framework of LogReasoner, which consists of two stages.
+Specifically, in the first stage, LogReasoner focuses on the reasoning workflow enhancement. We begin by constructing structured high-level thoughts, which are used to supervise fine-tuning the open-source LLM, enabling LLMs to develop structured workflow planning capabilities from the coarse-grained.
+In the second stage, LogReasoner focuses on the details of reasoning steps from the fine-grained. First, the thought-enhanced LLM from the first stage generates stepwise solutions for specific log analysis tasks, and correct solutions are collected to enhance the LLM for instantiated reasoning with SFT. Second, for erroneous solutions, we identify and refine the flawed reasoning step, and then these corrected solutions are leveraged to teach the LLM to learn from its mistakes with DPO.
+In the following sections, we describe the details of LogReasoner.
+3.2.
+Enhancement with High-Level Thought
+Conventional training datasets often drive LLMs to imitate provided results while neglecting the high-level thought. In contrast, experts typically summarize high-level guidelines or workflows before engaging in concrete troubleshooting steps, which serve as a foundation for specific troubleshooting.
+Inspired by this, we enhance LLMs with high-level expert thinking to facilitate the formulation of stepwise reasoning workflows.
+3.2.1.
+High-Level Thought Template Construction
+High-level expert thoughts refer to the abstract problem-solving frameworks and generalized reasoning logic that experts develop before executing concrete steps, which follow three stages to construct.
+(1) Raw Analytical Processes Collection: We first gather a diverse set of log analysis cases and their analytical processes from two primary sources: the public maintenance handbook
+1
+1
+1
+https://www.h3c.com/en/Support/Resource_Center/EN/Switches/Catalog/S12500X-AF/S12500X-AF/Technical_Documents/Diagnose___Maintain/Troubleshooting/H3C_S12500-X_S12500X-AF_TG-6W100/
+and existing log analysis tasks.
+We collect expert-constructed troubleshooting flowcharts of different fault cases and their corresponding explanations from maintenance handbooks released by vendors (e.g., Huawei and H3C) as original analysis processes, where the symptom descriptions as input problems and the explanations of flowcharts as raw analyses.
+To ensure data quality, we exclude cases with overly brief symptom descriptions or flowcharts with fewer than three steps.
+Considering the difficulty of collecting flowcharts for various log analysis tasks in practice, to further increase the diversity of thought, we also incorporate four representative log analysis tasks (anomaly detection, log semantic matching, failure prediction, and root cause analysis) and select samples from publicly available datasets.
+As shown in Figure
+3
+, then employ GPT-4o to generate CoT-based rationales for these instances, retaining only those chains that lead to correct answers as raw analytical processes. To encourage diverse reasoning, the LLM’s temperature is set to 0.8.
+(2) Semantic Filter: To ensure diversity of high-level thoughts, we reduce redundancy in the collected raw data. Specifically, we first take the pre-trained embedding model to encode the semantic representations of all collected analyses.
+Then, following practices in DivLog
+(
+Xu et al., 2024b
+)
+, we employ the Determinantal Point Process (DPP) algorithm
+(
+Chen et al., 2018
+)
+to select a subset of raw analyses that are maximally diverse in semantic space. Finally, we collect a set
+D
+=
+{
+(
+x
+,
+s
+^
+)
+}
+D=\{(x,\hat{s})\}
+of log analysis problems
+x
+x
+with raw analytical processes
+s
+^
+\hat{s}
+.
+(3) Template Construction: Given the curated set of problem-analysis pairs
+(
+x
+,
+s
+^
+)
+(x,\hat{s})
+, we further abstract each analytical process
+s
+^
+\hat{s}
+into a high-level thought template
+𝕋
+t
+​
+e
+​
+m
+​
+p
+=
+(
+C
+h
+​
+i
+​
+g
+​
+h
+,
+T
+h
+​
+i
+​
+g
+​
+h
+)
+\mathbb{T}_{temp}=(C_{high},T_{high})
+. Specifically, for each input pair, the powerful LLM is prompted to identify the core challenge
+C
+h
+​
+i
+​
+g
+​
+h
+C_{high}
+of the input problem and to distill a generalized problem-solving framework consisting of high-level action steps
+T
+h
+​
+i
+​
+g
+​
+h
+T_{high}
+without including specific implementation details.
+This abstraction aims to organize reusable reasoning logic and reasoning workflows from expert experience applicable to similar log analysis scenarios.
+Given the tendency of LLMs to produce hallucinated outputs, all generated templates undergo manual review and refinement to ensure quality and rationality. Then we can obtain the high-quality high-level thought dataset
+D
+t
+​
+h
+​
+o
+​
+u
+​
+g
+​
+h
+​
+t
+D_{thought}
+as:
+(1)
+D
+t
+​
+h
+​
+o
+​
+u
+​
+g
+​
+h
+​
+t
+=
+L
+L
+M
+D
+​
+i
+​
+s
+​
+t
+​
+i
+​
+l
+​
+l
+(
+x
+,
+s
+^
+)
+=
+{
+x
+,
+C
+h
+​
+i
+​
+g
+​
+h
+,
+T
+h
+​
+i
+​
+g
+​
+h
+|
+x
+∈
+D
+}
+,
+D_{thought}=LLM_{Distill}(x,\hat{s})=\{x,C_{high},T_{high}|x\in D\},
+where
+T
+h
+​
+i
+​
+g
+​
+h
+T_{high}
+is the formalized guidance trajectory that does not contain specific details.
+Figure 3.
+Pipeline of high-level thought construction with existing datasets.
+3.2.2.
+Thought-based Supervised Fine-tuning
+Building on our curated high-level thought dataset
+D
+t
+​
+h
+​
+o
+​
+u
+​
+g
+​
+h
+​
+t
+D_{thought}
+, we employ SFT to equip LLMs with explicit reasoning framework planning capabilities for log analysis. The objective of this phase is to teach the LLM
+π
+\pi
+how to think, recognizing the key analytical challenges and, more importantly, formulating the corresponding high-level reasoning framework. Specifically, for a given log analysis input
+x
+x
+, the model is trained to generate both the core challenge
+C
+h
+​
+i
+​
+g
+​
+h
+C_{high}
+and the reasoning framework
+T
+h
+​
+i
+​
+g
+​
+h
+T_{high}
+. It can be formulated as:
+(2)
+ℒ
+t
+​
+h
+​
+o
+​
+u
+​
+g
+​
+h
+​
+t
+=
+a
+​
+r
+​
+g
+​
+m
+​
+a
+​
+x
+​
+∑
+(
+x
+,
+C
+h
+​
+i
+​
+g
+​
+h
+,
+T
+h
+​
+i
+​
+g
+​
+h
+)
+∈
+D
+t
+​
+h
+​
+o
+​
+u
+​
+g
+​
+h
+​
+t
+l
+​
+o
+​
+g
+​
+π
+​
+(
+(
+C
+h
+​
+i
+​
+g
+​
+h
+,
+T
+h
+​
+i
+​
+g
+​
+h
+)
+|
+x
+)
+.
+\mathcal{L}_{thought}=argmax\sum_{(x,C_{high},T_{high})\in D_{thought}}log\pi((C_{high},T_{high})|x).
+Starting from a base open-source LLM
+π
+\pi
+, the model is optimized to maximize the likelihood of generating these high-level thoughts conditioned on the input problems. Through this thought-based SFT, the fine-tuned LLM
+π
+t
+​
+h
+​
+o
+​
+u
+​
+g
+​
+h
+​
+t
+\pi_{thought}
+not only learns to identify challenges in log analysis tasks but also acquires the ability to formulate structured and expert-like reasoning workflows.
+3.3.
+Enhancement with Stepwise Solutions
+While the first stage enables the LLM to formulate a stepwise reasoning workflow from the coarse-grained, effective log analysis also requires precise handling of details within logs.
+In the second stage, we further strengthen the LLM’s analytical granularity and correctness from the fine-grained.
+3.3.1.
+Imitation Learning
+We first align the high-level thought with instantiated reasoning in this stage to further strengthen the LLM’s ability to follow the structured workflows for instantiated
+reasoning, where we utilize task-specific reasoning processes generated by the thought-enhanced LLM
+π
+t
+​
+h
+​
+o
+​
+u
+​
+g
+​
+h
+​
+t
+\pi_{thought}
+as a source of fine-tuning data.
+Specifically, we first sample instance data
+D
+s
+​
+a
+​
+m
+​
+p
+​
+l
+​
+e
+​
+s
+=
+(
+x
+s
+​
+a
+​
+m
+​
+p
+​
+l
+​
+e
+,
+y
+s
+​
+a
+​
+m
+​
+p
+​
+l
+​
+e
+)
+D_{samples}={(x_{sample},y_{sample})}
+from the training sets of log analysis tasks, such as anomaly detection and root cause analysis.
+Then, the LLM
+π
+t
+​
+h
+​
+o
+​
+u
+​
+g
+​
+h
+​
+t
+\pi_{thought}
+is prompted to generate reasoning steps for each instance, following a “think-then-answer” paradigm, where the model not only provides problem-solving strategy step by step but also to incorporate instance-specific reasoning details within <solutions>; the final result is then provided within the <answer>.
+Finally, we filter the reasoning processes where the final answer is correct to further fine-tune the thought-enhanced LLM
+π
+t
+​
+h
+​
+o
+​
+u
+​
+g
+​
+h
+​
+t
+\pi_{thought}
+. The obtained correct dataset is denoted as:
+(3)
+D
+c
+​
+o
+​
+r
+​
+r
+=
+{
+(
+x
+,
+y
+,
+𝕋
+^
+t
+​
+r
+​
+a
+​
+j
+,
+y
+^
+)
+|
+(
+x
+,
+y
+)
+∈
+D
+s
+​
+a
+​
+m
+​
+p
+​
+l
+​
+e
+​
+s
+,
+y
+^
+=
+y
+}
+,
+D_{corr}=\{(x,y,\hat{\mathbb{T}}_{traj},\hat{y})|(x,y)\in D_{samples},\hat{y}=y\},
+where
+𝕋
+^
+t
+​
+r
+​
+a
+​
+j
+,
+y
+^
+=
+π
+t
+​
+h
+​
+o
+​
+u
+​
+g
+​
+h
+​
+t
+​
+(
+x
+)
+\hat{\mathbb{T}}_{traj},\hat{y}=\pi_{thought}(x)
+represents the detailed solution trajectory and results generated by the
+π
+t
+​
+h
+​
+o
+​
+u
+​
+g
+​
+h
+​
+t
+\pi_{thought}
+.
+The fine-tuning process can be formulated as:
+(4)
+ℒ
+s
+​
+o
+​
+l
+​
+u
+​
+t
+​
+i
+​
+o
+​
+n
+−
+S
+​
+F
+​
+T
+=
+a
+​
+r
+​
+g
+​
+m
+​
+a
+​
+x
+​
+∑
+(
+x
+,
+s
+^
+t
+​
+r
+​
+a
+​
+j
+,
+y
+^
+)
+∈
+D
+c
+​
+o
+​
+r
+​
+r
+l
+​
+o
+​
+g
+​
+π
+t
+​
+h
+​
+o
+​
+u
+​
+g
+​
+h
+​
+t
+​
+(
+(
+𝕋
+t
+​
+r
+​
+a
+​
+j
+,
+y
+^
+)
+|
+x
+)
+.
+\mathcal{L}_{solution-SFT}=argmax\sum_{(x,\hat{s}_{traj},\hat{y})\in D_{corr}}log\pi_{thought}((\mathbb{T}_{traj},\hat{y})|x).
+The objective is to reinforce the model to generate detailed solutions that effectively unify workflow and detail perception. After fine-tuning, we get the solution-enhanced model
+π
+s
+​
+o
+​
+l
+​
+u
+​
+t
+​
+i
+​
+o
+​
+n
+\pi_{solution}
+.
+3.3.2.
+Steps of Calibration
+Although imitation learning enhances the ability for instantiated reasoning, workflow-driven solutions may still produce reasoning steps with logical flaws, incomplete steps, or incorrect conclusions when applied to specific instances.
+To correct the erroneous reasoning, we introduce preference learning that explicitly guides the LLM to discriminate between accurate and flawed reasoning steps, thereby enabling it to learn more effectively from its mistakes.
+For computational efficiency, we employ DPO as the optimization framework.
+To build the preference dataset, we first identify instances from the sampled data
+D
+s
+​
+a
+​
+m
+​
+p
+​
+l
+​
+e
+​
+s
+D_{samples}
+where the predicted answer
+y
+^
+\hat{y}
+is inconsistent with the ground truth
+y
+y
+. Then obtain the erroneous dataset:
+(5)
+D
+e
+​
+r
+​
+r
+=
+{
+(
+x
+,
+y
+,
+𝕋
+^
+t
+​
+r
+​
+a
+​
+j
+,
+y
+^
+)
+|
+(
+x
+,
+y
+)
+∈
+D
+s
+​
+a
+​
+m
+​
+p
+​
+l
+​
+e
+​
+s
+,
+y
+^
+≠
+y
+}
+,
+D_{err}=\{(x,y,\hat{\mathbb{T}}_{traj},\hat{y})|(x,y)\in D_{samples},\hat{y}\neq y\},
+where
+𝕋
+^
+t
+​
+r
+​
+a
+​
+j
+\hat{\mathbb{T}}_{traj}
+represents the erroneous solution trajectory. Given that each erroneous solution is explicitly presented as a sequence of reasoning steps, it can be further represented as:
+𝕋
+^
+t
+​
+r
+​
+a
+​
+j
+−
+=
+{
+{
+τ
+i
++
+}
+i
+=
+1
+k
+−
+1
+,
+{
+τ
+i
+−
+}
+i
+=
+k
+−
+1
+n
+}
+\hat{\mathbb{T}}_{traj}^{-}=\{\{\tau_{i}^{+}\}_{i=1}^{k-1},\{\tau_{i}^{-}\}_{i=k-1}^{n}\}
+, where
+τ
+i
++
+\tau_{i}^{+}
+(
+τ
+i
+−
+\tau_{i}^{-}
+) denotes the corrected (error) step ,
+k
+k
+denotes the first error step.
+Second, to correct flawed reasoning steps, we leverage a powerful LLM as an experienced teacher model and design a prompt
+ℙ
+r
+​
+e
+\mathbb{P}_{re}
+that instructs the teacher to identify errors in the erroneous trajectory. Upon identification of errors, the teacher is prompted to reflect on the flawed step and then revise this step accordingly. Inspired by expert diagnostic practices, especially the exclusion method, the teacher explains why the flawed step is invalid, excludes it as an assumption, and reconstructs the reasoning chain from the current step. This can be denoted as:
+(6)
+𝕋
+^
+t
+​
+r
+​
+a
+​
+j
++
+\displaystyle\hat{\mathbb{T}}_{traj}^{+}
+=
+L
+​
+L
+​
+M
+​
+(
+ℙ
+r
+​
+e
+,
+x
+,
+y
+,
+𝕋
+^
+t
+​
+r
+​
+a
+​
+j
+−
+)
+\displaystyle=LLM(\mathbb{P}_{re},x,y,\hat{\mathbb{T}}_{traj}^{-})
+(7)
+=
+{
+{
+τ
+i
++
+}
+i
+=
+1
+k
+−
+1
+,
+{
+a
+i
++
+}
+i
+=
+k
+−
+1
+m
+}
+,
+\displaystyle=\{\{\tau_{i}^{+}\}_{i=1}^{k-1},\{a_{i}^{+}\}_{i=k-1}^{m}\},
+where we provide the ground-truth
+y
+y
+as reference,
+𝕋
+^
+t
+​
+r
+​
+a
+​
+j
++
+\hat{\mathbb{T}}_{traj}^{+}
+represents corrected trajectory,
+a
+i
++
+a_{i}^{+}
+represents the revised step. Hence, we construct the preference dataset
+D
+p
+​
+r
+​
+e
+​
+f
+D_{pref}
+that pairs correct and incorrect solution trajectories for each input
+x
+x
+:
+(8)
+D
+p
+​
+r
+​
+e
+​
+f
+=
+{
+(
+x
+,
+𝕋
+^
+t
+​
+r
+​
+a
+​
+j
++
+,
+𝕋
+^
+t
+​
+r
+​
+a
+​
+j
+−
+)
+|
+(
+x
+,
+𝕋
+^
+t
+​
+r
+​
+a
+​
+j
+−
+)
+∈
+D
+e
+​
+r
+​
+r
+}
+.
+D_{pref}=\{(x,\hat{\mathbb{T}}_{traj}^{+},\hat{\mathbb{T}}_{traj}^{-})|(x,\hat{\mathbb{T}}_{traj}^{-})\in D_{err}\}.
+Finally, we adopt DPO to further optimize the LLM
+π
+s
+​
+o
+​
+l
+​
+u
+​
+t
+​
+i
+​
+o
+​
+n
+\pi_{solution}
+using the preference dataset.
+The objective of DPO is to maximize the margin between the log-likelihood of the correct trajectory
+𝕋
+^
+t
+​
+r
+​
+a
+​
+j
++
+\hat{\mathbb{T}}_{traj}^{+}
+and the incorrect trajectory
+𝕋
+^
+t
+​
+r
+​
+a
+​
+j
+−
+\hat{\mathbb{T}}_{traj}^{-}
+, while ensuring that the updated policy remains close to the original reference policy. Hence, we define the loss function for optimizing
+π
+s
+​
+o
+​
+l
+​
+u
+​
+t
+​
+i
+​
+o
+​
+n
+\pi_{solution}
+as follows:
+(9)
+ℒ
+s
+​
+o
+​
+l
+​
+u
+​
+t
+​
+i
+​
+o
+​
+n
+−
+D
+​
+P
+​
+O
+=
+−
+𝔼
+(
+x
+,
+𝕋
+^
+t
+​
+r
+​
+a
+​
+j
++
+,
+𝕋
+^
+t
+​
+r
+​
+a
+​
+j
+−
+)
+∼
+D
+p
+​
+r
+​
+e
+​
+f
+​
+[
+l
+​
+o
+​
+g
+​
+σ
+​
+(
+β
+​
+l
+​
+o
+​
+g
+​
+π
+d
+​
+p
+​
+o
+​
+(
+𝕋
+^
+t
+​
+r
+​
+a
+​
+j
++
+|
+x
+)
+π
+s
+​
+o
+​
+l
+​
+u
+​
+t
+​
+i
+​
+o
+​
+n
+​
+(
+𝕋
+^
+t
+​
+r
+​
+a
+​
+j
+−
+|
+x
+)
+−
+β
+​
+l
+​
+o
+​
+g
+​
+π
+d
+​
+p
+​
+o
+​
+(
+𝕋
+^
+t
+​
+r
+​
+a
+​
+j
++
+|
+x
+)
+π
+s
+​
+o
+​
+l
+​
+u
+​
+t
+​
+i
+​
+o
+​
+n
+​
+(
+𝕋
+^
+t
+​
+r
+​
+a
+​
+j
+−
+|
+x
+)
+)
+]
+,
+\mathcal{L}_{solution-DPO}=-\mathbb{E}_{(x,\hat{\mathbb{T}}_{traj}^{+},\hat{\mathbb{T}}_{traj}^{-})\sim D_{pref}}\\
+\Biggl[log\sigma\biggl(\beta log\frac{\pi_{dpo}(\hat{\mathbb{T}}_{traj}^{+}|x)}{\pi_{solution}(\hat{\mathbb{T}}_{traj}^{-}|x)}-\beta log\frac{\pi_{dpo}(\hat{\mathbb{T}}_{traj}^{+}|x)}{\pi_{solution}(\hat{\mathbb{T}}_{traj}^{-}|x)}\biggr)\Biggr],
+where
+σ
+⁡
+(
+·
+)
+\sigma(\textperiodcentered)
+is the sigmoid function,
+β
+\beta
+is a hyperparameter that regulates the extent of the target model’s divergence from the reference model,
+π
+D
+​
+P
+​
+O
+\pi_{DPO}
+represents the LLM being optimized, initialized from
+π
+s
+​
+o
+​
+l
+​
+u
+​
+t
+​
+i
+​
+o
+​
+n
+\pi_{solution}
+.
+After preference learning, the LLM
+π
+D
+​
+P
+​
+O
+\pi_{DPO}
+will follow the “think-then-answer” pattern to reason on log analysis tasks.
+4.
+Experiments
+4.1.
+Data Preparation
+To support LogReasoner’s coarse-to-fine enhancement framework, we curate datasets from both software system logs
+(
+Liu et al., 2024c
+)
+and network device logs
+(
+Ma et al., 2024c
+)
+.
+For the first stage, which focuses on high-level thought construction, we collect 400 troubleshooting cases, including symptom descriptions and explanations of the flowcharts from Huawei
+2
+2
+2
+https://support.huawei.com/enterprise/en/doc/index.html
+and H3C’s
+3
+3
+3
+https://www.h3c.com/en/Support/Resource_Center/Technical_Documents/
+public maintenance handbooks. To further enrich the dataset, we incorporate logs from publicly available datasets. Specifically, from the LogPrompt
+(
+Liu et al., 2024c
+)
+dataset, we utilize anomaly detection logs derived from the BGL and Spirit datasets
+(
+Zhu et al., 2023
+)
+. LogPrompt provides 1,766 and 1,297 log templates extracted from BGL and Spirit, respectively, paired with anomaly labels. We randomly sample 150 logs (approximately 10%) from each dataset. From the KnowLog dataset
+(
+Ma et al., 2024c
+)
+, we sample 150 logs each from Huawei and H3C network device logs for potential failure prediction and root cause analysis.
+Given that high-level thought construction with LLMs requires manual verification, the total size of the dataset for this stage is kept below 2,000 instances.
+After applying the DPP algorithm for diversity sampling, we ultimately select 1,000 diverse cases as the final dataset for thought-based SFT.
+The second phase focuses on leveraging task-specific instances to enhance the details of reasoning within the established high-level framework. For this purpose, we sample a separate set of task-specific instances: 1,000 log entries each from the BGL and Spirit datasets for anomaly detection, and 1,000 log entries each from Huawei and H3C datasets for other tasks. The thought-enhanced LLM processes these samples to generate reasoning chains. Correct solutions are utilized for solution-based SFT, while incorrect reasoning chains are corrected and incorporated into DPO training. This approach ensures that the model learns both from positive examples and from calibrated corrections of its mistakes.
+Detailed data statistics are provided in Table
+1
+. To prevent overfitting to any single task domain, we mixed all task datasets during training at each stage. The carefully constructed datasets and reasoning processes have been made publicly available in our repository to facilitate future research.
+Table 1.
+Statistics of the dataset used for reasoning enhancement.
+Stage
+Task
+Data Source
+Domain
+# SFT NUM
+# DPO NUM
+Stage1
+Question Answering
+Handbook
+Huawei
+400
+-
+Anomaly Detection
+LogPrompt
+BGL & Spirit
+300
+-
+Log Semantic Matching
+KnowLog
+Huawei & H3C
+300
+-
+Potential Failure Prediction
+Huawei & H3C
+300
+-
+Root Cause Analysis
+Huawei
+200
+-
+Stage2
+Anomaly Detection
+LogPrompt
+BGL & Spirit
+1265
+735
+Log Semantic Matching
+KnowLog
+Huawei & H3C
+1626
+374
+Potential Failure Prediction
+Huawei & H3C
+1233
+767
+Root Cause Analysis
+Huawei
+302
+698
+4.2.
+Implementation Details
+4.2.1.
+Thought Construct Settings:
+LogReasoner relies on a powerful LLM for error correction and the construction of high-level thoughts. In our experiments, we utilize GPT-4o as the core engine for thought generation. Specifically, we interact with GPT-4o (version:
+gpt-4o-2024-08-06
+) via HTTP requests to the OpenAI API. To enhance the diversity of generated thoughts, the
+temperature
+parameter of GPT-4o is set to 0.8.
+For sample selection using the DPP algorithm, we employ the
+bge-large-en-v1.5
+embedding model for semantic representation due to its superior performance among open-source embedding models.
+4.2.2.
+Model Tuning Setting:
+We adopt the LLaMA-Factory framework
+(
+Zheng et al., 2024
+)
+to fine-tune various instruction-following LLMs, including
+Qwen2.5-Instruct-1.5B
+(
+Yang et al., 2024
+)
+,
+Qwen2.5-Instruct-7B
+, and
+Llama3.1-Instruct-8B
+(
+Grattafiori et al., 2024
+)
+.
+This allows us to evaluate the effectiveness of our framework across different model architectures and sizes. All training is conducted on two NVIDIA A100 GPUs.
+For SFT, we use a batch size of 16, a context window of 2096 tokens, a learning rate of 3.0e-5 with a cosine learning rate scheduler, and train for 5 epochs.
+For DPO, the batch size is set to 4, the learning rate is set to 5.0e-6, and the epoch is also set to 5. Additionally, the DPO-specific
+β
+\beta
+parameter is set to 0.1.
+All other hyperparameters follow the default settings provided by LLaMA-Factory.
+4.2.3.
+Evaluation Setting:
+During inference, all open-source LLMs are hosted with vLLM
+4
+4
+4
+https://github.com/vllm-project/vllm
+, which significantly accelerates the inference process. To ensure stability in the LLM’s output, we set the temperature of the LLMs to 0 during evaluation.
+For fairness in comparison, all LLMs reason based on the chain-of-thought strategy and provide the reasoning process. In addition, these LLMs follow the same in-context learning (ICL) setup, where each LLM is provided with three examples in the prompt. Additionally, the same examples are used for all LLMs to eliminate variability caused by differences in input settings.
+4.3.
+Evaluation Tasks
+To evaluate the reasoning capability and generalizability of LogReasoner, we evaluate it on four downstream log analysis tasks covering both software system logs and network device logs, where software log datasets are sourced from LogHub
+(
+Zhu et al., 2023
+)
+.
+For network device logs, following KnowLog
+(
+Ma et al., 2024c
+)
+, we collect from public product documentation and forums, focusing on Huawei and H3C with two devices: Switches and Routers. Table
+2
+provides detailed dataset statistics, and all data used during the enhancement phase is excluded from the evaluation to prevent data leakage. All datasets are made publicly available to facilitate reproducibility and future research.
+Although log parsing is a widely studied task, a recent benchmark study
+(
+Ma et al., 2024a
+)
+shows that numerous LLMs have achieved perfect or near-perfect parsing accuracy on the public benchmark
+(
+Zhu et al., 2023
+)
+. Furthermore, the focus of this task toward the semantic understanding of logs. Since this paper emphasizes reasoning capabilities, log parsing is excluded from our evaluation.
+The four evaluation tasks and their corresponding metrics are described as follows:
+4.3.1.
+Anomaly Detection (AD)
+Anomaly detection is one of the most widely studied tasks in log analysis
+(
+Zhu et al., 2023
+;
+Yu et al., 2024
+)
+, aiming to predict the presence of anomalies within log sequences. For this task, the model receives a sequence of log messages as input and determines whether an anomaly exists within the window.
+Dataset and Metric:
+We evaluate on the BGL and Spirit two datasets. To manage the computational overhead caused by the large size of the original datasets, we sample 1,000,000 log entries from each dataset and construct log sessions via fixed-window grouping (20 consecutive logs per session), resulting in 50,000 test sessions per dataset.
+Following prior works on anomaly detection
+(
+Tao et al., 2023
+;
+Le and Zhang, 2022
+)
+, we report
+Precision
+,
+Recall
+, and
+F1-score
+on the anomaly class as evaluation metrics.
+4.3.2.
+Log Semantic Matching (LSM)
+Log Semantic Matching
+(
+Ma et al., 2024c
+)
+is a task designed to assess whether a given log is semantically consistent with its natural language description. It evaluates the model’s ability to understand the semantic relationship between logs and their textual explanations.
+Dataset and Metric:
+In line with KnowLog
+(
+Ma et al., 2024c
+)
+, we collect logs and their corresponding descriptions from public documentation. Each log is paired with its ground-truth description, forming [Log, Description] pairs. For each log, a randomly selected incorrect description is added as a negative sample.
+As a binary classification task, wherein both positive and negative cases are equally important, we report
+Accuracy
+and
+Weighted-F1
+as evaluation metrics.
+4.3.3.
+Potential Failure Prediction (PFP)
+This task predicts whether a given log indicates a potential system or device failure. It is framed as a binary classification problem to distinguish between failure-indicative logs and notification-indicative logs.
+Dataset and Metric:
+Logs are sourced from Huawei and H3C documentation, where logs are annotated with risk levels (e.g., Error, Informational). To avoid data leakage, we mask the risk level information in the input logs. Logs with risk levels above “Error” are labeled as failures; others are labeled as notifications.
+Similar to anomaly detection, we report
+Precision
+,
+Recall
+, and
+F1-score
+on the failure-indicative (True) class.
+4.3.4.
+Root Cause Analysis (RCA)
+This task involves identifying the root cause of anomalies based on log data. This task is framed as a multi-class classification problem where the model must assign logs to one of several predefined error categories.
+Dataset and Metric:
+The dataset is constructed by collecting user-submitted issues from Huawei’s public forums. Only discussions that explicitly analyzed the causes of errors are included. The final dataset contains logs categorized into five error types, such as communication failures or device failures.
+Given the unbalanced nature of the dataset and the varying importance of different classes, we report
+Accuracy
+and
+Weighted-F1
+as evaluation metrics.
+Table 2.
+Datasets of downstream tasks log for evaluation.
+Tasks
+BGL
+Spirit
+Anomaly Detection
+1,000,000
+1,000,000
+Huawei
+H3C
+Switches
+Routers
+Switches
+Routers
+Log Semantic Matching
+976
+723
+868
+945
+Potential Failure Prediction
+2,563
+2,338
+1,508
+2,220
+Root Cause Analysis
+1,673
+1,252
+-
+-
+4.4.
+Baselines
+Current approaches to LLM-based inference can be broadly categorized by their test-time scaling strategies into two paradigms
+(
+Muennighoff et al., 2025
+)
+: (1) Sequential reasoning, such as standard Chain-of-Thought (CoT), and (2) Parallel reasoning, such as self-consistency or majority voting
+(
+Wang et al., [n. d.]
+)
+. Since these reasoning strategies can be applied to various foundation LLMs, and our focus is on evaluating the reasoning capabilities of the base models themselves, we adopt the standard CoT-based in-context learning (ICL) paradigm as the primary inference method for all foundation LLMs in our comparisons. This approach is widely recognized and commonly used in LLM-based log analysis studies
+(
+Liu et al., 2024c
+;
+Xu et al., 2024b
+;
+Jiang et al., 2024b
+)
+.
+To rigorously evaluate the reasoning capabilities of LogReasoner, we compare its performance against a comprehensive set of baselines spanning four distinct paradigms of language models. These categories are defined by their underlying technical approaches, and within each, we select the most representative works for comparison.
+4.4.1.
+Pre-trained Language Models:
+We include three typical pre-trained models as baselines:
+BERT
+(
+Le and Zhang, 2021
+)
+,
+Biglog
+(
+Tao et al., 2023
+)
+, and
+KnowLog
+(
+Ma et al., 2024c
+)
+. These models follow the pretrain-and-finetune paradigm, which is prevalent in log analysis before the advent of LLMs. BERT is widely adopted as a foundational model for log representation; Biglog specializes in extracting salient features through log-specific pre-training; and KnowLog enhances log analysis performance by incorporating external knowledge during pre-training. All pre-trained models are fine-tuned on the same task-specific datasets (as indicated in Table
+1
+) to ensure fair comparison.
+4.4.2.
+General proprietary LLMs:
+We include two proprietary LLMs (
+ChatGPT
+and
+GPT-4o
+) as baselines due to their remarkable potential across various domains. These commercially available LLMs with strong generalization and reasoning capabilities are queried via the OpenAI API.
+4.4.3.
+General Open-source LLMs:
+Considering practical deployment scenarios and cost constraints, we primarily select open-source LLMs with model sizes of less than 8B parameters.
+Specifically, we evaluate
+Qwen2.5-Instruct (1.5B, 3B, and 7B)
+(
+Yang et al., 2024
+)
+and
+Llama3.1-Instruct-8B
+(
+Grattafiori et al., 2024
+)
+, covering diverse architectures and scales. In addition, we compare against
+DeepSeek-R1-Distill-Qwen-7B
+(
+Guo et al., 2025
+)
+, a reasoning-enhanced LLM that distills reasoning patterns from DeepSeek.
+4.4.4.
+Task-Specific Chain-of-Thought Enhanced LLM:
+Constructing rationales from advanced LLMs and fine-tuning open-source LLMs on these rationales is a well-established method for improving reasoning performance on specific tasks
+(
+Hsieh et al., 2023
+;
+Kang et al., 2023
+)
+. To provide a stronger comparison for LogReasoner, we adopt this CoT-enhanced approach as a baseline. Specifically, we first employ GPT-4o to generate reasoning rationales for each downstream task via CoT prompting, and these rationales are constructed using the same input-output pairs as described in Table
+1
+.
+To be fair, we also directly merge the original analytical processes collected in the first stage of LogReasoner.
+Then these rationales are used to fine-tune
+Qwen2.5-Instruct-7B
+, and
+Llama3.1-Instruct-8B
+, following the same SFT process as described in Section
+4.2.2
+.
+Table 3.
+Model performance on the Anomaly Detection and Root Cause Analysis tasks.
+(+X)
+denotes the performance difference compared to the original foundation LLM.
+Anomaly Detection (Precision / Recall / F1)
+RCA (Accuracy / Weighted-F1)
+Huawei
+Methods
+BGL
+Spirit
+Switches
+Routers
+BERT
+24.79 / 100.0 / 39.73
+57.29 / 81.28 / 67.21
+25.88 / 27.41
+30.43 / 21.13
+Biglog
+25.39 / 100.0 / 40.50
+55.68 / 100.0 / 71.53
+26.95 / 26.60
+31.38 / 18.29
+KnowLog
+25.31 / 90.30 / 39.53
+57.20 / 92.49 / 70.69
+36.22 / 40.28
+38.41 / 33.36
+ChatGPT
+31.55 / 100.0 / 47.96
+76.20 / 100.0 / 86.49
+9.80 / 8.92
+16.21 / 13.59
+GPT-4o
+38.62 / 89.24 / 53.91
+77.12 / 99.29 / 86.81
+35.92 / 45.69
+26.83 / 30.79
+Qwen2.5-1.5B
+44.72 / 18.98 / 26.65
+78.17 / 43.49 / 55.89
+17.45 / 25.83
+8.22 / 9.35
+Qwen2.5-3B
+26.17 / 94.21 / 40.97
+61.26 / 99.53 / 75.84
+21.33 / 21.86
+28.83 / 26.14
+Qwen2.5-7B
+33.06 / 99.59 / 49.64
+64.95 / 96.51 / 77.65
+25.46 / 27.69
+29.79 / 33.83
+Llama3.1-8B
+36.01 / 92.99 / 51.91
+74.17 / 87.39 / 80.24
+17.63 / 22.14
+20.44 / 23.64
+R1-Distill-Qwen-7B
+30.69 / 99.10 / 46.86
+82.32 / 79.46 / 80.87
+35.59 / 42.64
+35.22 / 36.98
+Qwen2.5-7B-CoT-SFT
+61.52 / 69.60 / 65.31
+77.21 / 98.85 / 86.70
+34.48 / 40.75
+30.51 / 32.24
+Llama3.1-8B-CoT-SFT
+61.98 / 70.17 / 65.82
+78.71 / 98.45 / 87.48
+38.43 / 47.82
+30.03 / 33.86
+LogReasoner (Qwen2.5-1.5B)
+54.96 / 74.25 / 63.17
+(+36.5)
+77.83 / 96.06 / 85.99
+(+30.1)
+40.22
+(+22.8)
+/ 45.94
+37.69
+(+29.5)
+/ 39.60
+LogReasoner (Qwen2.5-7B)
+60.87 / 95.35 / 74.31
+(+24.7)
+87.44 / 98.05 / 92.44
+(+14.8)
+50.56
+(+25.1)
+/ 56.79
+39.69
+(+9.9)
+/ 41.59
+LogReasoner (Llama3.1-8B)
+64.75 / 94.05 /
+76.70
+(+24.8)
+88.66 / 98.47 /
+93.31
+(+13.1)
+54.63
+(+37.0)
+/ 58.67
+46.92
+(+26.5)
+/ 46.32
+Table 4.
+Model performance on Log Semantic Matching task.
+(+X)
+denotes the performance difference compared to the original foundation LLM.
+Log Semantic Matching (Accuracy / Weighted-F1)
+Huawei
+H3C
+Methods
+Switches
+Routers
+Switches
+Routers
+BERT
+75.20 / 75.19
+75.93 / 75.82
+79.72 / 79.56
+77.88 / 77.64
+Biglog
+80.12 / 79.93
+77.04 / 76.90
+80.76 / 80.53
+79.15 / 78.96
+KnowLog
+83.91 / 83.82
+79.11/ 79.07
+83.76 / 83.72
+81.38 / 81.30
+ChatGPT
+72.84 / 70.91
+71.51 / 68.82
+66.58 / 62.57
+67.72 / 63.58
+GPT-4o
+89.44 / 89.36
+88.10 / 87.91
+84.21 / 83.84
+86.56 / 86.27
+Qwen2.5-1.5B
+80.22 / 79.70
+81.32 / 80.77
+77.53 / 76.50
+82.96 / 82.39
+Qwen2.5-3B
+88.72 / 88.62
+87.96 / 87.76
+79.14 / 78.25
+84.55 / 84.18
+Qwen2.5-7B
+88.11 / 87.99
+87.41 / 87.18
+80.76 / 80.06
+84.65 / 84.22
+Llama3.1-8B
+94.67 / 94.67
+92.11 / 92.06
+89.86 / 89.82
+92.74 / 92.72
+R1-Distill-Qwen-7B
+86.83 / 86.83
+93.77 / 93.74
+82.21 / 81.98
+85.54 / 85.43
+Qwen2.5-7B-CoT-SFT
+89.44 /89.36
+87.41 / 87.18
+79.26 / 78.38
+84.86 / 84.45
+Llama3.1-8B-CoT-SFT
+95.95 / 95.95
+95.02 / 95.01
+91.90 / 91.88
+93.12 / 93.11
+LogReasoner (Qwen2.5-1.5B)
+93.44
+(+12.2)
+/ 93.43
+93.77
+(+13.4)
+/ 93.74
+87.78
+(+10.2)
+/ 87.62
+91.00
+(+8.0)
+/ 90.94
+LogReasoner (Qwen2.5-7B)
+94.26
+(+6.2)
+/ 94.25
+94.19
+(+9.8)
+/ 94.17
+88.94
+(+8.2)
+/ 88.87
+91.42
+(+6.8)
+/ 91.36
+LogReasoner (Llama3.1-8B)
+96.65
+(+2.0)
+/ 96.65
+95.69
+(+4.5)
+/ 95.69
+93.47
+(+3.6)
+/ 93.47
+94.63
+(+1.9)
+/ 94.63
+4.5.
+Evaluations
+We evaluate LogReasoner by answering the following research questions (RQs):
+4.5.1.
+RQ1: How effective is LogReasoner on log analysis tasks compared
+to the current mainstream LLMs?
+To rigorously assess the performance of LogReasoner, we conduct extensive experiments across four distinct log analysis tasks.
+The results are shown in Table
+3
+-
+5
+, clearly demonstrating that LogReasoner achieves substantial improvements over both its base open-source LLMs and existing state-of-the-art methods.
+The superiority is particularly evident in complex, reasoning-intensive tasks such as root cause analysis (RCA), where LogReasoner boosts the accuracy of Llama3.1-8B by an average of 26.24%.
+Across all tasks and datasets, LogReasoner (based on Llama3.1-8B) consistently delivers the best performance, validating the effectiveness of our reasoning enhancement framework.
+Table 5.
+Model performance on the Potential Failure Prediction task.
+(+X)
+denotes the performance difference compared to the original foundation LLM.
+Potential Failure Prediction (Precision / Recall / F1)
+Huawei
+H3C
+Methods
+Switches
+Routers
+Switches
+Routers
+BERT
+69.10 / 76.09 / 72.43
+87.35 / 62.68 / 72.98
+73.84 / 70.86 / 72.32
+66.85 / 58.29 / 62.27
+Biglog
+67.64 / 82.72 / 74.42
+86.33 / 66.57 / 75.17
+70.85 / 82.35 / 76.17
+60.24 / 70.28 / 64.88
+KnowLog
+66.87 / 85.17 / 74.92
+85.31 / 69.72 / 76.73
+72.01 / 80.94 / 76.22
+64.15 / 76.65 / 69.84
+ChatGPT
+67.51 / 79.79 / 73.14
+76.73 / 77.85 / 77.28
+73.50 / 74.39 / 73.94
+64.75 / 74.61 / 69.33
+GPT-4o
+72.13 / 80.15 / 75.93
+80.12 / 80.21 / 80.17
+73.55 / 74.59 / 74.07
+67.18 / 75.84 / 71.25
+Qwen2.5-1.5B
+73.05 / 55.58 / 63.13
+85.48 / 50.45 /63.45
+73.65 / 51.05 / 60.31
+64.46 / 62.12 / 64.19
+Qwen2.5-3B
+70.73 / 64.81 / 67.64
+82.44 / 57.29 / 67.60
+73.34 / 60.00 / 66.00
+66.40 / 62.12 / 64.19
+Qwen2.5-7B
+70.51 / 62.84 / 66.45
+82.85 / 58.28 / 68.43
+77.69 / 50.90 / 61.51
+68.07 / 60.95 / 64.31
+Llama3.1-8B
+74.64 / 69.33 / 71.89
+83.37 / 79.42 / 81.35
+73.77 / 77.41 / 75.55
+66.50 / 78.18 / 71.87
+R1-Distill-Qwen-7B
+70.67 / 77.99 / 74.15
+83.92 / 76.83 / 80.22
+75.75 / 80.94 / 78.26
+66.57 / 79.54 / 72.48
+Qwen2.5-7B-CoT-SFT
+72.78 / 72.74 / 72.76
+84.87 / 71.47 / 77.60
+73.68 / 64.91 / 69.02
+66.93 / 67.63 / 67.28
+Llama3.1-8B-CoT-SFT
+70.45 / 80.09 / 74.96
+84.08 / 77.73 / 80.78
+72.88 / 78.32 / 75.51
+66.09 / 83.17 / 73.65
+LogReasoner (Qwen2.5-1.5B)
+71.68 / 78.24 / 74.82
+(+11.7)
+83.86 / 75.59 / 79.51
+(+16.1)
+72.78 / 74.39 / 73.57
+(+11.7)
+65.52 / 77.29 / 70.92
+(+14.4)
+LogReasoner (Qwen2.5-7B)
+69.35 / 83.32 / 75.69
+(+9.2)
+82.22 / 82.63 / 82.42
+(+14.0)
+73.58 / 80.04 / 76.67
+(+15.2)
+67.12 / 81.88 / 73.77
+(+9.5)
+LogReasoner (Llama3.1-8B)
+69.85 / 88.62 /
+78.13
+(+6.2)
+80.28 / 89.21 /
+84.51
+(+5.3)
+71.42 / 92.92 /
+80.77
+(+5.2)
+64.55 / 93.54 /
+76.39
+(+4.5)
+Specifically, When compared to representative pre-trained models, including BERT, BigLog, and KnowLog, LogReasoner achieves remarkable performance gains.
+On the BGL dataset, for instance, it improves the F1-score by 36.97%, 36.2%, and 37.17% over these baselines, respectively. More importantly, while conventional methods typically depend heavily on large-scale labeled data and task-specific fine-tuning, LogReasoner effectively enhances reasoning capability with minimal annotation overhead.
+Furthermore, unlike black-box pre-trained models that only provide final predictions, LogReasoner generates explicit, human-readable reasoning chains, greatly improving interpretability and facilitating trust in real-world operational environments.
+LogReasoner also exhibits strong competitiveness when evaluated against powerful commercial LLMs such as ChatGPT and GPT-4o, with the performance gap being particularly remarkable on complex log analysis tasks. For instance, in the root cause analysis task, LogReasoner (Llama3.1-8B) achieves accuracy advantages of 37.77% and 19.4% over ChatGPT and GPT-4o, respectively. These results reveal that the reasoning capabilities of commercial LLMs in log analysis remain limited, and significant adaptation gaps persist when applying general-purpose AI engines to log analysis scenarios. Additionally, LogReasoner avoids the high API costs and potential privacy concerns associated with commercial models, making it more practical for real-world deployment.
+When compared to their original open-source LLMs, the reasoning capabilities of foundation LLMs are significantly enhanced by LogReasoner. For example, in anomaly detection, LogReasoner achieves average F1-score improvements of 33.31% on Qwen-1.5B, 19.73% on Qwen-7B, and 18.93% on Llama-8B. Notably, the improvement is more pronounced for smaller models, which typically exhibit weaker baseline reasoning capabilities, underscoring the general applicability and scalability of our framework. LogReasoner is model-agnostic and can be effectively applied to diverse LLM architectures, highlighting its flexibility.
+Even when compared to CoT-enhanced methods, LogReasoner maintains a clear advantage. On both anomaly detection and root cause analysis tasks, LogReasoner (Llama3.1-8B) exceeds Llama3.1-8B-CoT by 8.35% in average F1-score and 16.53% in accuracy. This indicates that task-specific CoT distillation is insufficient to elicit strong reasoning in log analysis, where models tend to mimic reasoning chains superficially without indeed comprehension and cannot reflect on and learn from their own mistakes. In contrast, LogReasoner incorporates a deeper thinking framework that enables it to analyze logs with greater precision and adaptability.
+Conclusion 1
+:
+Coarse-to-fine reasoning enhancement significantly improves the reasoning of LLMs on log analysis tasks, bridging the gap between general-purpose LLMs and domain-specific log analysis.
+In addition, LogReasoner can be flexibly integrated with different LLM architectures and scales, facilitating practical deployment in automated log analysis.
+Figure 4.
+Out-of-distribution Performance of LogReasoner.
+4.5.2.
+RQ2: How effective is LogReasoner in generalization
+ability?
+To systematically evaluate the generalization capability of LogReasoner, we design a rigorous cross-device evaluation protocol that tests its performance on completely unseen types of log data. During training, LogReasoner’s reasoning datasets are constructed exclusively using log sources from Switches and Routers, representing a specific operational domain. To challenge its generalization capacity, we collect evaluation datasets from Security devices, which exhibit different log structures, event types, and failure modes not encountered during training. This setup provides a robust out-of-distribution (OOD) assessment, simulating real-world scenarios where models must handle logs from new system types.
+This RQ focuses on two relatively complex tasks: potential failure prediction and root cause analysis. For the potential failure prediction task, we report the average F1-score on the Huawei and H3C-Security datasets. For RCA, we only report accuracy on Huawei-Security due to the lack of H3C data.
+As illustrated in Figure
+4
+, LogReasoner demonstrates superior generalization performance, achieving the best results across both tasks. Specifically, on the potential failure prediction task, LogReasoner (Llama-8B) attains an average F1-score of 73.04%, outperforming GPT-4o by 2%. In root cause analysis, LogReasoner achieves an accuracy of 35.4%, exceeding GPT-4o by 1.1%. These results are particularly noteworthy given that GPT-4o is a large-scale commercial model with broad pre-training coverage, yet LogReasoner generalizes more effectively to unfamiliar log domains.
+Compared to the original foundation LLM (Llama-8B), LogReasoner demonstrates notable improvements in both tasks, boosting F1-score and accuracy by 7.99% and 7.54%, respectively.
+This highlights that our approach not only enhances in-distribution performance but also enables the model to better analyze unseen data by improving both high-level and detailed reasoning.
+Furthermore, LogReasoner surpasses models enhanced with task-specific CoT prompting, indicating that its advantages stem not from superficial pattern imitation but from a deeper, more adaptable form of reasoning. By instilling expert-like analytical workflows and supporting them with calibrated step-wise reasoning, LogReasoner enables more robust and context-sensitive understanding, making it particularly effective for log analysis in diverse and evolving operational environments.
+Conclusion 2
+:
+LogReasoner achieves state-of-the-art performance on unseen log data from different devices, demonstrating strong generalization ability. Our framework can serve as a robust and adaptable solution for real-world log analysis tasks, where logs often vary across devices and environments.
+4.5.3.
+RQ3: How effective is LogReasoner with different proportions of reasoning data?
+LogReasoner requires data for learning in both stages, particularly for constructing high-level thought in the first stage, which involves manual collection and validation. To investigate the impact of data quantity on LogReasoner’s performance, we conduct experiments by sampling different proportions of data for both stages and evaluate the model on potential failure prediction and root cause analysis tasks using Llama3-8B as the base model.
+For the first stage, we sample subsets of the collected 1,000 high-level thought data in increments of 200 and directly evaluate only with the thought-enhanced model
+π
+t
+​
+h
+​
+o
+​
+u
+​
+g
+​
+h
+​
+t
+\pi_{thought}
+. For the second stage, we sample subsets of task-specific data from the datasets in Table
+1
+at 20% increments, and further train the model initialized from the 1000-sample thought-enhanced checkpoint.
+Figure 5.
+Performance of LogReasoner with different proportions
+of reasoning data.
+The results are presented in Figure
+5
+, which demonstrates that the LLM’s performance improves with increased data size in both stages. Specifically, for the first stage, the model’s performance increases sharply with the addition of diverse high-level thought data, but the improvements plateau after reaching 600 samples.
+For example, in the RCA task, LogReasoner achieves an average accuracy improvement of 18.46% over the original base model with 600 samples, while increasing the sample size to 1,000 results in only a marginal gain of 0.21% in accuracy. This indicates that the diversity of reasoning data is more critical than volume, and the workload for manual verification remains manageable.
+In the second stage, the model’s performance improvement slows after using 40% of the task-specific data, highlighting that a relatively small amount of annotated data is sufficient for effective fine-tuning. However, we observe that for the more complex RCA task, the model remains sensitive to additional data, with performance continuing to improve as the data size increases. This suggests that complex log analysis tasks, which involve intricate reasoning, benefit significantly from larger datasets due to the higher likelihood of error correction through reflection and reasoning refinement.
+Conclusion 3
+:
+LogReasoner can achieve competitive performance with limited high-level thought and task-specific data.
+High-level thought relies more on data diversity than volume, and task-specific detail enhancement for complex tasks benefits from larger datasets due to their higher reasoning complexity.
+4.5.4.
+RQ4: How effective is LogReasoner in constructing corrected solutions with different LLMs?
+In the second stage of LogReasoner, constructing detailed step-by-step solutions is critical for improving the details of reasoning. To achieve this, we employ GPT-4o as a teacher model to reflect on and refine the reasoning steps of the thought-enhanced open-source LLM
+π
+t
+​
+h
+​
+o
+​
+u
+​
+g
+​
+h
+​
+t
+\pi_{thought}
+from the first stage. This approach leverages preference learning to correct reasoning errors and improve solution quality.
+However, given practical constraints such as API costs and data privacy in real-world industrial settings, we also investigate an alternative self-correction mechanism. In this setup, open-source LLMs, like Qwen-7B and Llama-8B (
+π
+t
+​
+h
+​
+o
+​
+u
+​
+g
+​
+h
+​
+t
+\pi_{thought}
+), autonomously reflect on and refine their own reasoning steps without external supervision. This allows us to assess whether competitive correction quality can be achieved using only open-source resources.
+We focus our evaluation on two relatively complex tasks: potential failure prediction and root cause analysis.
+Figure 6.
+Performance of LogReasoner with self-generated preference data.
+As illustrated in Figure
+6
+, models refined using GPT-4o as the teacher achieve the highest performance across tasks. For potential failure prediction, the average F1 scores of self-corrected Qwen-7B and Llama-8B are 1.2% and 0.36% lower, respectively, than the GPT-4o-guided model. Similarly, in RCA, self-correction leads to accuracy reductions of 1.06% (Qwen-7B) and 0.37% (Llama-8B) compared to the GPT-4o model.
+Despite the slight advantage of GPT-4o-assisted refinement, the self-correction approach still delivers strong and competitive results. This indicates that open-source LLMs can still achieve competitive performance through self-generated corrected solutions. Such a finding has important practical implications: it confirms that organizations can deploy high-performance log analysis systems using fully local, open-source models without compromising significantly on effectiveness, enabling broader adoption under privacy-sensitive or budget-aware conditions.
+Conclusion 4
+:
+LogReasoner demonstrates robust effectiveness in constructing corrected solutions with both commercial and open-source LLMs. Although GPT-4o offers superior guidance, open-source LLMs are capable of self-correction with minimal performance loss, providing a practical alternative.
+5.
+Ablation Studies
+In this section, we conduct ablation studies on LogReasoner to analyze two aspects: (1) the effectiveness of intermediate reasoning processes, and (2) the contributions of different enhancement stages to log analysis performance. The ablation experiments are conducted on the potential failure prediction and root cause analysis tasks using Llama3-8B as the foundation model.
+Figure 7.
+Ablation of intermediate reasoning processes.
+5.1.
+Ablation on Intermediate Steps
+LogReasoner incorporates intermediate reasoning steps at both the SFT and DPO stages. To evaluate their impact, we compare two ablation settings: (1) Direct Fine-tuning: we fine-tune the LLM only with the (input, ground truth) pairs from Table
+1
+, omitting all intermediate reasoning details.
+(2) DPO without correction: During preference learning, we only use ground-truth labels as correct trajectories, without involving teacher-corrected reasoning chains.
+As shown in Figure
+7
+, removing explicit intermediate steps leads to a substantial performance drop, particularly on more complex log analysis tasks. Specifically, eliminating intermediate steps during STF results in a significant performance decline, with the average accuracy on RCA dropping 17.54%.
+In the DPO stage, removing the correction process and relying solely on ground truth for optimization also leads to degraded performance.
+These findings underscore the crucial role of explicit intermediate reasoning in enhancing the LLM’s reasoning capabilities for log analysis tasks.
+Figure 8.
+Ablation on different enhancement stages.
+5.2.
+Ablation on Enhancement Stages
+To evaluate the effectiveness of different stages in LogReasoner, we conduct experiments by removing each training objective and analyzing its impact.
+The result in Figure
+8
+shows that the LogReasoner achieves the best performance when all training objectives are included, while omitting any stage leads to varying degrees of degradation. Specifically, for the first stage, removing the high-level thought enhancement leads to the most significant drop in performance. For example, the average accuracy on the RCA task decreased by 25.99%.
+This suggests that the LLM struggles to develop effective reasoning abilities without high-level thought enhancement, which is critical for teaching the LLM how to analyze and reason systematically.
+For the second stage, comparing the importance of the two objectives in this stage, we find that removing solution-SFT causes a more significant performance drop. When the model directly uses DPO without solution-SFT, the decline is pronounced. This indicates that solution-SFT plays a crucial role in helping the model understand how to instantiate reasoning effectively, providing a solid foundation for further preference learning.
+6.
+Discussion
+6.1.
+Practicality of LogReasoner
+LogReasoner is designed not only to enhance the reasoning capabilities of LLMs in log analysis but also to serve as a practical and deployable solution in real-world environments.
+Scalability.
+LogReasoner exhibits strong scalability, making it suitable for organizations with varying data resources and computational constraints. As shown in RQ3, the framework achieves notable performance improvements even when trained on limited labeled log data. This data efficiency is particularly valuable in real-world settings, where acquiring large-scale, high-quality annotated logs is often challenging and expensive. Moreover, LogReasoner is model-agnostic by design. It can be effectively applied to a range of open-source backbone LLMs, from smaller models like Qwen-1.5B to larger ones such as Llama-8B, without requiring fundamental architectural changes. This flexibility ensures that LogReasoner can continually evolve and benefit from advances in foundational LLMs.
+Cost Efficiency.
+LogReasoner provides a cost-effective alternative to reliance on commercial LLM APIs, balancing performance with operational affordability. The framework supports open-source models of varying sizes, enabling users to select an appropriate model based on their computational budget and latency requirements. For instance, smaller models like Qwen-1.5B can be deployed in resource-constrained settings while still achieving significant performance gains through LogReasoner’s enhancement pipeline. Experimental results confirm that open-source models enhanced with LogReasoner can outperform commercial counterparts such as GPT-4o, thereby eliminating recurring API costs and mitigating data privacy risks associated with third-party services.
+Although LogReasoner leverages GPT-4o during the data construction phase, the associated expense is modest and one-time. Specifically, generating a single high-level thought costs approximately
+$0.015
+, and constructing one piece of preference data averages
+$0.018
+. With typical dataset sizes, the total data preparation cost remains under $100, and this low entry barrier makes LogReasoner accessible to small-sized enterprises.
+6.2.
+Case Analysis
+6.2.1.
+Reasoning Case
+As shown in Fig.
+1
+, we compare the reasoning processes and conclusions of the Llama3-8B model, the powerful GPT-4o, and our proposed LogReasoner framework.
+Both Llama3-8B and GPT-4o incorrectly classify the log as "abnormal", but for different reasons. Llama3-8B employs a simplistic, keyword-triggered reasoning process, concluding an anomaly primarily based on the phrase "failed password". In contrast, GPT-4o produces a more structured yet critically flawed analysis. It misinterprets standard log anonymization placeholders as deliberate obfuscation attempts and incorrectly flags the use of a non-standard port (3564) as inherently suspicious. These errors stem from a lack of domain-specific knowledge and an inability to contextualize log events beyond superficial patterns.
+LogReasoner, however, demonstrates a robust, multi-step reasoning process akin to expert troubleshooting. First, it decomposes the log entry into key components, establishing a clear basis for analysis. Second, it evaluates conflicting hypotheses, acknowledging that a failed login could indicate a security event but correctly weighing this against the operational context, where such events are common and often normal in publicly accessible systems. Most importantly, it exhibits a self-reflective capability to pause and reassess its initial impression ("Wait a second, let’s ensure this is right") before coming to a final, correct judgment. This case underscores that LogReasoner elevates LLM reasoning beyond simple pattern matching to context-aware, logical analysis.
+6.2.2.
+High-level Thought Example
+Figure 9.
+Example of high-level thought constructed with collected troubleshooting flowchart.
+To facilitate an intuitive understanding of the constructed high-level thought, we provide a specific example in Figures
+9
+.
+The high-level thought captures the following elements:
+•
+Problem Overview:
+A clear statement of the log analysis problem.
+•
+Key Challenges:
+Identification of the critical challenges encountered during the analysis.
+•
+Reasoning Steps:
+Structured reasoning workflow generalized from the original analysis without including instance details.
+This abstraction is designed to organize reusable reasoning logic and workflows derived from expert experience, making it applicable to similar log analysis scenarios.
+Figure 10.
+Statistical analysis of constructed high-level thought.
+To further analyze the reasoning patterns of collected high-level expert thoughts, we visualize the distribution of these high-level thoughts with t-SNE, as shown in Figure
+10
+(a). The visualization reveals that the semantic representations of these high-level thoughts are relatively scattered, indicating the richness of the constructed expert thinking.
+In addition, we examine the number of steps in high-level thought. Figure
+10
+(b) shows a strong concentration, with the majority of reasoning steps consisting of 4 to 5 steps, accounting for over 86% of all cases.
+Figure 11.
+Example of error correction with GPT-4o.
+6.2.3.
+Example of Corrected Data
+This section provides an example of the process of error correction with GPT-4o.
+As shown in Fig.
+11
+, the example demonstrates how our framework leverages GPT-4o to identify and correct flawed reasoning trajectories generated by the thought-enhanced model. The key mechanism is the systematic application of an exclusion method: by analyzing the point of failure in an incorrect reasoning chain, the teacher model (GPT-4o) reflects on the erroneous assumption, excludes it, and reconstructs a logically sound path forward from that step. This process ensures that the preference data used for DPO training is accurate.
+The example showcases this corrective workflow: We first collect the flawed reasoning from
+π
+t
+​
+h
+​
+o
+​
+u
+​
+g
+​
+h
+​
+t
+\pi_{thought}
+. Then, GPT-4o pinpoints the exact step where the reasoning deviates, articulating why the specific assumption is incorrect or lacks contextual support. At the same time, the teacher model formally discards the faulty assumption and rebuilds the reasoning sequence from that juncture, adhering to correct domain knowledge and logical principles. Finally, we take a revised, accurate reasoning chain as the preferred solution in the DPO pair.
+6.3.
+Threats to Vadility
+Despite the promising results achieved by LogReasoner, several limitations may affect the performance of this framework, which could guide future research directions.
+(1) Hallucinations in LLMs.
+While it demonstrates competitive reasoning capabilities on log analysis tasks, LogReasoner occasionally exhibits hallucinations in its generated outputs. This issue arises primarily from the lack of log-specific knowledge, which may result in factual errors.
+Hallucinations
+(
+Huang et al., 2025b
+)
+are a well-known challenge in LLMs and have been a focus of attention in AI research. To mitigate this limitation, future work could enhance LogReasoner with a retrieval module
+(
+Gu et al., 2025
+)
+to provide relevant background knowledge and reduce factual errors.
+(2) Randomness in LLM Inference.
+The inherent randomness in LLM inference introduces variability in outputs, even for identical inputs. This randomness can influence the model’s performance and affect the reproducibility of results. To minimize this risk, we set the LLM’s
+temperature
+parameter to 0 during inference. This adjustment ensures deterministic outputs for the same input logs, minimizing the impact of randomness on our experimental results.
+(3) Limited Experimental Scope.
+LogReasoner has been validated on a limited set of datasets, which may not fully capture the diversity of real-world operational scenarios. Given the varying environments and requirements across different maintenance and operational contexts, this limitation poses a potential external threat to the generalizability of the model.
+Expanding the evaluation to include a broader range of datasets and deploying LogReasoner in more realistic, real-world scenarios would help enhance its robustness and applicability.
+7.
+Conclusion
+In this paper, we present LogReasoner, a coarse-to-fine reasoning enhancement framework designed to address the limitations of general-purpose LLMs in log analysis. By the two-stage enhancement, LogReasoner equips LLMs with log-specific reasoning capabilities. The coarse-grained enhancement enables LLMs to formulate expert-like reasoning workflows, and the fine-grained enhancement ensures precision from the details of reasoning steps.
+Our extensive experiments across four distinct log analysis tasks, using open-source LLMs such as Qwen-2.5 and Llama-3, demonstrate the effectiveness of LogReasoner.
+Notably, LogReasoner significantly enhances the reasoning performance of LLMs, achieving substantial improvements in various log analysis tasks.
+Ablation analysis demonstrates the effectiveness of each stage for enhancing the reasoning capabilities to analyze logs.
+8.
+Data Availability
+Our source
+code, detailed experimental data, and results are available at
+https://github.com/LeaperOvO/LogReasoner
+.
+References
+Achiam et al
+.
+(2023)
+Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ahmad, Ilge Akkaya, Florencia Leoni Aleman, Diogo Almeida, Janko Altenschmidt, Sam Altman, Shyamal Anadkat, et al
+.
+2023.
+Gpt-4 technical report.
+arXiv preprint arXiv:2303.08774
+(2023).
+Almodovar et al
+.
+(2024)
+Crispin Almodovar, Fariza Sabrina, Sarvnaz Karimi, and Salahuddin Azad. 2024.
+LogFiT: Log anomaly detection using fine-tuned language models.
+IEEE Transactions on Network and Service Management
+21, 2 (2024), 1715–1723.
+Astekin et al
+.
+(2024)
+Merve Astekin, Max Hort, and Leon Moonen. 2024.
+A Comparative Study on Large Language Models for Log Parsing. In
+Proceedings of the 18th ACM/IEEE International Symposium on Empirical Software Engineering and Measurement
+. 234–244.
+Chen et al
+.
+(2018)
+Laming Chen, Guoxin Zhang, and Eric Zhou. 2018.
+Fast greedy map inference for determinantal point process to improve recommendation diversity.
+Advances in Neural Information Processing Systems
+31 (2018).
+Chen et al
+.
+(2025)
+Qiguang Chen, Libo Qin, Jinhao Liu, Dengyun Peng, Jiannan Guan, Peng Wang, Mengkang Hu, Yuhang Zhou, Te Gao, and Wanxiang Che. 2025.
+Towards reasoning era: A survey of long chain-of-thought for reasoning large language models.
+arXiv preprint arXiv:2503.09567
+(2025).
+Cui et al
+.
+(2024)
+Tianyu Cui, Shiyu Ma, Ziang Chen, Tong Xiao, Shimin Tao, Yilun Liu, Shenglin Zhang, Duoming Lin, Changchang Liu, Yuzhe Cai, et al
+.
+2024.
+Logeval: A comprehensive benchmark suite for large language models in log analysis.
+arXiv preprint arXiv:2407.01896
+(2024).
+Du et al
+.
+(2017)
+Min Du, Feifei Li, Guineng Zheng, and Vivek Srikumar. 2017.
+Deeplog: Anomaly detection and diagnosis from system logs through deep learning. In
+Proceedings of the 2017 ACM SIGSAC conference on computer and communications security
+. 1285–1298.
+Du et al
+.
+(2024)
+Xueying Du, Mingwei Liu, Kaixin Wang, Hanlin Wang, Junwei Liu, Yixuan Chen, Jiayi Feng, Chaofeng Sha, Xin Peng, and Yiling Lou. 2024.
+Evaluating large language models in class-level code generation. In
+Proceedings of the IEEE/ACM 46th International Conference on Software Engineering
+. 1–13.
+Grattafiori et al
+.
+(2024)
+Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek Kadian, Ahmad Al-Dahle, Aiesha Letman, Akhil Mathur, Alan Schelten, Alex Vaughan, et al
+.
+2024.
+The llama 3 herd of models.
+arXiv preprint arXiv:2407.21783
+(2024).
+Gu et al
+.
+(2025)
+Xiaodong Gu, Meng Chen, Yalan Lin, Yuhan Hu, Hongyu Zhang, Chengcheng Wan, Zhao Wei, Yong Xu, and Juhong Wang. 2025.
+On the effectiveness of large language models in domain-specific code generation.
+ACM Transactions on Software Engineering and Methodology
+34, 3 (2025), 1–22.
+Guan et al
+.
+(2024)
+Wei Guan, Jian Cao, Shiyou Qian, Jianqi Gao, and Chun Ouyang. 2024.
+LogLLM: Log-based Anomaly Detection Using Large Language Models.
+arXiv preprint arXiv:2411.08561
+(2024).
+Guo et al
+.
+(2025)
+Daya Guo, Dejian Yang, Haowei Zhang, Junxiao Song, Ruoyu Zhang, Runxin Xu, Qihao Zhu, Shirong Ma, Peiyi Wang, Xiao Bi, et al
+.
+2025.
+Deepseek-r1: Incentivizing reasoning capability in llms via reinforcement learning.
+arXiv preprint arXiv:2501.12948
+(2025).
+He et al
+.
+(2021)
+Shilin He, Pinjia He, Zhuangbin Chen, Tianyi Yang, Yuxin Su, and Michael R Lyu. 2021.
+A survey on automated log analysis for reliability engineering.
+ACM computing surveys (CSUR)
+54, 6 (2021), 1–37.
+Hsieh et al
+.
+(2023)
+Cheng-Yu Hsieh, Chun-Liang Li, Chih-kuan Yeh, Hootan Nakhost, Yasuhisa Fujii, Alex Ratner, Ranjay Krishna, Chen-Yu Lee, and Tomas Pfister. 2023.
+Distilling Step-by-Step! Outperforming Larger Language Models with Less Training Data and Smaller Model Sizes. In
+Findings of the Association for Computational Linguistics: ACL 2023
+. 8003–8017.
+Huang et al
+.
+(2025b)
+Lei Huang, Weijiang Yu, Weitao Ma, Weihong Zhong, Zhangyin Feng, Haotian Wang, Qianglong Chen, Weihua Peng, Xiaocheng Feng, Bing Qin, et al
+.
+2025b.
+A survey on hallucination in large language models: Principles, taxonomy, challenges, and open questions.
+ACM Transactions on Information Systems
+43, 2 (2025), 1–55.
+Huang et al
+.
+(2025a)
+Yiming Huang, Xiao Liu, Yeyun Gong, Zhibin Gou, Yelong Shen, Nan Duan, and Weizhu Chen. 2025a.
+Key-point-driven data synthesis with its enhancement on mathematical reasoning. In
+Proceedings of the AAAI Conference on Artificial Intelligence
+, Vol. 39. 24176–24184.
+Jiang et al
+.
+(2024a)
+Xue Jiang, Yihong Dong, Lecheng Wang, Zheng Fang, Qiwei Shang, Ge Li, Zhi Jin, and Wenpin Jiao. 2024a.
+Self-planning code generation with large language models.
+ACM Transactions on Software Engineering and Methodology
+33, 7 (2024), 1–30.
+Jiang et al
+.
+(2024b)
+Zhihan Jiang, Jinyang Liu, Zhuangbin Chen, Yichen Li, Junjie Huang, Yintong Huo, Pinjia He, Jiazhen Gu, and Michael R Lyu. 2024b.
+Lilac: Log parsing using llms with adaptive parsing cache.
+Proceedings of the ACM on Software Engineering
+1, FSE (2024), 137–160.
+Jiang et al
+.
+(2024c)
+Zhihan Jiang, Jinyang Liu, Junjie Huang, Yichen Li, Yintong Huo, Jiazhen Gu, Zhuangbin Chen, Jieming Zhu, and Michael R Lyu. 2024c.
+A large-scale evaluation for log parsing techniques: How far are we?. In
+Proceedings of the 33rd ACM SIGSOFT International Symposium on Software Testing and Analysis
+. 223–234.
+Kang et al
+.
+(2023)
+Minki Kang, Seanie Lee, Jinheon Baek, Kenji Kawaguchi, and Sung Ju Hwang. 2023.
+Knowledge-augmented reasoning distillation for small language models in knowledge-intensive tasks.
+Advances in Neural Information Processing Systems
+36 (2023), 48573–48602.
+Le and Zhang (2021)
+Van-Hoang Le and Hongyu Zhang. 2021.
+Log-based anomaly detection without log parsing. In
+2021 36th IEEE/ACM International Conference on Automated Software Engineering (ASE)
+. IEEE, 492–504.
+Le and Zhang (2022)
+Van-Hoang Le and Hongyu Zhang. 2022.
+Log-based anomaly detection with deep learning: How far are we?. In
+Proceedings of the 44th international conference on software engineering
+. 1356–1367.
+Le and Zhang (2023)
+Van-Hoang Le and Hongyu Zhang. 2023.
+Log parsing with prompt-based few-shot learning. In
+2023 IEEE/ACM 45th International Conference on Software Engineering (ICSE)
+. IEEE, 2438–2449.
+Le et al
+.
+(2025)
+Van-Hoang Le, Hongyu Zhang, and Yi Xiao. 2025.
+Unleashing the True Potential of Semantic-based Log Parsing with Pre-trained Language Models. In
+2025 IEEE/ACM 47th International Conference on Software Engineering (ICSE)
+. IEEE Computer Society, 711–711.
+Li et al
+.
+(2020)
+Xiaoyun Li, Pengfei Chen, Linxiao Jing, Zilong He, and Guangba Yu. 2020.
+Swisslog: Robust and unified deep learning based log anomaly detection for diverse faults. In
+2020 IEEE 31st International Symposium on Software Reliability Engineering (ISSRE)
+. IEEE, 92–103.
+Liu et al
+.
+(2024a)
+Yilun Liu, Yuhe Ji, Shimin Tao, Minggui He, Weibin Meng, Shenglin Zhang, Yongqian Sun, Yuming Xie, Boxing Chen, and Hao Yang. 2024a.
+Loglm: From task-based to instruction-based automated log analysis.
+arXiv preprint arXiv:2410.09352
+(2024).
+Liu et al
+.
+(2024b)
+Yilun Liu, Shimin Tao, Weibin Meng, Jingyu Wang, Wenbing Ma, Yuhang Chen, Yanqing Zhao, Hao Yang, and Yanfei Jiang. 2024b.
+Interpretable online log analysis using large language models with prompt strategies. In
+Proceedings of the 32nd IEEE/ACM International Conference on Program Comprehension
+. 35–46.
+Liu et al
+.
+(2024c)
+Yilun Liu, Shimin Tao, Weibin Meng, Feiyu Yao, Xiaofeng Zhao, and Hao Yang. 2024c.
+Logprompt: Prompt engineering towards zero-shot and interpretable log analysis. In
+Proceedings of the 2024 IEEE/ACM 46th International Conference on Software Engineering: Companion Proceedings
+. 364–365.
+Liu et al
+.
+(2022)
+Yudong Liu, Xu Zhang, Shilin He, Hongyu Zhang, Liqun Li, Yu Kang, Yong Xu, Minghua Ma, Qingwei Lin, Yingnong Dang, et al
+.
+2022.
+Uniparser: A unified log parser for heterogeneous log data. In
+Proceedings of the ACM Web Conference 2022
+. 1893–1901.
+Ma et al
+.
+(2024b)
+Lipeng Ma, Weidong Yang, Sihang Jiang, Ben Fei, Mingjie Zhou, Shuhao Li, Mingyu Zhao, Bo Xu, and Yanghua Xiao. 2024b.
+Luk: Empowering log understanding with expert knowledge from large language models.
+arXiv preprint arXiv:2409.01909
+(2024).
+Ma et al
+.
+(2025)
+Lipeng Ma, Weidong Yang, Yixuan Li, Ben Fei, Mingjie Zhou, Shuhao Li, Sihang Jiang, Bo Xu, and Yanghua Xiao. 2025.
+AdaptiveLog: An Adaptive Log Analysis Framework with the Collaboration of Large and Small Language Model.
+arXiv preprint arXiv:2501.11031
+(2025).
+Ma et al
+.
+(2024c)
+Lipeng Ma, Weidong Yang, Bo Xu, Sihang Jiang, Ben Fei, Jiaqing Liang, Mingjie Zhou, and Yanghua Xiao. 2024c.
+Knowlog: Knowledge enhanced pre-trained language model for log understanding. In
+Proceedings of the 46th ieee/acm international conference on software engineering
+. 1–13.
+Ma et al
+.
+(2024a)
+Zeyang Ma, An Ran Chen, Dong Jae Kim, Tse-Hsun Chen, and Shaowei Wang. 2024a.
+Llmparser: An exploratory study on using large language models for log parsing. In
+Proceedings of the IEEE/ACM 46th International Conference on Software Engineering
+. 1–13.
+Muennighoff et al
+.
+(2025)
+Niklas Muennighoff, Zitong Yang, Weijia Shi, Xiang Lisa Li, Li Fei-Fei, Hannaneh Hajishirzi, Luke Zettlemoyer, Percy Liang, Emmanuel Candès, and Tatsunori Hashimoto. 2025.
+s1: Simple test-time scaling.
+arXiv preprint arXiv:2501.19393
+(2025).
+Ouyang et al
+.
+(2022)
+Long Ouyang, Jeffrey Wu, Xu Jiang, Diogo Almeida, Carroll Wainwright, Pamela Mishkin, Chong Zhang, Sandhini Agarwal, Katarina Slama, Alex Ray, et al
+.
+2022.
+Training language models to follow instructions with human feedback.
+Advances in neural information processing systems
+35 (2022), 27730–27744.
+Pei et al
+.
+(2024)
+Changhua Pei, Zihan Liu, Jianhui Li, Erhan Zhang, Le Zhang, Haiming Zhang, Wei Chen, Dan Pei, and Gaogang Xie. 2024.
+Self-Evolutionary Group-wise Log Parsing Based on Large Language Model. In
+2024 IEEE 35th International Symposium on Software Reliability Engineering (ISSRE)
+. IEEE, 49–60.
+Rafailov et al
+.
+(2023)
+Rafael Rafailov, Archit Sharma, Eric Mitchell, Christopher D Manning, Stefano Ermon, and Chelsea Finn. 2023.
+Direct preference optimization: Your language model is secretly a reward model.
+Advances in Neural Information Processing Systems
+36 (2023), 53728–53741.
+Sun et al
+.
+(2025)
+Yongqian Sun, Shiyu Ma, Tong Xiao, Yongxin Zhao, Xuhui Cai, Wei Dong, Yue Shen, Yao Zhao, Shenglin Zhang, Jing Han, et al
+.
+2025.
+Accurate and Interpretable Log-Based Fault Diagnosis using Large Language Models.
+IEEE Transactions on Services Computing
+(2025).
+Tao et al
+.
+(2023)
+Shimin Tao, Yilun Liu, Weibin Meng, Zuomin Ren, Hao Yang, Xun Chen, Liang Zhang, Yuming Xie, Chang Su, Xiaosong Oiao, et al
+.
+2023.
+Biglog: Unsupervised large-scale pre-training for a unified log representation. In
+2023 IEEE/ACM 31st International Symposium on Quality of Service (IWQoS)
+. IEEE, 1–11.
+Tyen et al
+.
+(2024)
+Gladys Tyen, Hassan Mansoor, Victor Cărbune, Yuanzhu Peter Chen, and Tony Mak. 2024.
+LLMs cannot find reasoning errors, but can correct them given the error location. In
+Findings of the Association for Computational Linguistics ACL 2024
+. 13894–13908.
+Wang et al
+.
+(2024)
+Jiabo Wang, Guojun Chu, Jingyu Wang, Haifeng Sun, Qi Qi, Yuanyi Wang, Ji Qi, and Jianxin Liao. 2024.
+LogExpert: Log-based Recommended Resolutions Generation using Large Language Model. In
+Proceedings of the 2024 ACM/IEEE 44th International Conference on Software Engineering: New Ideas and Emerging Results
+. 42–46.
+Wang et al
+.
+([n. d.])
+Xuezhi Wang, Jason Wei, Dale Schuurmans, Quoc V Le, Ed H Chi, Sharan Narang, Aakanksha Chowdhery, and Denny Zhou. [n. d.].
+Self-Consistency Improves Chain of Thought Reasoning in Language Models. In
+The Eleventh International Conference on Learning Representations
+.
+Wei et al
+.
+(2022)
+Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Fei Xia, Ed Chi, Quoc V Le, Denny Zhou, et al
+.
+2022.
+Chain-of-thought prompting elicits reasoning in large language models.
+Advances in neural information processing systems
+35 (2022), 24824–24837.
+Wu et al
+.
+(2025)
+Yifan Wu, Siyu Yu, and Ying Li. 2025.
+Log Parsing Using LLMs with Self-Generated In-Context Learning and Self-Correction. In
+2025 IEEE/ACM 33rd International Conference on Program Comprehension (ICPC)
+. IEEE, 01–12.
+Xia et al
+.
+(2025)
+Shijie Xia, Xuefeng Li, Yixin Liu, Tongshuang Wu, and Pengfei Liu. 2025.
+Evaluating mathematical reasoning beyond accuracy. In
+Proceedings of the AAAI Conference on Artificial Intelligence
+, Vol. 39. 27723–27730.
+Xiao et al
+.
+(2024)
+Yi Xiao, Van-Hoang Le, and Hongyu Zhang. 2024.
+free: Towards more practical log parsing with large language models. In
+Proceedings of the 39th IEEE/ACM International Conference on Automated Software Engineering
+. 153–165.
+Xu et al
+.
+(2024a)
+Junjielong Xu, Ziang Cui, Yuan Zhao, Xu Zhang, Shilin He, Pinjia He, Liqun Li, Yu Kang, Qingwei Lin, Yingnong Dang, et al
+.
+2024a.
+Unilog: Automatic logging via llm and in-context learning. In
+Proceedings of the 46th ieee/acm international conference on software engineering
+. 1–12.
+Xu et al
+.
+(2024b)
+Junjielong Xu, Ruichun Yang, Yintong Huo, Chengyu Zhang, and Pinjia He. 2024b.
+DivLog: Log Parsing with Prompt Enhanced In-Context Learning. In
+Proceedings of the IEEE/ACM 46th International Conference on Software Engineering
+. 1–12.
+Xu et al
+.
+(2025)
+Junjielong Xu, Qinan Zhang, Zhiqing Zhong, Shilin He, Chaoyun Zhang, Qingwei Lin, Dan Pei, Pinjia He, Dongmei Zhang, and Qi Zhang. 2025.
+OpenRCA: Can Large Language Models Locate the Root Cause of Software Failures?. In
+The Thirteenth International Conference on Learning Representations
+.
+Yang et al
+.
+(2024)
+An Yang, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chengyuan Li, Dayiheng Liu, Fei Huang, Haoran Wei, et al
+.
+2024.
+Qwen2. 5 Technical Report.
+arXiv e-prints
+(2024), arXiv–2412.
+Yu et al
+.
+(2024)
+Boxi Yu, Jiayi Yao, Qiuai Fu, Zhiqing Zhong, Haotian Xie, Yaoliang Wu, Yuchi Ma, and Pinjia He. 2024.
+Deep learning or classical machine learning? an empirical study on log-based anomaly detection. In
+Proceedings of the 46th IEEE/ACM International Conference on Software Engineering
+. 1–13.
+Zhang et al
+.
+(2024a)
+Chenyangguang Zhang, Tong Jia, Guopeng Shen, Pinyan Zhu, and Ying Li. 2024a.
+Metalog: Generalizable cross-system anomaly detection from logs with meta-learning. In
+Proceedings of the IEEE/ACM 46th International Conference on Software Engineering
+. 1–12.
+Zhang et al
+.
+(2025)
+Lingzhe Zhang, Tong Jia, Mengxi Jia, Yifan Wu, Hongyi Liu, and Ying Li. 2025.
+ScalaLog: Scalable Log-Based Failure Diagnosis Using LLM. In
+ICASSP 2025-2025 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+. IEEE, 1–5.
+Zhang et al
+.
+(2024b)
+Shenglin Zhang, Sibo Xia, Wenzhao Fan, Binpeng Shi, Xiao Xiong, Zhenyu Zhong, Minghua Ma, Yongqian Sun, and Dan Pei. 2024b.
+Failure diagnosis in microservice systems: A comprehensive survey and analysis.
+ACM Transactions on Software Engineering and Methodology
+(2024).
+Zhang et al
+.
+(2019)
+Xu Zhang, Yong Xu, Qingwei Lin, Bo Qiao, Hongyu Zhang, Yingnong Dang, Chunyu Xie, Xinsheng Yang, Qian Cheng, Ze Li, et al
+.
+2019.
+Robust log-based anomaly detection on unstable log data. In
+Proceedings of the 2019 27th ACM joint meeting on European software engineering conference and symposium on the foundations of software engineering
+. 807–817.
+Zhang et al
+.
+(2021)
+Xu Zhang, Yong Xu, Si Qin, Shilin He, Bo Qiao, Ze Li, Hongyu Zhang, Xukun Li, Yingnong Dang, Qingwei Lin, et al
+.
+2021.
+Onion: identifying incident-indicating logs for cloud systems. In
+Proceedings of the 29th ACM Joint Meeting on European Software Engineering Conference and Symposium on the Foundations of Software Engineering
+. 1253–1263.
+Zheng et al
+.
+(2024)
+Yaowei Zheng, Richong Zhang, Junhao Zhang, YeYanhan YeYanhan, and Zheyan Luo. 2024.
+LlamaFactory: Unified Efficient Fine-Tuning of 100+ Language Models. In
+Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 3: System Demonstrations)
+. 400–410.
+Zhong et al
+.
+(2024)
+Aoxiao Zhong, Dengyao Mo, Guiyang Liu, Jinbu Liu, Qingda Lu, Qi Zhou, Jiesheng Wu, Quanzheng Li, and Qingsong Wen. 2024.
+Logparser-llm: Advancing efficient log parsing with large language models. In
+Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining
+. 4559–4570.
+Zhu et al
+.
+(2023)
+Jieming Zhu, Shilin He, Pinjia He, Jinyang Liu, and Michael R Lyu. 2023.
+Loghub: A large collection of system log datasets for ai-driven log analytics. In
+2023 IEEE 34th International Symposium on Software Reliability Engineering (ISSRE)
+. IEEE, 355–366.
+Appendix A
+Prompt Template
+Figure
+12
+shows the prompt template for high-level thought construction. This prompt is designed to distill raw analytical processes into structured, reusable high-level thought templates for log analysis tasks. It encourages the generation of high-level thoughts with a clear focus on solving specific log analysis problems.
+The prompt includes identifying core challenges and outlining concise and scalable problem-solving steps. The output, structured in JSON format, ensures clarity and adaptability.
+Figure 12.
+Prompt template for high-level thought construction.
+Figure
+13
+shows the prompt template for detailed solution generation in the second stage with the thought-enhanced LLM
+π
+t
+​
+h
+​
+o
+​
+u
+​
+g
+​
+h
+​
+t
+\pi_{thought}
+.
+This prompt is designed to guide the generation of detailed and structured solutions used for SFT. The process is structured, with the reasoning steps enclosed within <solutions> tags and the final answer within <answer> tags.
+Figure 13.
+Prompt template for detailed solution generation.
+Figure 14.
+Prompt template for error correction.
+Figure
+14
+shows the prompt template for correction, where this prompt is designed to guide a teacher LLM in identifying and correcting errors in a reasoning process. It focuses on evaluating a flawed reasoning trajectory, detecting the first error, and transitioning to a corrected solution using a systematic, exclusion-based approach. By reflecting on the mistakes, the expert reconstructs the reasoning chain step-by-step to ensure accuracy and improve the model’s learning process. Then the corrected reasoning is used to build the preference data.

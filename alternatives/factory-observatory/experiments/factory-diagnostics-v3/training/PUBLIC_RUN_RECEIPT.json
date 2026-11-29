@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-29T12:37:21.274341+00:00",
+  "experiment": "factory-diagnostics-v3",
+  "method": "Simulator-generated immutable observations; independent GLM5.3 teacher labels retained only on exact valid agreement with private simulator oracle; accepted rows augment original simulator supervision.",
+  "teacher": "zai.glm-5.3-low-thinking",
+  "training_dataset_id": "8abc86da-b442-444f-adf5-47b905da9ad2",
+  "training": {
+    "train_rows": 2144,
+    "simulator_rows": 720,
+    "teacher_accepted_rows": 1424,
+    "teacher_relabel_id": "11dd6e7e-25ed-4bb7-ba43-76e41d437cd1",
+    "hashes": {
+      "train.jsonl": "81f88f11f6be38efce6ad410d62d5752b00b689a19d21b15e84e3637deea638b",
+      "test.jsonl": "e2341afa85c9852ec71fc498792ff8b8d18010584e5d1961d7bf631f41185366",
+      "job_description.json": "072d9d3ffb659e4946f0c909c0a10b326e9707a96635665f5691375cf7c6e5d4",
+      "config.yaml": "272374ba65facc7fbb78dd5cda3a4760e3e00e66ae1edd5b95765678d5dfeffc"
+    },
+    "filter_script_sha256": "c09025992766a44b78aabe756a363fc9df16b0e5fde3e020fb86dc09238c945c",
+    "same_training_rows_for_both_students": true
+  },
+  "trace_parent_dataset_id": "1c39171e-f6db-42e8-a64b-208b7aee92ba",
+  "relabel_runs": {
+    "smoke": {
+      "dataset_id": "9fd95bb5-b08d-4ca4-9183-689c6d311370",
+      "quoted_usd": 1.4371970000000003,
+      "audit": {
+        "requested": 128,
+        "consumed": 128,
+        "returned": 128,
+        "accepted": 79,
+        "rejected": 49,
+        "platform_dropped": 0,
+        "per_class": {
+          "cap_feed_interruption": {
+            "consumed": 15,
+            "returned": 15,
+            "accepted": 5,
+            "rejected": 10,
+            "platform_dropped": 0,
+            "retention": 0.3333333333333333
+          },
+          "inspection_sync_fault": {
+            "consumed": 25,
+            "returned": 25,
+            "accepted": 15,
+            "rejected": 10,
+            "platform_dropped": 0,
+            "retention": 0.6
+          },
+          "insufficient_evidence": {
+            "consumed": 21,
+            "returned": 21,
+            "accepted": 3,
+            "rejected": 18,
+            "platform_dropped": 0,
+            "retention": 0.14285714285714285
+          },
+          "material_starvation": {
+            "consumed": 23,
+            "returned": 23,
+            "accepted": 22,
+            "rejected": 1,
+            "platform_dropped": 0,
+            "retention": 0.9565217391304348
+          },
+          "normal": {
+            "consumed": 24,
+            "returned": 24,
+            "accepted": 24,
+            "rejected": 0,
+            "platform_dropped": 0,
+            "retention": 1.0
+          },
+          "transfer_jam": {
+            "consumed": 20,
+            "returned": 20,
+            "accepted": 10,
+            "rejected": 10,
+            "platform_dropped": 0,
+            "retention": 0.5
+          }
+        },
+        "input_identity_preserved": true,
+        "original720_unchanged": true,
+        "development120_unchanged": true,
+        "normalization": "strip leading/trailing whitespace only",
+        "scalable": false,
+        "gate": ">=50% total and>=25% every class accepted; all immutable input and coverage checks pass",
+        "teacher_outputs_never_replaced_by_oracle": true
+      },
+      "job_description_sha256": "1f82d71d8c2b171507b43026cdbb499245c2f8712550fc4ca895d5e648281725"
+    },
+    "smoke2": {
+      "dataset_id": "7ef94a77-f226-417d-8356-d040121439f9",
+      "quoted_usd": 1.4371970000000003,
+      "audit": {
+        "requested": 128,
+        "consumed": 128,
+        "returned": 128,
+        "accepted": 123,
+        "rejected": 5,
+        "platform_dropped": 0,
+        "per_class": {
+          "cap_feed_interruption": {
+            "consumed": 15,
+            "returned": 15,
+            "accepted": 15,
+            "rejected": 0,
+            "platform_dropped": 0,
+            "retention": 1.0
+          },
+          "inspection_sync_fault": {
+            "consumed": 25,
+            "returned": 25,
+            "accepted": 24,
+            "rejected": 1,
+            "platform_dropped": 0,
+            "retention": 0.96
+          },
+          "insufficient_evidence": {
+            "consumed": 21,
+            "returned": 21,
+            "accepted": 17,
+            "rejected": 4,
+            "platform_dropped": 0,
+            "retention": 0.8095238095238095
+          },
+          "material_starvation": {
+            "consumed": 23,
+            "returned": 23,
+            "accepted": 23,
+            "rejected": 0,
+            "platform_dropped": 0,
+            "retention": 1.0
+          },
+          "normal": {
+            "consumed": 24,
+            "returned": 24,
+            "accepted": 24,
+            "rejected": 0,
+            "platform_dropped": 0,
+            "retention": 1.0
+          },
+          "transfer_jam": {
+            "consumed": 20,
+            "returned": 20,
+            "accepted": 20,
+            "rejected": 0,
+            "platform_dropped": 0,
+            "retention": 1.0
+          }
+        },
+        "input_identity_preserved": true,
+        "original720_unchanged": true,
+        "development120_unchanged": true,
+        "normalization": "strip leading/trailing whitespace only",
+        "scalable": true,
+        "gate": ">=50% total and>=25% every class accepted; all immutable input and coverage checks pass",
+        "teacher_outputs_never_replaced_by_oracle": true
+      },
+      "job_description_sha256": "072d9d3ffb659e4946f0c909c0a10b326e9707a96635665f5691375cf7c6e5d4"
+    },
+    "full": {
+      "dataset_id": "11dd6e7e-25ed-4bb7-ba43-76e41d437cd1",
+      "quoted_usd": 16.842053,
+      "audit": {
+        "requested": 1500,
+        "consumed": 1500,
+        "returned": 1499,
+        "accepted": 1424,
+        "rejected": 75,
+        "platform_dropped": 1,
+        "per_class": {
+          "cap_feed_interruption": {
+            "consumed": 250,
+            "returned": 250,
+            "accepted": 247,
+            "rejected": 3,
+            "platform_dropped": 0,
+            "retention": 0.988
+          },
+          "inspection_sync_fault": {
+            "consumed": 250,
+            "returned": 249,
+            "accepted": 220,
+            "rejected": 29,
+            "platform_dropped": 1,
+            "retention": 0.88
+          },
+          "insufficient_evidence": {
+            "consumed": 250,
+            "returned": 250,
+            "accepted": 215,
+            "rejected": 35,
+            "platform_dropped": 0,
+            "retention": 0.86
+          },
+          "material_starvation": {
+            "consumed": 250,
+            "returned": 250,
+            "accepted": 248,
+            "rejected": 2,
+            "platform_dropped": 0,
+            "retention": 0.992
+          },
+          "normal": {
+            "consumed": 250,
+            "returned": 250,
+            "accepted": 246,
+            "rejected": 4,
+            "platform_dropped": 0,
+            "retention": 0.984
+          },
+          "transfer_jam": {
+            "consumed": 250,
+            "returned": 250,
+            "accepted": 248,
+            "rejected": 2,
+            "platform_dropped": 0,
+            "retention": 0.992
+          }
+        },
+        "input_identity_preserved": true,
+        "original720_unchanged": true,
+        "development120_unchanged": true,
+        "normalization": "strip leading/trailing whitespace only",
+        "scalable": true,
+        "gate": ">=50% total and>=25% every class accepted; all immutable input and coverage checks pass",
+        "teacher_outputs_never_replaced_by_oracle": true
+      },
+      "job_description_sha256": "072d9d3ffb659e4946f0c909c0a10b326e9707a96635665f5691375cf7c6e5d4"
+    }
+  },
+  "development_teacher_checks": {
+    "dev-1": {
+      "teacher_evaluation_id": "ea2acda0-23d9-4a97-8528-75cabe7bb898",
+      "quoted_usd": 0.6822948000000001,
+      "metrics": {
+        "source": {
+          "n": 60,
+          "accuracy": 0.7833333333333333,
+          "macro_f1": 0.7676767676767676,
+          "valid_rate": 1.0
+        },
+        "retrofit": {
+          "n": 60,
+          "accuracy": 0.5,
+          "macro_f1": 0.47903947903947913,
+          "valid_rate": 1.0
+        },
+        "overall": {
+          "n": 120,
+          "accuracy": 0.6416666666666667,
+          "macro_f1": 0.6323048411283705,
+          "valid_rate": 1.0
+        }
+      }
+    },
+    "dev-2": {
+      "teacher_evaluation_id": "6bb222ac-343b-4d86-9f33-d81f865677df",
+      "quoted_usd": 0.6822948000000001,
+      "metrics": {
+        "source": {
+          "n": 60,
+          "accuracy": 0.8333333333333334,
+          "macro_f1": 0.8252890899949722,
+          "valid_rate": 1.0
+        },
+        "retrofit": {
+          "n": 60,
+          "accuracy": 0.5666666666666667,
+          "macro_f1": 0.5307178932178932,
+          "valid_rate": 1.0
+        },
+        "overall": {
+          "n": 120,
+          "accuracy": 0.7,
+          "macro_f1": 0.6954528444118119,
+          "valid_rate": 1.0
+        }
+      }
+    }
+  },
+  "development_teacher_noise": {
+    "scope": "development only",
+    "teacher": "zai.glm-5.3-low-thinking",
+    "mean_accuracy": 0.6708333333333334,
+    "observed_repeat_difference": 0.05833333333333324,
+    "accuracy_runs": [
+      0.6416666666666667,
+      0.7
+    ],
+    "paired_macro_f1_runs": [
+      0.6233581233581234,
+      0.6780034916064327
+    ],
+    "paired_macro_f1_noise": 0.054645368248309345,
+    "note": "Two repeats provide a limited observed noise estimate, not a confidence interval."
+  },
+  "students": {
+    "qwen06b": {
+      "model_name": "Qwen3-0.6B",
+      "slm_id": "03fb99fa-ffec-433d-a50c-69e206cde5d0",
+      "platform_status": "JOB_SUCCESS",
+      "quoted_usd": 0.4219959,
+      "config_sha256": "59836139507aa9f02eb177da92c1bfdb6a31adacca1a4bcb9a297ba6bc0a4ff5",
+      "task_job_sha256": "072d9d3ffb659e4946f0c909c0a10b326e9707a96635665f5691375cf7c6e5d4",
+      "adapter_file": "deployment/qwen06b/factory-diagnostics-lora-f16.gguf",
+      "adapter_sha256": "7bf5a1a65d32f545ed4896a5629c7c54b4ffed141cd55d7c41f783e85bab013a",
+      "adapter_bytes": 18357824,
+      "converter_revision": "cd959bae9",
+      "platform_development_metrics": {
+        "source": {
+          "n": 60,
+          "accuracy": 0.9666666666666667,
+          "macro_f1": 0.9735449735449735,
+          "valid_rate": 0.9833333333333333
+        },
+        "retrofit": {
+          "n": 60,
+          "accuracy": 0.9333333333333333,
+          "macro_f1": 0.9305555555555555,
+          "valid_rate": 1.0
+        },
+        "overall": {
+          "n": 120,
+          "accuracy": 0.95,
+          "macro_f1": 0.9541910331384016,
+          "valid_rate": 0.9916666666666667
+        }
+      },
+      "training_configuration": {
+        "use_qlora": true,
+        "lora_r": 64,
+        "learning_rate": 0.0002,
+        "num_train_epochs": 3,
+        "enable_thinking": false,
+        "evidence": "Submitted and exported platform config.yaml both explicitly set tuning.use_qlora:true; no inference from local Q8 base."
+      },
+      "exported_platform_config_sha256": "aa2dfd7be7bd95a28d8601306f0e7e58b340a7ae0bcd3966c19475926eb3a810"
+    },
+    "qwen4b": {
+      "model_name": "Qwen3-4B-Instruct-2507",
+      "slm_id": "1c9a71ab-3030-4742-9ce0-bd33699b730f",
+      "platform_status": "JOB_SUCCESS",
+      "quoted_usd": 1.05498975,
+      "config_sha256": "272374ba65facc7fbb78dd5cda3a4760e3e00e66ae1edd5b95765678d5dfeffc",
+      "task_job_sha256": "072d9d3ffb659e4946f0c909c0a10b326e9707a96635665f5691375cf7c6e5d4",
+      "adapter_file": "deployment/qwen4b/factory-diagnostics-lora-f16.gguf",
+      "adapter_sha256": "19d52417d73e4f47d5beb16ed93d767f4a49f492af44296f322078d068877ab3",
+      "adapter_bytes": 47195808,
+      "converter_revision": "cd959bae9",
+      "platform_development_metrics": {
+        "source": {
+          "n": 60,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "valid_rate": 1.0
+        },
+        "retrofit": {
+          "n": 60,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "valid_rate": 1.0
+        },
+        "overall": {
+          "n": 120,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "valid_rate": 1.0
+        }
+      },
+      "training_configuration": {
+        "use_qlora": true,
+        "lora_r": 64,
+        "learning_rate": 0.0002,
+        "num_train_epochs": 3,
+        "enable_thinking": false,
+        "evidence": "Submitted and exported platform config.yaml both explicitly set tuning.use_qlora:true; no inference from local Q8 base."
+      },
+      "exported_platform_config_sha256": "250ea5546e503bd9fd8717de9a7da7f5fd88668252e5f16f5782e8ba8270293c"
+    }
+  },
+  "selected_model": "Qwen3-4B-Instruct-2507",
+  "selection_scope": "development_only",
+  "selection_sha256": "7ef910df01c3a16ae06f0eb4fb438d027c718491f3c27593599bb3494d0ee20e",
+  "final_teacher": {
+    "teacher_evaluation_id": "d8c0439e-4fff-4fc4-9ebf-338c7e10527d",
+    "quoted_usd": 1.3614002,
+    "n_views": 240,
+    "n_families": 120,
+    "evaluation_plan_sha256": "aef7ecb631a411af2158709b4a9a71222ea12cf23badf76929b3af9a2a0588c3",
+    "dataset_file_sha256": "62f54098e867bf196799067ad1448844df35d298e2c2a1052430d481a8038984",
+    "scope": "Evaluation only; no training rows/traces; unchanged task prompt; outcome publication pending local final completion."
+  },
+  "accounting": {
+    "timestamp": "2026-11-29T12:23:53.202130+00:00",
+    "scope": "Cumulative account movement since initial$200 funding, including industrial pilot, v2 pilot and v3; not solely selected model.",
+    "initial_funding_usd": 200,
+    "available_balance_usd": 197.86988785,
+    "actual_debit_usd": 2.13011215,
+    "quoted_reserved_usd": 25.937138550000004,
+    "quote_minus_observed_debit_usd": 23.8070264,
+    "source": "Distil billing balance API saved in balance-after-training.json",
+    "interpretation": "Observed debit equals prior and current SFT quotes. Teacher evaluation/relabel quotes have not appeared in this balance; timing or credits unverified. Keep conservative reservations; do not call these operations free."
+  },
+  "limitations": [
+    "Causal simulator, not operational industrial observations.",
+    "V2 pilot excluded from v3 selection due rendering nuisance confound.",
+    "V3 fixes rendering of the same uninspected physical holdout; it is not a newly independent physical holdout.",
+    "Teacher training-label processing instructions clarify existing task semantics; development/final teacher benchmark uses deployment task prompt alone.",
+    "Platform development sampling differs from deterministic local Q8 inference; local development selected the model.",
+    "Final balanced subset240views/120families was frozen before final inference due user deadline; full heldout pool480views remains unchanged.",
+    "No final outcomes informed model selection, prompting, data or gates."
+  ]
+}
